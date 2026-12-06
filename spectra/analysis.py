@@ -28,6 +28,13 @@ LOG_PATTERNS = [
     ),
 ]
 HIGH_ERROR_RATE = 0.01
+
+
+def _clock(iso: str | None) -> str:
+    """Readable time of day from an ISO timestamp: 2026-12-06T06:24:09+00:00 becomes 06:24:09 UTC."""
+    return f"{iso[11:19]} UTC" if iso and len(iso) >= 19 else str(iso)
+
+
 NEAR_LIMIT = 0.9
 IDLE_IN_TRANSACTION_ALERT = 10
 
@@ -86,7 +93,7 @@ def _events(e: Evidence) -> list[Finding]:
     return [
         Finding(
             kind="contributing_factor",
-            statement=f"{ev['time']}: {ev['object']} {ev['reason']}: {ev['message']}",
+            statement=f"{_clock(ev['time'])}: {ev['object']} {ev['reason']}: {ev['message']}",
             evidence_ids=[e.id],
         )
         for ev in e.data["events"]
@@ -118,7 +125,7 @@ def _app_metrics(e: Evidence) -> list[Finding]:
                 kind="symptom",
                 statement=f"Error rate up to {worst['error_rate']:.0%}"
                 + (f" (p95 {worst['p95_ms']} ms)" if worst.get("p95_ms") is not None else "")
-                + f" at {worst['t']}",
+                + f" at {_clock(worst['t'])}",
                 evidence_ids=[e.id],
             )
         )
@@ -126,7 +133,7 @@ def _app_metrics(e: Evidence) -> list[Finding]:
     found.append(
         Finding(
             kind="observation",
-            statement=f"Request rate {min(rates)}-{max(rates)} rps from {samples[0]['t']} to {samples[-1]['t']}",
+            statement=f"Request rate {min(rates)}-{max(rates)} rps from {_clock(samples[0]['t'])} to {_clock(samples[-1]['t'])}",
             evidence_ids=[e.id],
         )
     )
@@ -135,7 +142,7 @@ def _app_metrics(e: Evidence) -> list[Finding]:
         found.append(
             Finding(
                 kind="observation",
-                statement=f"DB pool in use rose from {first['pool_in_use']} at {first['t']} to {peak['pool_in_use']} at {peak['t']}",
+                statement=f"DB pool in use rose from {first['pool_in_use']} at {_clock(first['t'])} to {peak['pool_in_use']} at {_clock(peak['t'])}",
                 evidence_ids=[e.id],
             )
         )
@@ -160,7 +167,7 @@ def _rollout_history(e: Evidence) -> list[Finding]:
     return [
         Finding(
             kind="contributing_factor",
-            statement=f"Latest revision {latest['revision']} ({latest['image']}) rolled out at {latest['time']}: {changes}",
+            statement=f"Latest revision {latest['revision']} ({latest['image']}) rolled out at {_clock(latest['time'])}: {changes}",
             evidence_ids=[e.id],
         )
     ]

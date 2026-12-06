@@ -52,7 +52,22 @@ export function Spectrum({
     })
   }, [evidence])
 
-  const point = (event: PointerEvent<HTMLDivElement>) => {
+  // Rise and dim on the same GSAP clock as every other motion, so nothing lags or desyncs.
+  const verdictKey = `${decided}|${cited.join()}|${contradicting.join()}`
+  useLayoutEffect(() => {
+    const q = gsap.utils.selector(plate)
+    q('[data-lift]').forEach((el: HTMLElement) => {
+      const state = { scaleY: Number(el.dataset.scale), opacity: Number(el.dataset.opacity) }
+      if (!el.dataset.placed || reducedMotion()) {
+        gsap.set(el, state) // a new line starts where it belongs; only changes animate
+        el.dataset.placed = 'true'
+        return
+      }
+      gsap.to(el, { ...state, duration: 0.8, ease: 'expo.out', overwrite: true })
+    })
+  }, [evidence, verdictKey])
+
+  const point =(event: PointerEvent<HTMLDivElement>) => {
     if (!plate.current || reducedMotion()) return
     const q = gsap.utils.selector(plate)
     const box = plate.current.getBoundingClientRect()
@@ -135,10 +150,7 @@ export function Spectrum({
               aria-label={`${e.id}, ${SYSTEM_LABEL[SYSTEM_OF[e.tool]]}${isCited ? ', cited by the verdict' : ''}`}
             >
               <span className="flex w-full flex-1 items-end justify-center pb-7">
-                <span
-                  className="block h-full w-[3px] origin-bottom transition-[transform,opacity] duration-700 ease-(--ease-instrument)"
-                  style={{ transform: `scaleY(${lift})`, opacity }}
-                >
+                <span data-lift={e.id} data-scale={lift} data-opacity={opacity} className="block h-full w-[3px] origin-bottom">
                   <span data-boost={e.id} className="block h-full w-full origin-bottom">
                     <span
                       data-line={e.id}

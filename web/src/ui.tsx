@@ -144,3 +144,10 @@ export function formatCost(usd: number): string {
 export function clock(iso: string): string {
   return new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
 }
+
+const ISO_TIME = /\b\d{4}-\d{2}-\d{2}T(\d{2}:\d{2}:\d{2})(?:\.\d+)?(?:\+00:00|Z)?/g
+
+/** Shows machine timestamps in recorded text as a time of day: 2026-12-06T06:24:09+00:00 becomes 06:24:09. */
+export function readable(text: string): string {
+  return text.replace(ISO_TIME, '$1')
+}

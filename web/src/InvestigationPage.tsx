@@ -31,6 +31,7 @@ import {
   TOOLS,
   clock,
   colorOf,
+  readable,
   formatCost,
   formatTokens,
 } from './ui'
@@ -178,7 +179,7 @@ function Verdict({ view, onSelect, toolOf }: { view: InvestigationView; onSelect
           <>
             <p className="text-[13px] text-fg-3">Root cause</p>
             <div className="mt-2">
-              <RevealWords text={supported.statement} className="text-[19px] leading-[28px] text-fg" />
+              <RevealWords text={readable(supported.statement)} className="text-[19px] leading-[28px] text-fg" />
             </div>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
               <p className="text-fg">
@@ -210,7 +211,7 @@ function Verdict({ view, onSelect, toolOf }: { view: InvestigationView; onSelect
             )}
           </>
         )}
-        {decided && view.summary && <p className="mt-6 border-t border-line pt-5 text-fg-2">{view.summary}</p>}
+        {decided && view.summary && <p className="mt-6 border-t border-line pt-5 text-fg-2">{readable(view.summary)}</p>}
       </div>
     </section>
   )
@@ -224,10 +225,10 @@ function Hypotheses({ view, onSelect, toolOf }: { view: InvestigationView; onSel
         {view.hypotheses.map((h) => (
           <li key={h.statement} className="py-5 first:pt-0 last:pb-0">
             <div className="flex items-start justify-between gap-6">
-              <p className="text-fg">{h.statement}</p>
+              <p className="text-fg">{readable(h.statement)}</p>
               <HypothesisStatus status={h.status} />
             </div>
-            <p className="mt-2 text-[13px] leading-5 text-fg-3">{h.rationale}</p>
+            <p className="mt-2 text-[13px] leading-5 text-fg-3">{readable(h.rationale)}</p>
             <div className="mt-3 flex flex-wrap items-center gap-1 text-[13px]">
               {h.supporting_ids.length > 0 && <span className="mr-1 text-fg-3">Supports</span>}
               {h.supporting_ids.map((id) => (
@@ -266,7 +267,7 @@ function Findings({ view, onSelect, toolOf }: { view: InvestigationView; onSelec
                         <EvidenceTick key={id} id={id} tool={toolOf(id)} onSelect={onSelect} />
                       ))}
                     </span>
-                    <span className="pt-0.5 break-words text-fg-2">{f.statement}</span>
+                    <span className="pt-0.5 break-words text-fg-2">{readable(f.statement)}</span>
                   </li>
                 ))}
               </ul>

@@ -9,12 +9,12 @@ export interface ReplayEntry {
 }
 
 export async function listReplays(): Promise<ReplayEntry[]> {
-  const response = await fetch('/replays/index.json')
+  const response = await fetch(`${import.meta.env.BASE_URL}replays/index.json`)
   return response.ok ? response.json() : []
 }
 
 export async function loadReplay(file: string): Promise<SpectraEvent[]> {
-  const response = await fetch(`/replays/${encodeURIComponent(file)}`)
+  const response = await fetch(`${import.meta.env.BASE_URL}replays/${encodeURIComponent(file)}`)
   if (!response.ok) throw new Error(`replay ${file} not found`)
   return response.json()
 }

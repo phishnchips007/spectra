@@ -9,7 +9,7 @@ import { type SpectraEvent, toView } from './events'
 import { RevealWords, reducedMotion, useMedia, useScrollReveal } from "./motion"
 import { type ReplayEntry, listReplays, loadReplay, usePlayback } from './replay'
 import { Spectrum } from './Spectrum'
-import { ACTIONS, formatCost } from './ui'
+import { ACTIONS, formatCost, readable } from './ui'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -61,7 +61,7 @@ function Instrument() {
         <p className="text-[13px] text-fg-3">{last ? PHASE[last.kind] : 'Loading the recording'}</p>
         {done ? (
           <>
-            <RevealWords text={supported.statement} className="mt-2 line-clamp-3 text-[17px] leading-[26px] text-fg" />
+            <RevealWords text={readable(supported.statement)} className="mt-2 line-clamp-3 text-[17px] leading-[26px] text-fg" />
             <p className="mt-3">
               <span className="text-fg-3">Recommended </span>
               <span className="text-sodium">{ACTIONS[view.recommendation]}</span>
