@@ -44,8 +44,15 @@ SPECTRA_REMEDIATION_ENABLED=true
 ENV
 echo "Session settings written to deploy/.session.env"
 
-kubectl -n demo port-forward svc/prometheus 9090:9090 >/dev/null &
-kubectl -n demo port-forward svc/postgres 5432:5432 >/dev/null &
-kubectl -n demo port-forward svc/payments-api 8081:8000 >/dev/null &
-trap 'kill $(jobs -p)' EXIT
+# A port-forward is pinned to one pod and dies when a rollout replaces it, so each tunnel reconnects.
+forward() {
+  while true; do
+    kubectl -n demo port-forward "svc/$1" "$2" >/dev/null 2>&1 || true
+    sleep 1
+  done
+}
+forward prometheus 9090:9090 &
+forward postgres 5432:5432 &
+forward payments-api 8081:8000 &
+trap 'kill 0' EXIT
 wait

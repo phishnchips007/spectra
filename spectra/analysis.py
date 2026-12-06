@@ -116,7 +116,9 @@ def _app_metrics(e: Evidence) -> list[Finding]:
         found.append(
             Finding(
                 kind="symptom",
-                statement=f"Error rate up to {worst['error_rate']:.0%} (p95 {worst['p95_ms']} ms) at {worst['t']}",
+                statement=f"Error rate up to {worst['error_rate']:.0%}"
+                + (f" (p95 {worst['p95_ms']} ms)" if worst.get("p95_ms") is not None else "")
+                + f" at {worst['t']}",
                 evidence_ids=[e.id],
             )
         )

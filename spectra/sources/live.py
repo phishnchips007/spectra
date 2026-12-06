@@ -219,8 +219,10 @@ class LiveSource:
             "kubernetes", {"deployment": target.app, "revisions": rollout_revisions(replicasets)}
         )
 
-    def _range(self, query: str, minutes: int) -> list[tuple[float, float]]:
-        end = time.time()
+    def _range(
+        self, query: str, minutes: int, end: float | None = None
+    ) -> list[tuple[float, float]]:
+        end = end or time.time()
         response = self.prometheus.get(
             "/api/v1/query_range",
             params={
@@ -266,8 +268,9 @@ class LiveSource:
 
     def get_app_metrics(self, target: Target, request: ToolRequest) -> ToolResult:
         minutes = request.window_minutes or 30
+        end = time.time()  # one end time for every query, so the series share timestamps
         series = {
-            name: dict(self._range(q.format(app=target.app), minutes))
+            name: dict(self._range(q.format(app=target.app), minutes, end))
             for name, q in APP_METRICS.items()
         }
         stamps = sorted(series["rps"])
@@ -278,14 +281,18 @@ class LiveSource:
 
         def value(name: str, t: float, digits: int) -> float:
             v = series[name].get(t, 0.0)
-            return 0.0 if v != v else round(v, digits)  # NaN when there is no traffic
+            return 0.0 if v != v else round(v, digits)  # a missing count means none happened
+
+        def p95(t: float) -> int | None:
+            v = series["p95_ms"].get(t)
+            return None if v is None or v != v else round(v)  # no latency data is not zero latency
 
         samples = [
             {
                 "t": datetime.fromtimestamp(t, UTC).isoformat(),
                 "rps": value("rps", t, 1),
                 "error_rate": value("error_rate", t, 3),
-                "p95_ms": round(value("p95_ms", t, 0)),
+                "p95_ms": p95(t),
                 "pool_in_use": int(value("pool_in_use", t, 0)),
                 "pool_idle": int(value("pool_idle", t, 0)),
                 "pool_waiting": int(value("pool_waiting", t, 0)),

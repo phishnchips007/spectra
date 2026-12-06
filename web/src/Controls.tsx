@@ -119,7 +119,7 @@ function ServiceRow({ service, health, busy, onFault, onInvestigate }: {
       <div>
         <p className="text-fg">
           {service.name}
-          <span className="figure ml-3 text-[13px] text-fg-3">v{service.version}</span>
+          <span className="figure ml-3 text-[13px] text-fg-3">{service.version.startsWith('v') ? service.version : `v${service.version}`}</span>
         </p>
         <p className="mt-1 text-[13px]">
           <span className={healthy ? 'text-positive' : 'text-negative'}>{state}</span>

@@ -61,3 +61,37 @@ def test_pod_summary_reads_oom_kill():
     assert summary["waiting_reason"] == "CrashLoopBackOff"
     assert summary["last_terminated"]["exit_code"] == 137
     assert summary["restarts"] == 4 and not summary["ready"]
+
+
+class FakePrometheus:
+    """Answers each range query with points stamped from the request's own end time, like Prometheus does."""
+
+    def get(self, path, params):
+        end = params["end"]
+        value = 4.9 if "histogram_quantile" in params["query"] else 10.0
+
+        class Response:
+            def raise_for_status(self):
+                pass
+
+            def json(self):
+                return {
+                    "data": {"result": [{"values": [[end - 15, str(value)], [end, str(value)]]}]}
+                }
+
+        return Response()
+
+
+def test_app_metrics_series_share_timestamps_so_latency_is_read():
+    from spectra.models import Target, ToolRequest
+    from spectra.sources.live import LiveSource
+
+    source = LiveSource.__new__(LiveSource)
+    source.prometheus = FakePrometheus()
+    result = source.get_app_metrics(
+        Target(namespace="demo", app="payments-api"),
+        ToolRequest(tool="get_app_metrics", pod=None, previous=None, window_minutes=2),
+    )
+    latest = result.data["samples"][-1]
+    assert latest["p95_ms"] == 5
+    assert latest["pool_in_use"] == 10
