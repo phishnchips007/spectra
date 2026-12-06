@@ -40,6 +40,7 @@ MAX_LOG_LINES = 40
 MAX_EXCERPT_CHARS = 2_000
 
 _REDACTIONS = [
+    (re.compile(r"\b\d{12}\.dkr\.ecr\.[a-z0-9-]+\.amazonaws\.com"), "[registry]"),
     (re.compile(r"(\b[a-z][a-z0-9+.-]*://)[^:\s/@]+:[^@\s]+@", re.I), r"\1[REDACTED]@"),
     (
         re.compile(r"\b(password|passwd|secret|token|api[_-]?key)(\s*[=:]\s*)\S+", re.I),

@@ -1,0 +1,2162 @@
+[
+ {
+  "at": "2026-12-06T06:26:07.687182+00:00",
+  "node": "start",
+  "kind": "started",
+  "target": {
+   "namespace": "demo",
+   "app": "payments-api",
+   "scenario": null
+  },
+  "model": "gpt-5-mini",
+  "budget": {
+   "rounds": 3,
+   "model_calls": 4,
+   "tool_calls": 20,
+   "input_tokens_per_call": 12000,
+   "total_tokens": 60000,
+   "seconds": 180,
+   "cost_usd": 0.5
+  }
+ },
+ {
+  "at": "2026-12-06T06:26:08.227738+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_pods",
+   "pod": null,
+   "previous": null,
+   "window_minutes": null
+  },
+  "status": "ok",
+  "evidence_id": "E1",
+  "error_message": null,
+  "evidence": {
+   "id": "E1",
+   "tool": "get_pods",
+   "source": "kubernetes",
+   "subject": "demo/payments-api",
+   "observed_at": "2026-12-06T06:26:07.786328Z",
+   "collected_at": "2026-12-06T06:26:07.786466Z",
+   "data": {
+    "pods": [
+     {
+      "name": "payments-api-55cb77b99d-7zfkt",
+      "phase": "Running",
+      "ready": true,
+      "restarts": 0,
+      "waiting_reason": null,
+      "last_terminated": null
+     },
+     {
+      "name": "payments-api-55cb77b99d-fss6n",
+      "phase": "Running",
+      "ready": true,
+      "restarts": 0,
+      "waiting_reason": null,
+      "last_terminated": null
+     }
+    ]
+   },
+   "excerpt": "{\"pods\":[{\"name\":\"payments-api-55cb77b99d-7zfkt\",\"phase\":\"Running\",\"ready\":true,\"restarts\":0,\"waiting_reason\":null,\"last_terminated\":null},{\"name\":\"payments-api-55cb77b99d-fss6n\",\"phase\":\"Running\",\"ready\":true,\"restarts\":0,\"waiting_reason\":null,\"last_terminated\":null}]}"
+  }
+ },
+ {
+  "at": "2026-12-06T06:26:08.228724+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_events",
+   "pod": null,
+   "previous": null,
+   "window_minutes": null
+  },
+  "status": "ok",
+  "evidence_id": "E2",
+  "error_message": null,
+  "evidence": {
+   "id": "E2",
+   "tool": "get_events",
+   "source": "kubernetes",
+   "subject": "demo/payments-api",
+   "observed_at": "2026-12-06T06:26:07.860918Z",
+   "collected_at": "2026-12-06T06:26:07.861636Z",
+   "data": {
+    "events": [
+     {
+      "time": "2026-12-06T06:24:09+00:00",
+      "type": "Normal",
+      "reason": "Killing",
+      "object": "pod/payments-api-5cb9dc7888-mjkhz",
+      "message": "Stopping container payments-api"
+     },
+     {
+      "time": "2026-12-06T06:24:09+00:00",
+      "type": "Normal",
+      "reason": "SuccessfulDelete",
+      "object": "replicaset/payments-api-5cb9dc7888",
+      "message": "Deleted pod: payments-api-5cb9dc7888-mjkhz"
+     },
+     {
+      "time": "2026-12-06T06:24:09+00:00",
+      "type": "Normal",
+      "reason": "ScalingReplicaSet",
+      "object": "deployment/payments-api",
+      "message": "Scaled down replica set payments-api-5cb9dc7888 from 1 to 0"
+     },
+     {
+      "time": "2026-12-06T06:24:04+00:00",
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "object": "pod/payments-api-55cb77b99d-7zfkt",
+      "message": "Readiness probe failed: Get \"http://10.0.2.43:8000/healthz\": dial tcp 10.0.2.43:8000: connect: connection refused"
+     },
+     {
+      "time": "2026-12-06T06:24:03+00:00",
+      "type": "Normal",
+      "reason": "Scheduled",
+      "object": "pod/payments-api-55cb77b99d-7zfkt",
+      "message": "Successfully assigned demo/payments-api-55cb77b99d-7zfkt to ip-10-0-2-12.ec2.internal"
+     },
+     {
+      "time": "2026-12-06T06:24:03+00:00",
+      "type": "Normal",
+      "reason": "Pulled",
+      "object": "pod/payments-api-55cb77b99d-7zfkt",
+      "message": "Container image \"[registry]/spectra/payments-api:2.1.0\" already present on machine and can be accessed by the pod"
+     },
+     {
+      "time": "2026-12-06T06:24:03+00:00",
+      "type": "Normal",
+      "reason": "Created",
+      "object": "pod/payments-api-55cb77b99d-7zfkt",
+      "message": "Container created"
+     },
+     {
+      "time": "2026-12-06T06:24:03+00:00",
+      "type": "Normal",
+      "reason": "Started",
+      "object": "pod/payments-api-55cb77b99d-7zfkt",
+      "message": "Container started"
+     },
+     {
+      "time": "2026-12-06T06:24:03+00:00",
+      "type": "Normal",
+      "reason": "SuccessfulCreate",
+      "object": "replicaset/payments-api-55cb77b99d",
+      "message": "Created pod: payments-api-55cb77b99d-7zfkt"
+     },
+     {
+      "time": "2026-12-06T06:24:03+00:00",
+      "type": "Normal",
+      "reason": "Killing",
+      "object": "pod/payments-api-5cb9dc7888-98lk4",
+      "message": "Stopping container payments-api"
+     },
+     {
+      "time": "2026-12-06T06:24:03+00:00",
+      "type": "Normal",
+      "reason": "SuccessfulDelete",
+      "object": "replicaset/payments-api-5cb9dc7888",
+      "message": "Deleted pod: payments-api-5cb9dc7888-98lk4"
+     },
+     {
+      "time": "2026-12-06T06:24:03+00:00",
+      "type": "Normal",
+      "reason": "ScalingReplicaSet",
+      "object": "deployment/payments-api",
+      "message": "Scaled down replica set payments-api-5cb9dc7888 from 2 to 1"
+     },
+     {
+      "time": "2026-12-06T06:24:03+00:00",
+      "type": "Normal",
+      "reason": "ScalingReplicaSet",
+      "object": "deployment/payments-api",
+      "message": "Scaled up replica set payments-api-55cb77b99d from 1 to 2"
+     },
+     {
+      "time": "2026-12-06T06:23:58+00:00",
+      "type": "Normal",
+      "reason": "Created",
+      "object": "pod/payments-api-55cb77b99d-fss6n",
+      "message": "Container created"
+     },
+     {
+      "time": "2026-12-06T06:23:58+00:00",
+      "type": "Normal",
+      "reason": "Started",
+      "object": "pod/payments-api-55cb77b99d-fss6n",
+      "message": "Container started"
+     },
+     {
+      "time": "2026-12-06T06:23:58+00:00",
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "object": "pod/payments-api-55cb77b99d-fss6n",
+      "message": "Readiness probe failed: Get \"http://10.0.1.185:8000/healthz\": dial tcp 10.0.1.185:8000: connect: connection refused"
+     },
+     {
+      "time": "2026-12-06T06:23:57+00:00",
+      "type": "Normal",
+      "reason": "Scheduled",
+      "object": "pod/payments-api-55cb77b99d-fss6n",
+      "message": "Successfully assigned demo/payments-api-55cb77b99d-fss6n to ip-10-0-1-139.ec2.internal"
+     },
+     {
+      "time": "2026-12-06T06:23:57+00:00",
+      "type": "Normal",
+      "reason": "Pulled",
+      "object": "pod/payments-api-55cb77b99d-fss6n",
+      "message": "Container image \"[registry]/spectra/payments-api:2.1.0\" already present on machine and can be accessed by the pod"
+     },
+     {
+      "time": "2026-12-06T06:23:57+00:00",
+      "type": "Normal",
+      "reason": "SuccessfulCreate",
+      "object": "replicaset/payments-api-55cb77b99d",
+      "message": "Created pod: payments-api-55cb77b99d-fss6n"
+     },
+     {
+      "time": "2026-12-06T06:23:57+00:00",
+      "type": "Normal",
+      "reason": "ScalingReplicaSet",
+      "object": "deployment/payments-api",
+      "message": "Scaled up replica set payments-api-55cb77b99d from 0 to 1"
+     },
+     {
+      "time": "2026-12-06T06:18:44+00:00",
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "object": "pod/payments-api-55cb77b99d-422rq",
+      "message": "Readiness probe failed: Get \"http://10.0.2.43:8000/healthz\": dial tcp 10.0.2.43:8000: connect: connection refused"
+     },
+     {
+      "time": "2026-12-06T06:18:42+00:00",
+      "type": "Normal",
+      "reason": "Killing",
+      "object": "pod/payments-api-55cb77b99d-422rq",
+      "message": "Stopping container payments-api"
+     },
+     {
+      "time": "2026-12-06T06:18:42+00:00",
+      "type": "Normal",
+      "reason": "SuccessfulDelete",
+      "object": "replicaset/payments-api-55cb77b99d",
+      "message": "Deleted pod: payments-api-55cb77b99d-422rq"
+     },
+     {
+      "time": "2026-12-06T06:18:42+00:00",
+      "type": "Normal",
+      "reason": "ScalingReplicaSet",
+      "object": "deployment/payments-api",
+      "message": "Scaled down replica set payments-api-55cb77b99d from 1 to 0"
+     },
+     {
+      "time": "2026-12-06T06:18:37+00:00",
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "object": "pod/payments-api-55cb77b99d-qxkn2",
+      "message": "Readiness probe failed: Get \"http://10.0.1.185:8000/healthz\": dial tcp 10.0.1.185:8000: connect: connection refused"
+     },
+     {
+      "time": "2026-12-06T06:18:37+00:00",
+      "type": "Normal",
+      "reason": "Pulled",
+      "object": "pod/payments-api-5cb9dc7888-mjkhz",
+      "message": "Container image \"[registry]/spectra/payments-api:2.0.3\" already present on machine and can be accessed by the pod"
+     },
+     {
+      "time": "2026-12-06T06:18:37+00:00",
+      "type": "Normal",
+      "reason": "Created",
+      "object": "pod/payments-api-5cb9dc7888-mjkhz",
+      "message": "Container created"
+     },
+     {
+      "time": "2026-12-06T06:18:37+00:00",
+      "type": "Normal",
+      "reason": "Started",
+      "object": "pod/payments-api-5cb9dc7888-mjkhz",
+      "message": "Container started"
+     },
+     {
+      "time": "2026-12-06T06:18:37+00:00",
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "object": "pod/payments-api-5cb9dc7888-mjkhz",
+      "message": "Readiness probe failed: Get \"http://10.0.2.198:8000/healthz\": dial tcp 10.0.2.198:8000: connect: connection refused"
+     },
+     {
+      "time": "2026-12-06T06:18:36+00:00",
+      "type": "Normal",
+      "reason": "Killing",
+      "object": "pod/payments-api-55cb77b99d-qxkn2",
+      "message": "Stopping container payments-api"
+     }
+    ]
+   },
+   "excerpt": "{\"events\":[{\"time\":\"2026-12-06T06:24:09+00:00\",\"type\":\"Normal\",\"reason\":\"Killing\",\"object\":\"pod/payments-api-5cb9dc7888-mjkhz\",\"message\":\"Stopping container payments-api\"},{\"time\":\"2026-12-06T06:24:09+00:00\",\"type\":\"Normal\",\"reason\":\"SuccessfulDelete\",\"object\":\"replicaset/payments-api-5cb9dc7888\",\"message\":\"Deleted pod: payments-api-5cb9dc7888-mjkhz\"},{\"time\":\"2026-12-06T06:24:09+00:00\",\"type\":\"Normal\",\"reason\":\"ScalingReplicaSet\",\"object\":\"deployment/payments-api\",\"message\":\"Scaled down replica set payments-api-5cb9dc7888 from 1 to 0\"},{\"time\":\"2026-12-06T06:24:04+00:00\",\"type\":\"Warning\",\"reason\":\"Unhealthy\",\"object\":\"pod/payments-api-55cb77b99d-7zfkt\",\"message\":\"Readiness probe failed: Get \\\"http://10.0.2.43:8000/healthz\\\": dial tcp 10.0.2.43:8000: connect: connection refused\"},{\"time\":\"2026-12-06T06:24:03+00:00\",\"type\":\"Normal\",\"reason\":\"Scheduled\",\"object\":\"pod/payments-api-55cb77b99d-7zfkt\",\"message\":\"Successfully assigned demo/payments-api-55cb77b99d-7zfkt to ip-10-0-2-12.ec2.internal\"},{\"time\":\"2026-12-06T06:24:03+00:00\",\"type\":\"Normal\",\"reason\":\"Pulled\",\"object\":\"pod/payments-api-55cb77b99d-7zfkt\",\"message\":\"Container image \\\"[registry]/spectra/payments-api:2.1.0\\\" already present on machine and can be accessed by the pod\"},{\"time\":\"2026-12-06T06:24:03+00:00\",\"type\":\"Normal\",\"reason\":\"Created\",\"object\":\"pod/payments-api-55cb77b99d-7zfkt\",\"message\":\"Container created\"},{\"time\":\"2026-12-06T06:24:03+00:00\",\"type\":\"Normal\",\"reason\":\"Started\",\"object\":\"pod/payments-api-55cb77b99d-7zfkt\",\"message\":\"Container started\"},{\"time\":\"2026-12-06T06:24:03+00:00\",\"type\":\"Normal\",\"reason\":\"SuccessfulCreate\",\"object\":\"replicaset/payments-api-55cb77b99d\",\"message\":\"Created pod: payments-api-55cb77b99d-7zfkt\"},{\"time\":\"2026-12-06T06:24:03+00:00\",\"type\":\"Normal\",\"reason\":\"Killing\",\"object\":\"pod/payments-api-5cb9dc7888-98lk4\",\"message\":\"Stopping container payments-api\"},{\"time\":\"2026-12-06T06:24:03+00:00\",\"type\":\"Normal\",\"reason\":\"SuccessfulDelet...[truncated]"
+  }
+ },
+ {
+  "at": "2026-12-06T06:26:08.229375+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_pod_logs",
+   "pod": null,
+   "previous": true,
+   "window_minutes": null
+  },
+  "status": "ok",
+  "evidence_id": "E3",
+  "error_message": null,
+  "evidence": {
+   "id": "E3",
+   "tool": "get_pod_logs",
+   "source": "kubernetes",
+   "subject": "demo/payments-api-55cb77b99d-7zfkt",
+   "observed_at": "2026-12-06T06:26:07.928470Z",
+   "collected_at": "2026-12-06T06:26:07.930846Z",
+   "data": {
+    "pod": "payments-api-55cb77b99d-7zfkt",
+    "previous": false,
+    "lines": [
+     "INFO:     Started server process [1]",
+     "INFO:     Waiting for application startup.",
+     "INFO starting payments-api 2.1.0",
+     "INFO:     Application startup complete.",
+     "INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)",
+     "WARNING validation failed: unknown currency XXX",
+     "WARNING validation failed: amount must be positive",
+     "WARNING validation failed: unknown currency XXX",
+     "WARNING validation failed: amount must be positive",
+     "WARNING validation failed: amount must be positive",
+     "WARNING validation failed: amount must be positive",
+     "WARNING validation failed: amount must be positive",
+     "WARNING validation failed: unknown currency XXX",
+     "WARNING validation failed: amount must be positive",
+     "WARNING validation failed: unknown currency XXX",
+     "WARNING validation failed: unknown currency XXX",
+     "WARNING validation failed: unknown currency XXX",
+     "WARNING validation failed: unknown currency XXX",
+     "WARNING validation failed: amount must be positive",
+     "WARNING validation failed: amount must be positive",
+     "WARNING validation failed: unknown currency XXX",
+     "WARNING validation failed: amount must be positive",
+     "WARNING validation failed: unknown currency XXX",
+     "WARNING validation failed: amount must be positive",
+     "WARNING validation failed: amount must be positive",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)",
+     "ERROR database pool exhausted: no connection within 5 s (pool size 20)"
+    ]
+   },
+   "excerpt": "INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)\nWARNING validation failed: unknown currency XXX  (x9)\nWARNING validation failed: amount must be positive  (x11)\nERROR database pool exhausted: no connection within 5 s (pool size 20)  (x269)"
+  }
+ },
+ {
+  "at": "2026-12-06T06:26:08.230047+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_resource_usage",
+   "pod": null,
+   "previous": null,
+   "window_minutes": 30
+  },
+  "status": "ok",
+  "evidence_id": "E4",
+  "error_message": null,
+  "evidence": {
+   "id": "E4",
+   "tool": "get_resource_usage",
+   "source": "prometheus",
+   "subject": "demo/payments-api-55cb77b99d-7zfkt",
+   "observed_at": "2026-12-06T06:26:08.020403Z",
+   "collected_at": "2026-12-06T06:26:08.020502Z",
+   "data": {
+    "pod": "payments-api-55cb77b99d-7zfkt",
+    "limit_mib": 256,
+    "request_mib": 128,
+    "samples": [
+     {
+      "t": "2026-12-06T06:26:07.956000+00:00",
+      "mib": 47
+     }
+    ]
+   },
+   "excerpt": "{\"pod\":\"payments-api-55cb77b99d-7zfkt\",\"limit_mib\":256,\"request_mib\":128,\"samples\":[{\"t\":\"2026-12-06T06:26:07.956000+00:00\",\"mib\":47}]}"
+  }
+ },
+ {
+  "at": "2026-12-06T06:26:08.230546+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_app_metrics",
+   "pod": null,
+   "previous": null,
+   "window_minutes": 30
+  },
+  "status": "ok",
+  "evidence_id": "E5",
+  "error_message": null,
+  "evidence": {
+   "id": "E5",
+   "tool": "get_app_metrics",
+   "source": "prometheus",
+   "subject": "demo/payments-api",
+   "observed_at": "2026-12-06T06:26:08.141894Z",
+   "collected_at": "2026-12-06T06:26:08.141997Z",
+   "data": {
+    "window_minutes": 30,
+    "samples": [
+     {
+      "t": "2026-12-06T06:16:08.021000+00:00",
+      "rps": 7.5,
+      "error_rate": 0.0,
+      "p95_ms": 5,
+      "pool_in_use": 18,
+      "pool_idle": 2,
+      "pool_waiting": 0
+     },
+     {
+      "t": "2026-12-06T06:18:38.021000+00:00",
+      "rps": 10.0,
+      "error_rate": 1.0,
+      "p95_ms": 7375,
+      "pool_in_use": 40,
+      "pool_idle": 0,
+      "pool_waiting": 1141
+     },
+     {
+      "t": "2026-12-06T06:21:08.021000+00:00",
+      "rps": 10.2,
+      "error_rate": 0.0,
+      "p95_ms": 5,
+      "pool_in_use": 0,
+      "pool_idle": 4,
+      "pool_waiting": 0
+     },
+     {
+      "t": "2026-12-06T06:23:38.021000+00:00",
+      "rps": 10.0,
+      "error_rate": 0.0,
+      "p95_ms": 5,
+      "pool_in_use": 0,
+      "pool_idle": 4,
+      "pool_waiting": 0
+     },
+     {
+      "t": "2026-12-06T06:26:08.021000+00:00",
+      "rps": 8.8,
+      "error_rate": 0.874,
+      "p95_ms": 7358,
+      "pool_in_use": 40,
+      "pool_idle": 0,
+      "pool_waiting": 461
+     }
+    ]
+   },
+   "excerpt": "{\"window_minutes\":30,\"samples\":[{\"t\":\"2026-12-06T06:16:08.021000+00:00\",\"rps\":7.5,\"error_rate\":0.0,\"p95_ms\":5,\"pool_in_use\":18,\"pool_idle\":2,\"pool_waiting\":0},{\"t\":\"2026-12-06T06:18:38.021000+00:00\",\"rps\":10.0,\"error_rate\":1.0,\"p95_ms\":7375,\"pool_in_use\":40,\"pool_idle\":0,\"pool_waiting\":1141},{\"t\":\"2026-12-06T06:21:08.021000+00:00\",\"rps\":10.2,\"error_rate\":0.0,\"p95_ms\":5,\"pool_in_use\":0,\"pool_idle\":4,\"pool_waiting\":0},{\"t\":\"2026-12-06T06:23:38.021000+00:00\",\"rps\":10.0,\"error_rate\":0.0,\"p95_ms\":5,\"pool_in_use\":0,\"pool_idle\":4,\"pool_waiting\":0},{\"t\":\"2026-12-06T06:26:08.021000+00:00\",\"rps\":8.8,\"error_rate\":0.874,\"p95_ms\":7358,\"pool_in_use\":40,\"pool_idle\":0,\"pool_waiting\":461}]}"
+  }
+ },
+ {
+  "at": "2026-12-06T06:26:08.231093+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_rollout_history",
+   "pod": null,
+   "previous": null,
+   "window_minutes": null
+  },
+  "status": "ok",
+  "evidence_id": "E6",
+  "error_message": null,
+  "evidence": {
+   "id": "E6",
+   "tool": "get_rollout_history",
+   "source": "kubernetes",
+   "subject": "demo/payments-api",
+   "observed_at": "2026-12-06T06:26:08.227543Z",
+   "collected_at": "2026-12-06T06:26:08.227645Z",
+   "data": {
+    "deployment": "payments-api",
+    "revisions": [
+     {
+      "revision": 3,
+      "time": "2026-12-06T06:14:21+00:00",
+      "image": "payments-api:2.0.3",
+      "change_cause": "spectra rollback to revision 1 (payments-api:2.0.3)",
+      "changes": []
+     },
+     {
+      "revision": 4,
+      "time": "2026-12-06T06:15:13+00:00",
+      "image": "payments-api:2.1.0",
+      "change_cause": "ship payments-api 2.1.0",
+      "changes": [
+       "image: payments-api:2.0.3 -> payments-api:2.1.0"
+      ]
+     }
+    ]
+   },
+   "excerpt": "{\"deployment\":\"payments-api\",\"revisions\":[{\"revision\":3,\"time\":\"2026-12-06T06:14:21+00:00\",\"image\":\"payments-api:2.0.3\",\"change_cause\":\"spectra rollback to revision 1 (payments-api:2.0.3)\",\"changes\":[]},{\"revision\":4,\"time\":\"2026-12-06T06:15:13+00:00\",\"image\":\"payments-api:2.1.0\",\"change_cause\":\"ship payments-api 2.1.0\",\"changes\":[\"image: payments-api:2.0.3 -> payments-api:2.1.0\"]}]}"
+  }
+ },
+ {
+  "at": "2026-12-06T06:26:08.233477+00:00",
+  "node": "analyze",
+  "kind": "findings",
+  "findings": [
+   {
+    "kind": "contributing_factor",
+    "statement": "2026-12-06T06:24:09+00:00: deployment/payments-api ScalingReplicaSet: Scaled down replica set payments-api-5cb9dc7888 from 1 to 0",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "2026-12-06T06:24:03+00:00: deployment/payments-api ScalingReplicaSet: Scaled down replica set payments-api-5cb9dc7888 from 2 to 1",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "2026-12-06T06:24:03+00:00: deployment/payments-api ScalingReplicaSet: Scaled up replica set payments-api-55cb77b99d from 1 to 2",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "2026-12-06T06:23:57+00:00: deployment/payments-api ScalingReplicaSet: Scaled up replica set payments-api-55cb77b99d from 0 to 1",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "2026-12-06T06:18:42+00:00: deployment/payments-api ScalingReplicaSet: Scaled down replica set payments-api-55cb77b99d from 1 to 0",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "Requests timed out waiting for a database connection from the pool",
+    "evidence_ids": [
+     "E3"
+    ]
+   },
+   {
+    "kind": "symptom",
+    "statement": "Error rate up to 100% (p95 7375 ms) at 2026-12-06T06:18:38.021000+00:00",
+    "evidence_ids": [
+     "E5"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "Request rate 7.5-10.2 rps from 2026-12-06T06:16:08.021000+00:00 to 2026-12-06T06:26:08.021000+00:00",
+    "evidence_ids": [
+     "E5"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "DB pool in use rose from 18 at 2026-12-06T06:16:08.021000+00:00 to 40 at 2026-12-06T06:18:38.021000+00:00",
+    "evidence_ids": [
+     "E5"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "Up to 1141 requests waiting for a DB pool connection",
+    "evidence_ids": [
+     "E5"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "Latest revision 4 (payments-api:2.1.0) rolled out at 2026-12-06T06:15:13+00:00: image: payments-api:2.0.3 -> payments-api:2.1.0",
+    "evidence_ids": [
+     "E6"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:26:25.560761+00:00",
+  "node": "reason",
+  "kind": "model_call",
+  "model": "gpt-5-mini",
+  "prompt_sha256": "cef0e1b44c716fc6774be8e26c3088baee47b3872ed88365ac0382e0d11b16ae",
+  "prompt_chars": 9440,
+  "usage": {
+   "model_calls": 1,
+   "tool_calls": 0,
+   "input_tokens": 3428,
+   "cached_input_tokens": 0,
+   "output_tokens": 1645,
+   "estimated_cost_usd": 0.004147
+  },
+  "error": null
+ },
+ {
+  "at": "2026-12-06T06:26:25.562025+00:00",
+  "node": "reason",
+  "kind": "hypotheses",
+  "hypotheses": [
+   {
+    "statement": "The deployment roll-out to revision 4 (payments-api:2.1.0) introduced a change that caused the application to exhaust its database connection pool, causing request timeouts and the spike in errors/latency.",
+    "status": "supported",
+    "supporting_ids": [
+     "E6",
+     "E3",
+     "E5"
+    ],
+    "contradicting_ids": [
+     "E4"
+    ],
+    "missing_evidence": [
+     "The exact DB pool configuration change between revisions (per-revision config or environment variables)",
+     "Postgres connection counts on the DB side to show total connections opened by pods during the incident"
+    ],
+    "rationale": "The new revision 4 (payments-api:2.1.0) rolled out at 2026-12-06T06:15:13 (E6). Shortly afterward, metrics show the DB pool in-use rose to 40 and pool_waiting reached 1141 with a concurrent error spike and p95 latency jump at 06:18:38 (E5). Pod logs from a running pod include repeated errors 'database pool exhausted: no connection within 5 s (pool size 20)' (E3), directly showing individual pods are hitting a pool size limit of 20. The timing (rollout ~06:15, pool exhaustion ~06:18) links the rollout to the observed DB pool exhaustion and resulting request failures. Resource usage in the pod was low (47 MiB working set) so OOM or node resource limits are not the cause (E4).",
+    "recommended_action": "rollback"
+   },
+   {
+    "statement": "A transient increase in request rate (traffic spike) around 06:16\u201306:18 caused legitimate overload of the DB connection pool and produced the observed errors, independent of the new revision.",
+    "status": "proposed",
+    "supporting_ids": [
+     "E5"
+    ],
+    "contradicting_ids": [
+     "E6",
+     "E3"
+    ],
+    "missing_evidence": [
+     "Longer history of request rate and DB pool usage before the rollout to show whether similar rps produced similar pool utilization",
+     "Per-revision/app config showing pool sizes before and after the rollout"
+    ],
+    "rationale": "Metrics show rps increased from ~7.5 to ~10.0 leading up to the error spike at 06:18:38, which could increase DB demand (E5). However, the log-level evidence of 'pool size 20' and the rollout immediately before the incident (E3, E6) suggest a configuration or behavioral change introduced by the revision is a more likely primary cause than a modest rps increase alone.",
+    "recommended_action": "capacity_review"
+   },
+   {
+    "statement": "Pod readiness failures or pod churn temporarily reduced available replicas, reducing DB connection capacity and contributing to pool exhaustion.",
+    "status": "proposed",
+    "supporting_ids": [
+     "E2",
+     "E5"
+    ],
+    "contradicting_ids": [
+     "E1"
+    ],
+    "missing_evidence": [
+     "Timeline of exact replica counts serving traffic at the 06:18:38 spike (which pods were Ready at that moment)",
+     "Per-pod connection counts during the incident"
+    ],
+    "rationale": "Events show a readiness probe failure for one new pod at 06:24:04 (E2) and there was scaling activity around the rollout (E2). If replicas were transiently reduced while demand persisted, capacity to serve DB connections could have been lower. However, at 06:26 two pods are running and ready (E1), and the main pool exhaustion and error spike occurred at 06:18:38 (E5) before the reported readiness failure at 06:24:04, so readiness failures seen later do not fully explain the primary spike.",
+    "recommended_action": "restart"
+   }
+  ],
+  "downgraded": [],
+  "requested": [
+   {
+    "tool": "get_db_connections",
+    "pod": null,
+    "previous": null,
+    "window_minutes": 30
+   }
+  ],
+  "summary": "Revision 4 (payments-api:2.1.0) rolled out just before the incident (E6). Shortly after, the app observed DB pool exhaustion errors in pod logs (E3) and app metrics show pool_in_use=40 and pool_waiting up to 1141 with error/p95 spikes (E5). Pod resource usage was low (E4), so the likely root cause is a change introduced by the new image/config that results in exhausting DB connections; rollback to the previous revision is the fastest mitigation. To confirm, fetch DB-side connection counts and the exact DB-pool config changes introduced in the rollout."
+ },
+ {
+  "at": "2026-12-06T06:26:25.799100+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_db_connections",
+   "pod": null,
+   "previous": null,
+   "window_minutes": 30
+  },
+  "status": "ok",
+  "evidence_id": "E7",
+  "error_message": null,
+  "evidence": {
+   "id": "E7",
+   "tool": "get_db_connections",
+   "source": "postgres",
+   "subject": "demo/payments-api",
+   "observed_at": "2026-12-06T06:26:25.798654Z",
+   "collected_at": "2026-12-06T06:26:25.798834Z",
+   "data": {
+    "database": "payments",
+    "max_connections": 100,
+    "by_state": {
+     "idle in transaction": 40
+    },
+    "by_application": {
+     "payments-api": 40
+    },
+    "oldest_idle_in_transaction_seconds": 141
+   },
+   "excerpt": "{\"database\":\"payments\",\"max_connections\":100,\"by_state\":{\"idle in transaction\":40},\"by_application\":{\"payments-api\":40},\"oldest_idle_in_transaction_seconds\":141}"
+  }
+ },
+ {
+  "at": "2026-12-06T06:26:25.804908+00:00",
+  "node": "analyze",
+  "kind": "findings",
+  "findings": [
+   {
+    "kind": "contributing_factor",
+    "statement": "2026-12-06T06:24:09+00:00: deployment/payments-api ScalingReplicaSet: Scaled down replica set payments-api-5cb9dc7888 from 1 to 0",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "2026-12-06T06:24:03+00:00: deployment/payments-api ScalingReplicaSet: Scaled down replica set payments-api-5cb9dc7888 from 2 to 1",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "2026-12-06T06:24:03+00:00: deployment/payments-api ScalingReplicaSet: Scaled up replica set payments-api-55cb77b99d from 1 to 2",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "2026-12-06T06:23:57+00:00: deployment/payments-api ScalingReplicaSet: Scaled up replica set payments-api-55cb77b99d from 0 to 1",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "2026-12-06T06:18:42+00:00: deployment/payments-api ScalingReplicaSet: Scaled down replica set payments-api-55cb77b99d from 1 to 0",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "Requests timed out waiting for a database connection from the pool",
+    "evidence_ids": [
+     "E3"
+    ]
+   },
+   {
+    "kind": "symptom",
+    "statement": "Error rate up to 100% (p95 7375 ms) at 2026-12-06T06:18:38.021000+00:00",
+    "evidence_ids": [
+     "E5"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "Request rate 7.5-10.2 rps from 2026-12-06T06:16:08.021000+00:00 to 2026-12-06T06:26:08.021000+00:00",
+    "evidence_ids": [
+     "E5"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "DB pool in use rose from 18 at 2026-12-06T06:16:08.021000+00:00 to 40 at 2026-12-06T06:18:38.021000+00:00",
+    "evidence_ids": [
+     "E5"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "Up to 1141 requests waiting for a DB pool connection",
+    "evidence_ids": [
+     "E5"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "Latest revision 4 (payments-api:2.1.0) rolled out at 2026-12-06T06:15:13+00:00: image: payments-api:2.0.3 -> payments-api:2.1.0",
+    "evidence_ids": [
+     "E6"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "40 connections idle in transaction, oldest 141 s",
+    "evidence_ids": [
+     "E7"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:26:38.694779+00:00",
+  "node": "reason",
+  "kind": "model_call",
+  "model": "gpt-5-mini",
+  "prompt_sha256": "2309792d421ba0c0b68d9881a93d28bf83609f5bfb40830cfe9703c2a9d07a4b",
+  "prompt_chars": 6733,
+  "usage": {
+   "model_calls": 1,
+   "tool_calls": 0,
+   "input_tokens": 2322,
+   "cached_input_tokens": 0,
+   "output_tokens": 1592,
+   "estimated_cost_usd": 0.0037645
+  },
+  "error": null
+ },
+ {
+  "at": "2026-12-06T06:26:38.697050+00:00",
+  "node": "reason",
+  "kind": "hypotheses",
+  "hypotheses": [
+   {
+    "statement": "The deployment roll-out to revision 4 (payments-api:2.1.0) introduced a change that caused the application to exhaust its database connection pool, producing request timeouts, high latency, and errors.",
+    "status": "supported",
+    "supporting_ids": [
+     "E6",
+     "E5",
+     "E7",
+     "E3"
+    ],
+    "contradicting_ids": [
+     "E2"
+    ],
+    "missing_evidence": [],
+    "rationale": "Revision 4 (payments-api:2.1.0) was rolled out at 2026-12-06T06:15:13 (E6). Shortly after the rollout the DB pool in use jumped and many requests were queued waiting for a connection (E5), and the database shows 40 connections in state \"idle in transaction\" attributed to the payments-api application with the oldest idle-in-transaction 141s (E7). Pod logs also report requests timing out waiting for a database connection (E3). The event stream shows replicaset scaling activity at the same time (E2) but that scaling is consistent with the rollout activity and does not explain the DB connections stuck in idle-in-transaction; therefore the most likely root cause is a behavioral change introduced in the new image (for example: a regression that leaves transactions open or increases per-request connection usage) rather than unrelated infrastructure churn. Recommendation: rollback to the prior revision (the immediate previous rollout before payments-api:2.1.0) to restore a known-good behavior and relieve the DB pool exhaustion while debugging the change (rollback).",
+    "recommended_action": "rollback"
+   },
+   {
+    "statement": "A transient increase in external traffic (a short spike around 06:16\u201306:18) overloaded the database connection pool and produced the observed errors, independent of the new revision.",
+    "status": "proposed",
+    "supporting_ids": [
+     "E5"
+    ],
+    "contradicting_ids": [
+     "E6",
+     "E7"
+    ],
+    "missing_evidence": [
+     "external request logs (ingress/load\u2011balancer) showing a sudden traffic spike",
+     "longer-range request-rate metrics before 06:16 to establish baseline"
+    ],
+    "rationale": "App metrics show request rate of 7.5\u201310.2 rps during 06:16\u201306:26 (E5), but that magnitude alone does not prove an unusual spike and we have no separate traffic logs. The DB connection state (40 idle-in-transaction connections attributed to payments-api; oldest 141s) and the deployment rollout shortly before the symptom onset (E7, E6) point to an application change rather than pure traffic surge. Without external traffic records or a larger metrics window we cannot confirm or refute a transient traffic overload. Recommended next steps to validate would be to review ingress/nginx/load-balancer logs and a longer metrics history; if traffic spike were confirmed the action would be capacity_review.",
+    "recommended_action": "capacity_review"
+   },
+   {
+    "statement": "Pod readiness failures or pod churn (temporary reduction in healthy replicas) reduced overall capacity for DB connections and contributed to pool exhaustion.",
+    "status": "proposed",
+    "supporting_ids": [
+     "E2",
+     "E1"
+    ],
+    "contradicting_ids": [
+     "E6",
+     "E5"
+    ],
+    "missing_evidence": [
+     "per-replica connection counts over time",
+     "pod readiness probe failure events or pod status timeline showing replicas unavailable"
+    ],
+    "rationale": "Events show scaling activity of the deployment\u2019s replica sets around the incident window (scale down/up of replica sets at 06:18\u201306:24) consistent with rollout-induced pod churn (E2). Pod list information was collected (E1) but does not by itself prove sustained reduced replica count at the exact failure time. The rollout (E6) explains the pod churn as expected behavior during a deployment; however the app metrics indicate DB pool saturation and idle-in-transaction connections (E5, E7) which suggests an application-level problem rather than mere temporary loss of replicas. Pod churn could have amplified the impact (less total pool capacity while connections were stuck), but we lack pod-level timelines showing reduced ready replicas concurrent with the peak waiting requests. If investigation showed reduced ready replicas independent of the rollout, a restart or manual scaling could be appropriate; as-is this hypothesis remains proposed.",
+    "recommended_action": "restart"
+   }
+  ],
+  "downgraded": [],
+  "requested": [],
+  "summary": "Evidence from rollout history (E6), app metrics (E5), DB connection state (E7), and pod logs (E3) support that the new revision (payments-api:2.1.0) introduced a regression that led to DB connection exhaustion (supported). Two alternate explanations (traffic spike, pod churn) remain possible but are only partially supported and require additional logs/metrics to confirm. Immediate recommended action: roll back to the previous known-good revision to restore service while debugging the new release's handling of DB connections."
+ },
+ {
+  "at": "2026-12-06T06:26:38.699644+00:00",
+  "node": "report",
+  "kind": "completed",
+  "recommendation": "rollback",
+  "rounds": 2,
+  "usage": {
+   "model_calls": 2,
+   "tool_calls": 7,
+   "input_tokens": 5750,
+   "cached_input_tokens": 0,
+   "output_tokens": 3237,
+   "estimated_cost_usd": 0.0079115
+  }
+ },
+ {
+  "at": "2026-12-06T06:26:38.701556+00:00",
+  "node": "remediation",
+  "kind": "proposed",
+  "action": "rollback",
+  "namespace": "demo",
+  "deployment": "payments-api",
+  "hypothesis": "The deployment roll-out to revision 4 (payments-api:2.1.0) introduced a change that caused the application to exhaust its database connection pool, producing request timeouts, high latency, and errors.",
+  "evidence_ids": [
+   "E6",
+   "E5",
+   "E7",
+   "E3"
+  ],
+  "why": "The supported cause is a change in the latest release, so reverting that release removes the cause itself instead of easing the symptoms."
+ },
+ {
+  "at": "2026-12-06T06:26:49.269752+00:00",
+  "node": "approval",
+  "kind": "approval",
+  "decision": "approve",
+  "by": "owner"
+ },
+ {
+  "at": "2026-12-06T06:26:49.616276+00:00",
+  "node": "remediation",
+  "kind": "executed",
+  "from_revision": 4,
+  "to_revision": 3,
+  "from_image": "payments-api:2.1.0",
+  "to_image": "payments-api:2.0.3"
+ },
+ {
+  "at": "2026-12-06T06:27:05.585347+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:27:04.808316Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 1.0,
+   "p95_ms": 7375.0,
+   "db_connections": 24,
+   "db_max": 100,
+   "memory_share": 0.19140625,
+   "functional_ok": false,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "not_recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": false,
+    "measured": "100.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": false,
+    "measured": "7375 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "24 of 100, was 24",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 19% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": false,
+    "measured": "failed",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:27:21.625163+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:27:20.597483Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 0.774,
+   "p95_ms": 7339.0,
+   "db_connections": 4,
+   "db_max": 100,
+   "memory_share": 0.16796875,
+   "functional_ok": true,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "not_recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": false,
+    "measured": "77.40%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": false,
+    "measured": "7339 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 24",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 19% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:27:37.803428+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:27:36.636200Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 0.256,
+   "p95_ms": 7012.0,
+   "db_connections": 4,
+   "db_max": 100,
+   "memory_share": 0.16796875,
+   "functional_ok": true,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "not_recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": false,
+    "measured": "25.60%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": false,
+    "measured": "7012 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 24",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 19% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:27:54.042947+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:27:52.815214Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 0.0,
+   "p95_ms": 5.0,
+   "db_connections": 4,
+   "db_max": 100,
+   "memory_share": 0.16796875,
+   "functional_ok": true,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": true,
+    "measured": "0.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": true,
+    "measured": "5 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 24",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 19% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:28:10.222508+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:28:09.055098Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 0.0,
+   "p95_ms": 5.0,
+   "db_connections": 4,
+   "db_max": 100,
+   "memory_share": 0.16796875,
+   "functional_ok": true,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": true,
+    "measured": "0.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": true,
+    "measured": "5 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 24",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 19% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:28:26.684077+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:28:25.234629Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 0.0,
+   "p95_ms": 5.0,
+   "db_connections": 4,
+   "db_max": 100,
+   "memory_share": 0.16796875,
+   "functional_ok": true,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": true,
+    "measured": "0.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": true,
+    "measured": "5 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 24",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 19% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:28:42.884614+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:28:41.691198Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 0.0,
+   "p95_ms": 5.0,
+   "db_connections": 4,
+   "db_max": 100,
+   "memory_share": 0.16796875,
+   "functional_ok": true,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": true,
+    "measured": "0.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": true,
+    "measured": "5 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 24",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 19% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:28:58.791900+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:28:57.890904Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 0.0,
+   "p95_ms": 5.0,
+   "db_connections": 4,
+   "db_max": 100,
+   "memory_share": 0.16796875,
+   "functional_ok": true,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": true,
+    "measured": "0.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": true,
+    "measured": "5 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 24",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 19% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:29:14.687730+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:29:13.799915Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 0.0,
+   "p95_ms": 5.0,
+   "db_connections": 4,
+   "db_max": 100,
+   "memory_share": 0.16796875,
+   "functional_ok": true,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": true,
+    "measured": "0.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": true,
+    "measured": "5 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 24",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 19% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:29:30.566211+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:29:29.699758Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 0.0,
+   "p95_ms": 5.0,
+   "db_connections": 4,
+   "db_max": 100,
+   "memory_share": 0.16796875,
+   "functional_ok": true,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": true,
+    "measured": "0.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": true,
+    "measured": "5 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 24",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 19% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:29:46.477759+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:29:45.572627Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 0.0,
+   "p95_ms": 5.0,
+   "db_connections": 4,
+   "db_max": 100,
+   "memory_share": 0.16796875,
+   "functional_ok": true,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": true,
+    "measured": "0.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": true,
+    "measured": "5 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 24",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 19% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:30:02.371226+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:30:01.489307Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 0.0,
+   "p95_ms": 5.0,
+   "db_connections": 4,
+   "db_max": 100,
+   "memory_share": 0.16796875,
+   "functional_ok": true,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": true,
+    "measured": "0.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": true,
+    "measured": "5 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 24",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 19% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:30:18.268249+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:30:17.383122Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 0.0,
+   "p95_ms": 5.0,
+   "db_connections": 4,
+   "db_max": 100,
+   "memory_share": 0.16796875,
+   "functional_ok": true,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": true,
+    "measured": "0.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": true,
+    "measured": "5 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 24",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 19% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:30:18.269339+00:00",
+  "node": "verify",
+  "kind": "verified",
+  "status": "recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": true,
+    "measured": "0.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": true,
+    "measured": "5 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 24",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 19% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ }
+]

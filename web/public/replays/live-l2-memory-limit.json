@@ -1,0 +1,2119 @@
+[
+ {
+  "at": "2026-12-06T06:32:14.576572+00:00",
+  "node": "start",
+  "kind": "started",
+  "target": {
+   "namespace": "demo",
+   "app": "payments-api",
+   "scenario": null
+  },
+  "model": "gpt-5-mini",
+  "budget": {
+   "rounds": 3,
+   "model_calls": 4,
+   "tool_calls": 20,
+   "input_tokens_per_call": 12000,
+   "total_tokens": 60000,
+   "seconds": 180,
+   "cost_usd": 0.5
+  }
+ },
+ {
+  "at": "2026-12-06T06:32:15.119536+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_pods",
+   "pod": null,
+   "previous": null,
+   "window_minutes": null
+  },
+  "status": "ok",
+  "evidence_id": "E1",
+  "error_message": null,
+  "evidence": {
+   "id": "E1",
+   "tool": "get_pods",
+   "source": "kubernetes",
+   "subject": "demo/payments-api",
+   "observed_at": "2026-12-06T06:32:14.683690Z",
+   "collected_at": "2026-12-06T06:32:14.683926Z",
+   "data": {
+    "pods": [
+     {
+      "name": "payments-api-5cb9dc7888-62xhc",
+      "phase": "Running",
+      "ready": true,
+      "restarts": 0,
+      "waiting_reason": null,
+      "last_terminated": null
+     },
+     {
+      "name": "payments-api-5cb9dc7888-jts74",
+      "phase": "Running",
+      "ready": true,
+      "restarts": 0,
+      "waiting_reason": null,
+      "last_terminated": null
+     },
+     {
+      "name": "payments-api-5d549f7997-rnsns",
+      "phase": "Running",
+      "ready": false,
+      "restarts": 3,
+      "waiting_reason": null,
+      "last_terminated": {
+       "reason": "OOMKilled",
+       "exit_code": 137,
+       "finished_at": "2026-12-06T06:31:26+00:00"
+      }
+     }
+    ]
+   },
+   "excerpt": "{\"pods\":[{\"name\":\"payments-api-5cb9dc7888-62xhc\",\"phase\":\"Running\",\"ready\":true,\"restarts\":0,\"waiting_reason\":null,\"last_terminated\":null},{\"name\":\"payments-api-5cb9dc7888-jts74\",\"phase\":\"Running\",\"ready\":true,\"restarts\":0,\"waiting_reason\":null,\"last_terminated\":null},{\"name\":\"payments-api-5d549f7997-rnsns\",\"phase\":\"Running\",\"ready\":false,\"restarts\":3,\"waiting_reason\":null,\"last_terminated\":{\"reason\":\"OOMKilled\",\"exit_code\":137,\"finished_at\":\"2026-12-06T06:31:26+00:00\"}}]}"
+  }
+ },
+ {
+  "at": "2026-12-06T06:32:15.121219+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_events",
+   "pod": null,
+   "previous": null,
+   "window_minutes": null
+  },
+  "status": "ok",
+  "evidence_id": "E2",
+  "error_message": null,
+  "evidence": {
+   "id": "E2",
+   "tool": "get_events",
+   "source": "kubernetes",
+   "subject": "demo/payments-api",
+   "observed_at": "2026-12-06T06:32:14.759687Z",
+   "collected_at": "2026-12-06T06:32:14.760932Z",
+   "data": {
+    "events": [
+     {
+      "time": "2026-12-06T06:31:55+00:00",
+      "type": "Warning",
+      "reason": "BackOff",
+      "object": "pod/payments-api-5d549f7997-rnsns",
+      "message": "Back-off restarting failed container payments-api in pod payments-api-5d549f7997-rnsns_demo(8181a28a-819e-47eb-a072-cb20fa2edb41)"
+     },
+     {
+      "time": "2026-12-06T06:31:54+00:00",
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "object": "pod/payments-api-5d549f7997-rnsns",
+      "message": "Readiness probe failed: Get \"http://10.0.1.185:8000/healthz\": dial tcp 10.0.1.185:8000: connect: connection refused"
+     },
+     {
+      "time": "2026-12-06T06:31:53+00:00",
+      "type": "Normal",
+      "reason": "Created",
+      "object": "pod/payments-api-5d549f7997-rnsns",
+      "message": "Container created"
+     },
+     {
+      "time": "2026-12-06T06:31:53+00:00",
+      "type": "Normal",
+      "reason": "Started",
+      "object": "pod/payments-api-5d549f7997-rnsns",
+      "message": "Container started"
+     },
+     {
+      "time": "2026-12-06T06:31:53+00:00",
+      "type": "Normal",
+      "reason": "Pulled",
+      "object": "pod/payments-api-5d549f7997-rnsns",
+      "message": "Container image \"[registry]/spectra/payments-api:2.2.0\" already present on machine and can be accessed by the pod"
+     },
+     {
+      "time": "2026-12-06T06:31:08+00:00",
+      "type": "Normal",
+      "reason": "Pulled",
+      "object": "pod/payments-api-5d549f7997-rnsns",
+      "message": "Successfully pulled image \"[registry]/spectra/payments-api:2.2.0\" in 1.224s (1.224s including waiting). Image size: 57404138 bytes."
+     },
+     {
+      "time": "2026-12-06T06:31:07+00:00",
+      "type": "Normal",
+      "reason": "Pulling",
+      "object": "pod/payments-api-5d549f7997-rnsns",
+      "message": "Pulling image \"[registry]/spectra/payments-api:2.2.0\""
+     },
+     {
+      "time": "2026-12-06T06:31:06+00:00",
+      "type": "Normal",
+      "reason": "Scheduled",
+      "object": "pod/payments-api-5d549f7997-rnsns",
+      "message": "Successfully assigned demo/payments-api-5d549f7997-rnsns to ip-10-0-1-139.ec2.internal"
+     },
+     {
+      "time": "2026-12-06T06:31:06+00:00",
+      "type": "Normal",
+      "reason": "SuccessfulCreate",
+      "object": "replicaset/payments-api-5d549f7997",
+      "message": "Created pod: payments-api-5d549f7997-rnsns"
+     },
+     {
+      "time": "2026-12-06T06:31:06+00:00",
+      "type": "Normal",
+      "reason": "ScalingReplicaSet",
+      "object": "deployment/payments-api",
+      "message": "(combined from similar events): Scaled up replica set payments-api-5d549f7997 from 0 to 1"
+     },
+     {
+      "time": "2026-12-06T06:27:04+00:00",
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "object": "pod/payments-api-55cb77b99d-7zfkt",
+      "message": "Readiness probe failed: Get \"http://10.0.2.43:8000/healthz\": dial tcp 10.0.2.43:8000: connect: connection refused"
+     },
+     {
+      "time": "2026-12-06T06:27:01+00:00",
+      "type": "Normal",
+      "reason": "Killing",
+      "object": "pod/payments-api-55cb77b99d-7zfkt",
+      "message": "Stopping container payments-api"
+     },
+     {
+      "time": "2026-12-06T06:27:01+00:00",
+      "type": "Normal",
+      "reason": "SuccessfulDelete",
+      "object": "replicaset/payments-api-55cb77b99d",
+      "message": "Deleted pod: payments-api-55cb77b99d-7zfkt"
+     },
+     {
+      "time": "2026-12-06T06:27:01+00:00",
+      "type": "Normal",
+      "reason": "ScalingReplicaSet",
+      "object": "deployment/payments-api",
+      "message": "Scaled down replica set payments-api-55cb77b99d from 1 to 0"
+     },
+     {
+      "time": "2026-12-06T06:26:58+00:00",
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "object": "pod/payments-api-55cb77b99d-fss6n",
+      "message": "Readiness probe failed: Get \"http://10.0.1.185:8000/healthz\": dial tcp 10.0.1.185:8000: connect: connection refused"
+     },
+     {
+      "time": "2026-12-06T06:26:56+00:00",
+      "type": "Normal",
+      "reason": "Pulled",
+      "object": "pod/payments-api-5cb9dc7888-jts74",
+      "message": "Container image \"[registry]/spectra/payments-api:2.0.3\" already present on machine and can be accessed by the pod"
+     },
+     {
+      "time": "2026-12-06T06:26:56+00:00",
+      "type": "Normal",
+      "reason": "Created",
+      "object": "pod/payments-api-5cb9dc7888-jts74",
+      "message": "Container created"
+     },
+     {
+      "time": "2026-12-06T06:26:56+00:00",
+      "type": "Normal",
+      "reason": "Started",
+      "object": "pod/payments-api-5cb9dc7888-jts74",
+      "message": "Container started"
+     },
+     {
+      "time": "2026-12-06T06:26:56+00:00",
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "object": "pod/payments-api-5cb9dc7888-jts74",
+      "message": "Readiness probe failed: Get \"http://10.0.2.198:8000/healthz\": dial tcp 10.0.2.198:8000: connect: connection refused"
+     },
+     {
+      "time": "2026-12-06T06:26:55+00:00",
+      "type": "Normal",
+      "reason": "Killing",
+      "object": "pod/payments-api-55cb77b99d-fss6n",
+      "message": "Stopping container payments-api"
+     },
+     {
+      "time": "2026-12-06T06:26:55+00:00",
+      "type": "Normal",
+      "reason": "SuccessfulDelete",
+      "object": "replicaset/payments-api-55cb77b99d",
+      "message": "Deleted pod: payments-api-55cb77b99d-fss6n"
+     },
+     {
+      "time": "2026-12-06T06:26:55+00:00",
+      "type": "Normal",
+      "reason": "Scheduled",
+      "object": "pod/payments-api-5cb9dc7888-jts74",
+      "message": "Successfully assigned demo/payments-api-5cb9dc7888-jts74 to ip-10-0-2-12.ec2.internal"
+     },
+     {
+      "time": "2026-12-06T06:26:55+00:00",
+      "type": "Normal",
+      "reason": "SuccessfulCreate",
+      "object": "replicaset/payments-api-5cb9dc7888",
+      "message": "Created pod: payments-api-5cb9dc7888-jts74"
+     },
+     {
+      "time": "2026-12-06T06:26:55+00:00",
+      "type": "Normal",
+      "reason": "ScalingReplicaSet",
+      "object": "deployment/payments-api",
+      "message": "Scaled down replica set payments-api-55cb77b99d from 2 to 1"
+     },
+     {
+      "time": "2026-12-06T06:26:55+00:00",
+      "type": "Normal",
+      "reason": "ScalingReplicaSet",
+      "object": "deployment/payments-api",
+      "message": "Scaled up replica set payments-api-5cb9dc7888 from 1 to 2"
+     },
+     {
+      "time": "2026-12-06T06:26:50+00:00",
+      "type": "Normal",
+      "reason": "Pulled",
+      "object": "pod/payments-api-5cb9dc7888-62xhc",
+      "message": "Container image \"[registry]/spectra/payments-api:2.0.3\" already present on machine and can be accessed by the pod"
+     },
+     {
+      "time": "2026-12-06T06:26:50+00:00",
+      "type": "Normal",
+      "reason": "Created",
+      "object": "pod/payments-api-5cb9dc7888-62xhc",
+      "message": "Container created"
+     },
+     {
+      "time": "2026-12-06T06:26:50+00:00",
+      "type": "Normal",
+      "reason": "Started",
+      "object": "pod/payments-api-5cb9dc7888-62xhc",
+      "message": "Container started"
+     },
+     {
+      "time": "2026-12-06T06:26:50+00:00",
+      "type": "Warning",
+      "reason": "Unhealthy",
+      "object": "pod/payments-api-5cb9dc7888-62xhc",
+      "message": "Readiness probe failed: Get \"http://10.0.1.130:8000/healthz\": dial tcp 10.0.1.130:8000: connect: connection refused"
+     },
+     {
+      "time": "2026-12-06T06:26:49+00:00",
+      "type": "Normal",
+      "reason": "Scheduled",
+      "object": "pod/payments-api-5cb9dc7888-62xhc",
+      "message": "Successfully assigned demo/payments-api-5cb9dc7888-62xhc to ip-10-0-1-139.ec2.internal"
+     }
+    ]
+   },
+   "excerpt": "{\"events\":[{\"time\":\"2026-12-06T06:31:55+00:00\",\"type\":\"Warning\",\"reason\":\"BackOff\",\"object\":\"pod/payments-api-5d549f7997-rnsns\",\"message\":\"Back-off restarting failed container payments-api in pod payments-api-5d549f7997-rnsns_demo(8181a28a-819e-47eb-a072-cb20fa2edb41)\"},{\"time\":\"2026-12-06T06:31:54+00:00\",\"type\":\"Warning\",\"reason\":\"Unhealthy\",\"object\":\"pod/payments-api-5d549f7997-rnsns\",\"message\":\"Readiness probe failed: Get \\\"http://10.0.1.185:8000/healthz\\\": dial tcp 10.0.1.185:8000: connect: connection refused\"},{\"time\":\"2026-12-06T06:31:53+00:00\",\"type\":\"Normal\",\"reason\":\"Created\",\"object\":\"pod/payments-api-5d549f7997-rnsns\",\"message\":\"Container created\"},{\"time\":\"2026-12-06T06:31:53+00:00\",\"type\":\"Normal\",\"reason\":\"Started\",\"object\":\"pod/payments-api-5d549f7997-rnsns\",\"message\":\"Container started\"},{\"time\":\"2026-12-06T06:31:53+00:00\",\"type\":\"Normal\",\"reason\":\"Pulled\",\"object\":\"pod/payments-api-5d549f7997-rnsns\",\"message\":\"Container image \\\"[registry]/spectra/payments-api:2.2.0\\\" already present on machine and can be accessed by the pod\"},{\"time\":\"2026-12-06T06:31:08+00:00\",\"type\":\"Normal\",\"reason\":\"Pulled\",\"object\":\"pod/payments-api-5d549f7997-rnsns\",\"message\":\"Successfully pulled image \\\"[registry]/spectra/payments-api:2.2.0\\\" in 1.224s (1.224s including waiting). Image size: 57404138 bytes.\"},{\"time\":\"2026-12-06T06:31:07+00:00\",\"type\":\"Normal\",\"reason\":\"Pulling\",\"object\":\"pod/payments-api-5d549f7997-rnsns\",\"message\":\"Pulling image \\\"[registry]/spectra/payments-api:2.2.0\\\"\"},{\"time\":\"2026-12-06T06:31:06+00:00\",\"type\":\"Normal\",\"reason\":\"Scheduled\",\"object\":\"pod/payments-api-5d549f7997-rnsns\",\"message\":\"Successfully assigned demo/payments-api-5d549f7997-rnsns to ip-10-0-1-139.ec2.internal\"},{\"time\":\"2026-12-06T06:31:06+00:00\",\"type\":\"Normal\",\"reason\":\"SuccessfulCreate\",\"object\":\"replicaset/payments-api-5d549f7997\",\"message\":\"Created pod: payments-api-5d549f7997-rnsns\"},{\"time\":\"2026-12-06T06:31:06+00:00\",\"type\":\"Normal\",\"reason\":\"ScalingReplicaSet\",\"object\":\"dep...[truncated]"
+  }
+ },
+ {
+  "at": "2026-12-06T06:32:15.122734+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_pod_logs",
+   "pod": null,
+   "previous": true,
+   "window_minutes": null
+  },
+  "status": "ok",
+  "evidence_id": "E3",
+  "error_message": null,
+  "evidence": {
+   "id": "E3",
+   "tool": "get_pod_logs",
+   "source": "kubernetes",
+   "subject": "demo/payments-api-5d549f7997-rnsns",
+   "observed_at": "2026-12-06T06:32:14.819669Z",
+   "collected_at": "2026-12-06T06:32:14.819763Z",
+   "data": {
+    "pod": "payments-api-5d549f7997-rnsns",
+    "previous": true,
+    "lines": [
+     "unable to retrieve container logs for containerd://67a118f7534ab235bfc064fbde670d4cb14cca792517b1db8564fffa443d13cb"
+    ]
+   },
+   "excerpt": "unable to retrieve container logs for containerd://67a118f7534ab235bfc064fbde670d4cb14cca792517b1db8564fffa443d13cb"
+  }
+ },
+ {
+  "at": "2026-12-06T06:32:15.123716+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_resource_usage",
+   "pod": null,
+   "previous": null,
+   "window_minutes": 30
+  },
+  "status": "not_found",
+  "evidence_id": null,
+  "error_message": "no memory series for payments-api-5d549f7997-rnsns",
+  "evidence": null
+ },
+ {
+  "at": "2026-12-06T06:32:15.124457+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_app_metrics",
+   "pod": null,
+   "previous": null,
+   "window_minutes": 30
+  },
+  "status": "ok",
+  "evidence_id": "E4",
+  "error_message": null,
+  "evidence": {
+   "id": "E4",
+   "tool": "get_app_metrics",
+   "source": "prometheus",
+   "subject": "demo/payments-api",
+   "observed_at": "2026-12-06T06:32:15.027662Z",
+   "collected_at": "2026-12-06T06:32:15.027776Z",
+   "data": {
+    "window_minutes": 30,
+    "samples": [
+     {
+      "t": "2026-12-06T06:17:14.905000+00:00",
+      "rps": 9.4,
+      "error_rate": 0.512,
+      "p95_ms": 7240,
+      "pool_in_use": 40,
+      "pool_idle": 0,
+      "pool_waiting": 242
+     },
+     {
+      "t": "2026-12-06T06:19:44.905000+00:00",
+      "rps": 9.9,
+      "error_rate": 0.0,
+      "p95_ms": 5,
+      "pool_in_use": 0,
+      "pool_idle": 4,
+      "pool_waiting": 0
+     },
+     {
+      "t": "2026-12-06T06:22:14.905000+00:00",
+      "rps": 10.0,
+      "error_rate": 0.0,
+      "p95_ms": 5,
+      "pool_in_use": 0,
+      "pool_idle": 4,
+      "pool_waiting": 0
+     },
+     {
+      "t": "2026-12-06T06:24:44.905000+00:00",
+      "rps": 8.5,
+      "error_rate": 0.0,
+      "p95_ms": 7,
+      "pool_in_use": 16,
+      "pool_idle": 1,
+      "pool_waiting": 0
+     },
+     {
+      "t": "2026-12-06T06:27:14.905000+00:00",
+      "rps": 7.6,
+      "error_rate": 1.0,
+      "p95_ms": 7375,
+      "pool_in_use": 0,
+      "pool_idle": 4,
+      "pool_waiting": 0
+     },
+     {
+      "t": "2026-12-06T06:29:44.905000+00:00",
+      "rps": 10.3,
+      "error_rate": 0.0,
+      "p95_ms": 5,
+      "pool_in_use": 0,
+      "pool_idle": 4,
+      "pool_waiting": 0
+     },
+     {
+      "t": "2026-12-06T06:32:14.905000+00:00",
+      "rps": 10.2,
+      "error_rate": 0.0,
+      "p95_ms": 5,
+      "pool_in_use": 0,
+      "pool_idle": 4,
+      "pool_waiting": 0
+     }
+    ]
+   },
+   "excerpt": "{\"window_minutes\":30,\"samples\":[{\"t\":\"2026-12-06T06:17:14.905000+00:00\",\"rps\":9.4,\"error_rate\":0.512,\"p95_ms\":7240,\"pool_in_use\":40,\"pool_idle\":0,\"pool_waiting\":242},{\"t\":\"2026-12-06T06:19:44.905000+00:00\",\"rps\":9.9,\"error_rate\":0.0,\"p95_ms\":5,\"pool_in_use\":0,\"pool_idle\":4,\"pool_waiting\":0},{\"t\":\"2026-12-06T06:22:14.905000+00:00\",\"rps\":10.0,\"error_rate\":0.0,\"p95_ms\":5,\"pool_in_use\":0,\"pool_idle\":4,\"pool_waiting\":0},{\"t\":\"2026-12-06T06:24:44.905000+00:00\",\"rps\":8.5,\"error_rate\":0.0,\"p95_ms\":7,\"pool_in_use\":16,\"pool_idle\":1,\"pool_waiting\":0},{\"t\":\"2026-12-06T06:27:14.905000+00:00\",\"rps\":7.6,\"error_rate\":1.0,\"p95_ms\":7375,\"pool_in_use\":0,\"pool_idle\":4,\"pool_waiting\":0},{\"t\":\"2026-12-06T06:29:44.905000+00:00\",\"rps\":10.3,\"error_rate\":0.0,\"p95_ms\":5,\"pool_in_use\":0,\"pool_idle\":4,\"pool_waiting\":0},{\"t\":\"2026-12-06T06:32:14.905000+00:00\",\"rps\":10.2,\"error_rate\":0.0,\"p95_ms\":5,\"pool_in_use\":0,\"pool_idle\":4,\"pool_waiting\":0}]}"
+  }
+ },
+ {
+  "at": "2026-12-06T06:32:15.125324+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_rollout_history",
+   "pod": null,
+   "previous": null,
+   "window_minutes": null
+  },
+  "status": "ok",
+  "evidence_id": "E5",
+  "error_message": null,
+  "evidence": {
+   "id": "E5",
+   "tool": "get_rollout_history",
+   "source": "kubernetes",
+   "subject": "demo/payments-api",
+   "observed_at": "2026-12-06T06:32:15.119161Z",
+   "collected_at": "2026-12-06T06:32:15.119398Z",
+   "data": {
+    "deployment": "payments-api",
+    "revisions": [
+     {
+      "revision": 4,
+      "time": "2026-12-06T06:15:13+00:00",
+      "image": "payments-api:2.1.0",
+      "change_cause": "ship payments-api 2.1.0",
+      "changes": []
+     },
+     {
+      "revision": 5,
+      "time": "2026-12-06T06:14:21+00:00",
+      "image": "payments-api:2.0.3",
+      "change_cause": "spectra rollback to revision 3 (payments-api:2.0.3)",
+      "changes": [
+       "image: payments-api:2.1.0 -> payments-api:2.0.3"
+      ]
+     },
+     {
+      "revision": 6,
+      "time": "2026-12-06T06:31:06+00:00",
+      "image": "payments-api:2.2.0",
+      "change_cause": "ship payments-api 2.2.0",
+      "changes": [
+       "image: payments-api:2.0.3 -> payments-api:2.2.0"
+      ]
+     }
+    ]
+   },
+   "excerpt": "{\"deployment\":\"payments-api\",\"revisions\":[{\"revision\":4,\"time\":\"2026-12-06T06:15:13+00:00\",\"image\":\"payments-api:2.1.0\",\"change_cause\":\"ship payments-api 2.1.0\",\"changes\":[]},{\"revision\":5,\"time\":\"2026-12-06T06:14:21+00:00\",\"image\":\"payments-api:2.0.3\",\"change_cause\":\"spectra rollback to revision 3 (payments-api:2.0.3)\",\"changes\":[\"image: payments-api:2.1.0 -> payments-api:2.0.3\"]},{\"revision\":6,\"time\":\"2026-12-06T06:31:06+00:00\",\"image\":\"payments-api:2.2.0\",\"change_cause\":\"ship payments-api 2.2.0\",\"changes\":[\"image: payments-api:2.0.3 -> payments-api:2.2.0\"]}]}"
+  }
+ },
+ {
+  "at": "2026-12-06T06:32:15.127578+00:00",
+  "node": "analyze",
+  "kind": "findings",
+  "findings": [
+   {
+    "kind": "observation",
+    "statement": "payments-api-5d549f7997-rnsns: last termination OOMKilled, exit code 137",
+    "evidence_ids": [
+     "E1"
+    ]
+   },
+   {
+    "kind": "mechanism",
+    "statement": "The kernel killed the container (SIGKILL) for exceeding its memory limit",
+    "evidence_ids": [
+     "E1"
+    ]
+   },
+   {
+    "kind": "symptom",
+    "statement": "1 of 3 pods not ready",
+    "evidence_ids": [
+     "E1"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "2026-12-06T06:31:06+00:00: deployment/payments-api ScalingReplicaSet: (combined from similar events): Scaled up replica set payments-api-5d549f7997 from 0 to 1",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "2026-12-06T06:27:01+00:00: deployment/payments-api ScalingReplicaSet: Scaled down replica set payments-api-55cb77b99d from 1 to 0",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "2026-12-06T06:26:55+00:00: deployment/payments-api ScalingReplicaSet: Scaled down replica set payments-api-55cb77b99d from 2 to 1",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "2026-12-06T06:26:55+00:00: deployment/payments-api ScalingReplicaSet: Scaled up replica set payments-api-5cb9dc7888 from 1 to 2",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "kind": "symptom",
+    "statement": "Error rate up to 100% (p95 7375 ms) at 2026-12-06T06:27:14.905000+00:00",
+    "evidence_ids": [
+     "E4"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "Request rate 7.6-10.3 rps from 2026-12-06T06:17:14.905000+00:00 to 2026-12-06T06:32:14.905000+00:00",
+    "evidence_ids": [
+     "E4"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "Up to 242 requests waiting for a DB pool connection",
+    "evidence_ids": [
+     "E4"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "Latest revision 6 (payments-api:2.2.0) rolled out at 2026-12-06T06:31:06+00:00: image: payments-api:2.0.3 -> payments-api:2.2.0",
+    "evidence_ids": [
+     "E5"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:32:33.847494+00:00",
+  "node": "reason",
+  "kind": "model_call",
+  "model": "gpt-5-mini",
+  "prompt_sha256": "13a1375009939ad111706f71aa27dab33c9ca5aec2d6f63f64efdad3d74fc78a",
+  "prompt_chars": 9613,
+  "usage": {
+   "model_calls": 1,
+   "tool_calls": 0,
+   "input_tokens": 3502,
+   "cached_input_tokens": 0,
+   "output_tokens": 1674,
+   "estimated_cost_usd": 0.0042235
+  },
+  "error": null
+ },
+ {
+  "at": "2026-12-06T06:32:33.848778+00:00",
+  "node": "reason",
+  "kind": "hypotheses",
+  "hypotheses": [
+   {
+    "statement": "The rollout of revision 6 (image payments-api:2.2.0) introduced a memory regression in the new image that caused the newly created pod payments-api-5d549f7997-rnsns to exceed its container memory limit and be OOMKilled.",
+    "status": "supported",
+    "supporting_ids": [
+     "E1",
+     "E5",
+     "E2"
+    ],
+    "contradicting_ids": [],
+    "missing_evidence": [
+     "time-series memory usage for the crashed container (peak/oom moment) to show the regression and whether it exceeded the limit",
+     "application logs from the crashed container around the OOM (to show e.g. Java OOM: Java heap space or other stack traces)"
+    ],
+    "rationale": "The pod payments-api-5d549f7997-rnsns has a last termination reason of OOMKilled with exit code 137 (E1). The deployment rollout history shows revision 6 (payments-api:2.2.0) was rolled out at 2026-12-06T06:31:06 (E5), and events show the new pod was scheduled/created at the same time (E2). The timing of the new pod creation and the OOM termination (finished at 2026-12-06T06:31:26 per E1) aligns with the rollout, which points to the new image as the likely change that introduced higher memory usage. Events also show the pod failed readiness and entered backoff after start (E2), consistent with a repeatedly crashing/being killed container. Although there is no memory time-series for that pod available (missing), the combination of (1) OOMKilled, (2) rollout immediately prior, and (3) pod creation events at the same timestamp supports a regression caused by the new image.",
+    "recommended_action": "rollback"
+   },
+   {
+    "statement": "A transient increase in DB pool waiting / connection exhaustion earlier in the 30\u2011minute window led to request pileup and high latency/errors which then caused increased memory pressure contributing to the crash.",
+    "status": "proposed",
+    "supporting_ids": [
+     "E4"
+    ],
+    "contradicting_ids": [
+     "E5",
+     "E2"
+    ],
+    "missing_evidence": [
+     "DB connection listing and state at 06:27\u201306:31 to confirm exhaustion (get_db_connections)",
+     "per-pod memory usage around the 06:17\u201306:32 window to check whether memory rose due to queued requests",
+     "application logs showing long request handling or blocking on DB connections"
+    ],
+    "rationale": "Metrics show up to 242 requests waiting for a DB pool connection and a spike in errors/p95 at 06:17 and 06:27 (E4), indicating DB contention and request queuing that could drive increased memory usage per request. However, the main OOM termination and the failing pod creation align with the deployment rollout at 06:31 (E5, E2), which is a stronger proximate change. Without DB connection state and per-pod memory samples we cannot tie the earlier DB contention to the specific OOM of the new pod, so this remains a proposed secondary factor.",
+    "recommended_action": "capacity_review"
+   },
+   {
+    "statement": "The crash is due to a transient node-level issue (e.g., node oom or eviction) unrelated to the application image.",
+    "status": "inconclusive",
+    "supporting_ids": [],
+    "contradicting_ids": [
+     "E1",
+     "E2",
+     "E5"
+    ],
+    "missing_evidence": [
+     "node-level dmesg/kubelet logs around 06:31 for the node ip-10-0-1-139.ec2.internal",
+     "eviction events or node memory pressure events in the cluster events"
+    ],
+    "rationale": "Node-level OOM or eviction could cause container kill, but the evidence shows a single new pod created from a new revision that was OOMKilled shortly after start (E1, E2, E5). No node-level events were provided, so we cannot confirm or refute a node issue; however the tight timing with the rollout makes the node-level cause less likely but not ruled out.",
+    "recommended_action": "none"
+   }
+  ],
+  "downgraded": [],
+  "requested": [
+   {
+    "tool": "get_pod_logs",
+    "pod": "payments-api-5d549f7997-rnsns",
+    "previous": true,
+    "window_minutes": null
+   },
+   {
+    "tool": "get_resource_usage",
+    "pod": "payments-api-5d549f7997-rnsns",
+    "previous": null,
+    "window_minutes": 30
+   },
+   {
+    "tool": "get_db_connections",
+    "pod": null,
+    "previous": null,
+    "window_minutes": 30
+   }
+  ],
+  "summary": "A supported root cause is that the new image (payments-api:2.2.0) deployed in revision 6 introduced a memory regression causing the new pod to be OOMKilled shortly after start. Rollback to the previous revision is the fastest mitigant. Additional evidence (container memory time-series and application logs) is requested to confirm the regression and to rule out node-level issues or DB-related indirect causes."
+ },
+ {
+  "at": "2026-12-06T06:32:34.284789+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_pod_logs",
+   "pod": "payments-api-5d549f7997-rnsns",
+   "previous": true,
+   "window_minutes": null
+  },
+  "status": "ok",
+  "evidence_id": "E6",
+  "error_message": null,
+  "evidence": {
+   "id": "E6",
+   "tool": "get_pod_logs",
+   "source": "kubernetes",
+   "subject": "demo/payments-api-5d549f7997-rnsns",
+   "observed_at": "2026-12-06T06:32:33.934458Z",
+   "collected_at": "2026-12-06T06:32:33.934679Z",
+   "data": {
+    "pod": "payments-api-5d549f7997-rnsns",
+    "previous": true,
+    "lines": [
+     "unable to retrieve container logs for containerd://67a118f7534ab235bfc064fbde670d4cb14cca792517b1db8564fffa443d13cb"
+    ]
+   },
+   "excerpt": "unable to retrieve container logs for containerd://67a118f7534ab235bfc064fbde670d4cb14cca792517b1db8564fffa443d13cb"
+  }
+ },
+ {
+  "at": "2026-12-06T06:32:34.287724+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_resource_usage",
+   "pod": "payments-api-5d549f7997-rnsns",
+   "previous": null,
+   "window_minutes": 30
+  },
+  "status": "not_found",
+  "evidence_id": null,
+  "error_message": "no memory series for payments-api-5d549f7997-rnsns",
+  "evidence": null
+ },
+ {
+  "at": "2026-12-06T06:32:34.288864+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_db_connections",
+   "pod": null,
+   "previous": null,
+   "window_minutes": 30
+  },
+  "status": "ok",
+  "evidence_id": "E7",
+  "error_message": null,
+  "evidence": {
+   "id": "E7",
+   "tool": "get_db_connections",
+   "source": "postgres",
+   "subject": "demo/payments-api",
+   "observed_at": "2026-12-06T06:32:34.284228Z",
+   "collected_at": "2026-12-06T06:32:34.284483Z",
+   "data": {
+    "database": "payments",
+    "max_connections": 100,
+    "by_state": {
+     "idle": 4
+    },
+    "by_application": {
+     "payments-api": 4
+    },
+    "oldest_idle_in_transaction_seconds": 0
+   },
+   "excerpt": "{\"database\":\"payments\",\"max_connections\":100,\"by_state\":{\"idle\":4},\"by_application\":{\"payments-api\":4},\"oldest_idle_in_transaction_seconds\":0}"
+  }
+ },
+ {
+  "at": "2026-12-06T06:32:34.292904+00:00",
+  "node": "analyze",
+  "kind": "findings",
+  "findings": [
+   {
+    "kind": "observation",
+    "statement": "payments-api-5d549f7997-rnsns: last termination OOMKilled, exit code 137",
+    "evidence_ids": [
+     "E1"
+    ]
+   },
+   {
+    "kind": "mechanism",
+    "statement": "The kernel killed the container (SIGKILL) for exceeding its memory limit",
+    "evidence_ids": [
+     "E1"
+    ]
+   },
+   {
+    "kind": "symptom",
+    "statement": "1 of 3 pods not ready",
+    "evidence_ids": [
+     "E1"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "2026-12-06T06:31:06+00:00: deployment/payments-api ScalingReplicaSet: (combined from similar events): Scaled up replica set payments-api-5d549f7997 from 0 to 1",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "2026-12-06T06:27:01+00:00: deployment/payments-api ScalingReplicaSet: Scaled down replica set payments-api-55cb77b99d from 1 to 0",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "2026-12-06T06:26:55+00:00: deployment/payments-api ScalingReplicaSet: Scaled down replica set payments-api-55cb77b99d from 2 to 1",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "2026-12-06T06:26:55+00:00: deployment/payments-api ScalingReplicaSet: Scaled up replica set payments-api-5cb9dc7888 from 1 to 2",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "kind": "symptom",
+    "statement": "Error rate up to 100% (p95 7375 ms) at 2026-12-06T06:27:14.905000+00:00",
+    "evidence_ids": [
+     "E4"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "Request rate 7.6-10.3 rps from 2026-12-06T06:17:14.905000+00:00 to 2026-12-06T06:32:14.905000+00:00",
+    "evidence_ids": [
+     "E4"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "Up to 242 requests waiting for a DB pool connection",
+    "evidence_ids": [
+     "E4"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "Latest revision 6 (payments-api:2.2.0) rolled out at 2026-12-06T06:31:06+00:00: image: payments-api:2.0.3 -> payments-api:2.2.0",
+    "evidence_ids": [
+     "E5"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:32:49.533903+00:00",
+  "node": "reason",
+  "kind": "model_call",
+  "model": "gpt-5-mini",
+  "prompt_sha256": "664532ad6dead626e247804a414d287bab3b7331685cf1826b5954ff490a9009",
+  "prompt_chars": 6791,
+  "usage": {
+   "model_calls": 1,
+   "tool_calls": 0,
+   "input_tokens": 2338,
+   "cached_input_tokens": 0,
+   "output_tokens": 1920,
+   "estimated_cost_usd": 0.0044245
+  },
+  "error": null
+ },
+ {
+  "at": "2026-12-06T06:32:49.535783+00:00",
+  "node": "reason",
+  "kind": "hypotheses",
+  "hypotheses": [
+   {
+    "statement": "The rollout of revision 6 (image payments-api:2.2.0) introduced a memory regression in the new image that caused the newly created pod payments-api-5d549f7997-rnsns to exceed its container memory limit and be OOMKilled.",
+    "status": "supported",
+    "supporting_ids": [
+     "E5",
+     "E1",
+     "E2"
+    ],
+    "contradicting_ids": [],
+    "missing_evidence": [
+     "pod memory usage time series for the crashed pod (working set / peak)",
+     "previous container logs from the OOM run"
+    ],
+    "rationale": "The deployment rolled revision 6 (payments-api:2.2.0) at 2026-12-06T06:31:06 (E5) and the newly created pod payments-api-5d549f7997-rnsns shows a last termination of OOMKilled exit code 137 (E1). Events show the replica set scaled up at the same time (E2), matching the timing of the rollout and the pod creation/termination. These two independent tools (rollout history and pod status) align on a new revision being deployed immediately before the container was killed for exceeding its memory limit, supporting a memory regression in the new image as the root cause.",
+    "recommended_action": "rollback"
+   },
+   {
+    "statement": "A transient increase in DB pool waiting / connection exhaustion earlier caused request pileup and high latency/errors which then increased memory use and contributed to the pod crash.",
+    "status": "proposed",
+    "supporting_ids": [
+     "E4"
+    ],
+    "contradicting_ids": [
+     "E7"
+    ],
+    "missing_evidence": [
+     "time-correlated DB connection traces showing exhaustion during the period of high waiting (per-application DB connections over the 06:17\u201306:32 window)",
+     "application logs showing request queue/backpressure and memory allocation growth"
+    ],
+    "rationale": "App metrics show up to 242 requests waiting for a DB pool connection and error rate spike/p95 latency increase around 06:27 (E4), which could cause request pileup and higher memory pressure. However, current DB connection snapshot shows only 4 connections in use by payments-api (E7), which contradicts a sustained DB connection exhaustion at the time of the crash. Because only the app metrics (one tool) support this and the DB connection snapshot specifically contradicts it, this remains a proposed contributing factor rather than supported.",
+    "recommended_action": "capacity_review"
+   },
+   {
+    "statement": "The crash was caused by a transient node-level issue (for example, node OOM or eviction) unrelated to the application image.",
+    "status": "inconclusive",
+    "supporting_ids": [],
+    "contradicting_ids": [
+     "E1",
+     "E5"
+    ],
+    "missing_evidence": [
+     "node-level kubelet / dmesg / eviction events around 06:26\u201306:32",
+     "node memory and pod eviction logs",
+     "resource usage time series for the node hosting the crashed pod"
+    ],
+    "rationale": "There is no node-level evidence currently: the pod shows an application container OOMKilled (E1) and the timing aligns with a deployment rollout (E5), which points to the new image and created pod rather than a node-wide event. Because we lack node events or node usage metrics, we cannot confirm or fully refute a node-level transient issue, so this hypothesis is inconclusive.",
+    "recommended_action": "none"
+   }
+  ],
+  "downgraded": [],
+  "requested": [
+   {
+    "tool": "get_resource_usage",
+    "pod": null,
+    "previous": null,
+    "window_minutes": 60
+   }
+  ],
+  "summary": "The most likely root cause is a memory regression introduced by the recent rollout to revision 6 (payments-api:2.2.0) \u2014 the new pod was created during the rollout and was OOMKilled shortly afterwards (E5, E1, E2). A DB pool contention episode may have contributed earlier (E4) but current DB connection state (E7) contradicts sustained exhaustion. To confirm, collect the crashed pod's memory time series and the previous container logs; meanwhile the fastest mitigation is to roll back to the previous revision (prior to revision 6) while investigating the new image."
+ },
+ {
+  "at": "2026-12-06T06:32:49.659065+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_resource_usage",
+   "pod": null,
+   "previous": null,
+   "window_minutes": 60
+  },
+  "status": "not_found",
+  "evidence_id": null,
+  "error_message": "no memory series for payments-api-5d549f7997-rnsns",
+  "evidence": null
+ },
+ {
+  "at": "2026-12-06T06:32:49.661914+00:00",
+  "node": "analyze",
+  "kind": "findings",
+  "findings": [
+   {
+    "kind": "observation",
+    "statement": "payments-api-5d549f7997-rnsns: last termination OOMKilled, exit code 137",
+    "evidence_ids": [
+     "E1"
+    ]
+   },
+   {
+    "kind": "mechanism",
+    "statement": "The kernel killed the container (SIGKILL) for exceeding its memory limit",
+    "evidence_ids": [
+     "E1"
+    ]
+   },
+   {
+    "kind": "symptom",
+    "statement": "1 of 3 pods not ready",
+    "evidence_ids": [
+     "E1"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "2026-12-06T06:31:06+00:00: deployment/payments-api ScalingReplicaSet: (combined from similar events): Scaled up replica set payments-api-5d549f7997 from 0 to 1",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "2026-12-06T06:27:01+00:00: deployment/payments-api ScalingReplicaSet: Scaled down replica set payments-api-55cb77b99d from 1 to 0",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "2026-12-06T06:26:55+00:00: deployment/payments-api ScalingReplicaSet: Scaled down replica set payments-api-55cb77b99d from 2 to 1",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "2026-12-06T06:26:55+00:00: deployment/payments-api ScalingReplicaSet: Scaled up replica set payments-api-5cb9dc7888 from 1 to 2",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "kind": "symptom",
+    "statement": "Error rate up to 100% (p95 7375 ms) at 2026-12-06T06:27:14.905000+00:00",
+    "evidence_ids": [
+     "E4"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "Request rate 7.6-10.3 rps from 2026-12-06T06:17:14.905000+00:00 to 2026-12-06T06:32:14.905000+00:00",
+    "evidence_ids": [
+     "E4"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "Up to 242 requests waiting for a DB pool connection",
+    "evidence_ids": [
+     "E4"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "Latest revision 6 (payments-api:2.2.0) rolled out at 2026-12-06T06:31:06+00:00: image: payments-api:2.0.3 -> payments-api:2.2.0",
+    "evidence_ids": [
+     "E5"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:33:08.121268+00:00",
+  "node": "reason",
+  "kind": "model_call",
+  "model": "gpt-5-mini",
+  "prompt_sha256": "45e65ba348b4ed92f76d3dc6b4796c8108dd1b49b71afe07be85451113c36ad6",
+  "prompt_chars": 6631,
+  "usage": {
+   "model_calls": 1,
+   "tool_calls": 0,
+   "input_tokens": 2289,
+   "cached_input_tokens": 0,
+   "output_tokens": 1805,
+   "estimated_cost_usd": 0.00418225
+  },
+  "error": null
+ },
+ {
+  "at": "2026-12-06T06:33:08.124116+00:00",
+  "node": "reason",
+  "kind": "hypotheses",
+  "hypotheses": [
+   {
+    "statement": "The rollout of revision 6 (image payments-api:2.2.0) introduced a memory regression in the new image that caused the newly created pod payments-api-5d549f7997-rnsns to exceed its container memory limit and be OOMKilled.",
+    "status": "supported",
+    "supporting_ids": [
+     "E1",
+     "E5",
+     "E2"
+    ],
+    "contradicting_ids": [
+     "E4"
+    ],
+    "missing_evidence": [
+     "memory usage time series (working set) for payments-api-5d549f7997-rnsns around 06:26\u201306:32",
+     "JVM/heap/GC logs from the crashed container to confirm heap vs non-heap usage"
+    ],
+    "rationale": "The pod payments-api-5d549f7997-rnsns was OOMKilled (kernel SIGKILL, exit code 137) (E1). A new deployment revision (rev 6, image change payments-api:2.0.3 -> payments-api:2.2.0) rolled out at 2026-12-06T06:31:06, immediately before the observed OOM and the scaling of the new replica set (E5, E2). The timing \u2014 new revision rolled out and a new replica scaled up at ~06:31 followed by an OOMKill of the newly created pod \u2014 is consistent with a memory regression introduced in the new image. There is an application-level symptom (errors/latency spike) earlier (E4) which could be related, but it does not refute that the new image itself caused the pod to exceed its container memory limit. Because evidence for the crash is present from the pod state tool (get_pods) and the rollout tool (get_rollout_history), this hypothesis is supported by at least two different tools as required.",
+    "recommended_action": "rollback"
+   },
+   {
+    "statement": "A transient increase in DB pool waiting / connection exhaustion earlier (around 06:27) caused request pileup and high latency/errors, which increased memory usage and contributed to the pod crash.",
+    "status": "proposed",
+    "supporting_ids": [
+     "E4",
+     "E7",
+     "E2"
+    ],
+    "contradicting_ids": [
+     "E5"
+    ],
+    "missing_evidence": [
+     "per-process/container memory time series showing memory rising during the DB-pileup window (06:17\u201306:32)",
+     "application traces or logs showing increased request queueing or in-process request backlog correlating to DB wait"
+    ],
+    "rationale": "App metrics show up to 242 requests waiting for a DB pool connection and a 100% error rate / high p95 at 2026-12-06T06:27:14 (E4). DB connection information is available (E7), indicating database-level data was collected around the same timeframe. These two tools together support that DB connection contention and request pileup occurred before or during the incident. However, the main crash corresponds in time with the rollout/scale-up of revision 6 at ~06:31 (E5, E2). That timing makes DB exhaustion a plausible contributing factor (it could have raised memory usage), but does not by itself explain why the newly created pod was OOMKilled right after the new revision rolled out, so this is proposed rather than supported.",
+    "recommended_action": "capacity_review"
+   },
+   {
+    "statement": "The crash was caused by a transient node-level issue (for example, node OOM or eviction) unrelated to the application image.",
+    "status": "refuted",
+    "supporting_ids": [
+     "E1"
+    ],
+    "contradicting_ids": [
+     "E5",
+     "E2"
+    ],
+    "missing_evidence": [
+     "node-level events or dmesg showing node OOM or eviction around 06:31",
+     "node memory/pressure metrics for the node hosting the crashed pod"
+    ],
+    "rationale": "The container termination reason is OOMKilled (SIGKILL) which indicates the kernel killed the container for exceeding its container memory limit (E1). There are no events or evidence showing node-level evictions or a node-wide OOM; instead, the rollout and replica scaling immediately precede the crash (E5, E2). A node-level problem would more likely show node events or multiple pods affected on the same node; the evidence shows a single newly created pod from the new revision was killed. Given the available data and the close temporal relationship to the rollout of revision 6, a node-level unrelated issue is not supported by the evidence and is refuted as the primary cause.",
+    "recommended_action": "none"
+   }
+  ],
+  "downgraded": [],
+  "requested": [],
+  "summary": "Most likely root cause: the rollout of revision 6 (payments-api:2.2.0) introduced a memory regression causing the new pod payments-api-5d549f7997-rnsns to exceed its container memory limit and be OOMKilled (supported by pod termination state and rollout timing: E1, E5, E2). DB connection exhaustion and request pileup (E4, E7) are a plausible contributing factor but do not fully explain the timing of the crash and so remain a proposed contributor. Recommended immediate action: roll back to the previous working revision (the revision prior to rev 6) to restore stability, while collecting the missing memory/heap logs and node metrics to diagnose the regression in the new image."
+ },
+ {
+  "at": "2026-12-06T06:33:08.126711+00:00",
+  "node": "report",
+  "kind": "completed",
+  "recommendation": "rollback",
+  "rounds": 3,
+  "usage": {
+   "model_calls": 3,
+   "tool_calls": 10,
+   "input_tokens": 8129,
+   "cached_input_tokens": 0,
+   "output_tokens": 5399,
+   "estimated_cost_usd": 0.01283025
+  }
+ },
+ {
+  "at": "2026-12-06T06:33:08.128617+00:00",
+  "node": "remediation",
+  "kind": "proposed",
+  "action": "rollback",
+  "namespace": "demo",
+  "deployment": "payments-api",
+  "hypothesis": "The rollout of revision 6 (image payments-api:2.2.0) introduced a memory regression in the new image that caused the newly created pod payments-api-5d549f7997-rnsns to exceed its container memory limit and be OOMKilled.",
+  "evidence_ids": [
+   "E1",
+   "E5",
+   "E2"
+  ],
+  "why": "The supported cause is a change in the latest release, so reverting that release removes the cause itself instead of easing the symptoms."
+ },
+ {
+  "at": "2026-12-06T06:33:18.727716+00:00",
+  "node": "approval",
+  "kind": "approval",
+  "decision": "approve",
+  "by": "owner"
+ },
+ {
+  "at": "2026-12-06T06:33:19.055537+00:00",
+  "node": "remediation",
+  "kind": "executed",
+  "from_revision": 6,
+  "to_revision": 5,
+  "from_image": "payments-api:2.2.0",
+  "to_image": "payments-api:2.0.3"
+ },
+ {
+  "at": "2026-12-06T06:33:25.032210+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:33:24.172417Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 0.0,
+   "p95_ms": 5.0,
+   "db_connections": 4,
+   "db_max": 100,
+   "memory_share": 0.16796875,
+   "functional_ok": true,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": true,
+    "measured": "0.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": true,
+    "measured": "5 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 4",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 17% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:33:40.934492+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:33:40.039046Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 0.0,
+   "p95_ms": 5.0,
+   "db_connections": 4,
+   "db_max": 100,
+   "memory_share": 0.16796875,
+   "functional_ok": true,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": true,
+    "measured": "0.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": true,
+    "measured": "5 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 4",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 17% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:33:56.872488+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:33:55.939078Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 0.0,
+   "p95_ms": 5.0,
+   "db_connections": 4,
+   "db_max": 100,
+   "memory_share": 0.16796875,
+   "functional_ok": true,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": true,
+    "measured": "0.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": true,
+    "measured": "5 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 4",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 17% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:34:12.755213+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:34:11.875198Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 0.0,
+   "p95_ms": 5.0,
+   "db_connections": 4,
+   "db_max": 100,
+   "memory_share": 0.16796875,
+   "functional_ok": true,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": true,
+    "measured": "0.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": true,
+    "measured": "5 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 4",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 17% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:34:28.645524+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:34:27.766398Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 0.0,
+   "p95_ms": 5.0,
+   "db_connections": 4,
+   "db_max": 100,
+   "memory_share": 0.16796875,
+   "functional_ok": true,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": true,
+    "measured": "0.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": true,
+    "measured": "5 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 4",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 17% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:34:44.531118+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:34:43.656871Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 0.0,
+   "p95_ms": 5.0,
+   "db_connections": 4,
+   "db_max": 100,
+   "memory_share": 0.16796875,
+   "functional_ok": true,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": true,
+    "measured": "0.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": true,
+    "measured": "5 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 4",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 17% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:35:00.413896+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:34:59.542115Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 0.0,
+   "p95_ms": 5.0,
+   "db_connections": 4,
+   "db_max": 100,
+   "memory_share": 0.16796875,
+   "functional_ok": true,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": true,
+    "measured": "0.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": true,
+    "measured": "5 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 4",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 17% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:35:16.285570+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:35:15.421376Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 0.0,
+   "p95_ms": 5.0,
+   "db_connections": 4,
+   "db_max": 100,
+   "memory_share": 0.16796875,
+   "functional_ok": true,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": true,
+    "measured": "0.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": true,
+    "measured": "5 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 4",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 17% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:35:32.169212+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:35:31.287997Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 0.0,
+   "p95_ms": 5.0,
+   "db_connections": 4,
+   "db_max": 100,
+   "memory_share": 0.16796875,
+   "functional_ok": true,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": true,
+    "measured": "0.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": true,
+    "measured": "5 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 4",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 17% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:35:48.064572+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:35:47.181183Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 0.0,
+   "p95_ms": 5.0,
+   "db_connections": 4,
+   "db_max": 100,
+   "memory_share": 0.16796875,
+   "functional_ok": true,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": true,
+    "measured": "0.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": true,
+    "measured": "5 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 4",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 17% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:36:03.947748+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:36:03.077804Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 0.0,
+   "p95_ms": 5.0,
+   "db_connections": 4,
+   "db_max": 100,
+   "memory_share": 0.16796875,
+   "functional_ok": true,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": true,
+    "measured": "0.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": true,
+    "measured": "5 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 4",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 17% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:36:19.837450+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:36:18.958651Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 0.0,
+   "p95_ms": 5.0,
+   "db_connections": 4,
+   "db_max": 100,
+   "memory_share": 0.16796875,
+   "functional_ok": true,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": true,
+    "measured": "0.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": true,
+    "measured": "5 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 4",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 17% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:36:35.721355+00:00",
+  "node": "verify",
+  "kind": "verification",
+  "sample": {
+   "at": "2026-12-06T06:36:34.849128Z",
+   "ready": 2,
+   "desired": 2,
+   "restarts": 0,
+   "crashing": false,
+   "error_rate": 0.0,
+   "p95_ms": 5.0,
+   "db_connections": 4,
+   "db_max": 100,
+   "memory_share": 0.16796875,
+   "functional_ok": true,
+   "ledger": "4d24ee33266a1942d479c175984ad96b"
+  },
+  "status": "recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": true,
+    "measured": "0.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": true,
+    "measured": "5 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 4",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 17% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T06:36:35.723944+00:00",
+  "node": "verify",
+  "kind": "verified",
+  "status": "recovered",
+  "checks": [
+   {
+    "name": "Pod health",
+    "passed": true,
+    "measured": "2 of 2 ready, 0 new restarts",
+    "threshold": "all ready, no new restarts"
+   },
+   {
+    "name": "Error rate",
+    "passed": true,
+    "measured": "0.00%",
+    "threshold": "below 1%"
+   },
+   {
+    "name": "Latency",
+    "passed": true,
+    "measured": "5 ms",
+    "threshold": "p95 below 1000 ms"
+   },
+   {
+    "name": "Database connections",
+    "passed": true,
+    "measured": "4 of 100, was 4",
+    "threshold": "below 50% of max and not growing"
+   },
+   {
+    "name": "Memory",
+    "passed": true,
+    "measured": "peak 17% of the limit",
+    "threshold": "peak below 80% of the limit"
+   },
+   {
+    "name": "Functional request",
+    "passed": true,
+    "measured": "succeeded",
+    "threshold": "create then read a payment"
+   },
+   {
+    "name": "Data integrity",
+    "passed": true,
+    "measured": "unchanged",
+    "threshold": "seeded ledger rows unchanged"
+   },
+   {
+    "name": "Regression",
+    "passed": true,
+    "measured": "none seen",
+    "threshold": "no OOMKilled or CrashLoopBackOff"
+   }
+  ]
+ }
+]

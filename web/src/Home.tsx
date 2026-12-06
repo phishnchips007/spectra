@@ -13,7 +13,7 @@ import { ACTIONS, formatCost } from './ui'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const HERO_REPLAY = 'f4-connection-leak.json'
+const HERO_REPLAY = 'live-l1-connection-leak.json'
 
 const PHASE: Record<SpectraEvent['kind'], string> = {
   started: 'Starting the investigation',
@@ -53,7 +53,7 @@ function Instrument() {
             <RotateCcw className="size-3.5" strokeWidth={1.5} aria-hidden /> Play again
           </button>
         ) : (
-          <span className="text-fg-3">Recorded investigation</span>
+          <span className="text-fg-3">Recorded on AWS</span>
         )}
       </div>
       <Spectrum evidence={view.evidence} cited={done ? supported.supporting_ids : []} decided={view.status !== 'running'} height={200} />

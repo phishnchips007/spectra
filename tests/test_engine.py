@@ -182,9 +182,9 @@ def test_analyzers_on_f1():
 
 
 def test_sanitize_redacts_secrets():
-    text = "postgres://app:hunter2@db:5432/x token=abc123 mail ops@example.com sk-abcdefghijklmnopqrstuvwx"
+    text = "postgres://app:hunter2@db:5432/x token=abc123 mail ops@example.com sk-abcdefghijklmnopqrstuvwx image 123456789012.dkr.ecr.us-east-1.amazonaws.com/spectra/app:1"
     clean = tools.sanitize(text)
-    for secret in ("hunter2", "abc123", "ops@example.com", "sk-abcdefghij"):
+    for secret in ("hunter2", "abc123", "ops@example.com", "sk-abcdefghij", "123456789012"):
         assert secret not in clean
 
 
