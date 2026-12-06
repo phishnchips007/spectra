@@ -70,6 +70,12 @@ def test_f1_two_rounds_reaches_supported_rollback():
     model_calls = [e for e in log.events(state["investigation_id"]) if e["kind"] == "model_call"]
     assert len(model_calls) == 2
     assert "prompt_sha256" in model_calls[0] and "Xmx" not in str(model_calls[0])
+    rollout = next(
+        e
+        for e in log.events(state["investigation_id"])
+        if e["kind"] == "tool_call" and e["request"]["tool"] == "get_rollout_history"
+    )
+    assert "-Xmx480m" in rollout["evidence"]["excerpt"]
 
 
 def test_baseline_includes_what_changed():

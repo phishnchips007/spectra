@@ -60,8 +60,15 @@ def collect(state: State, runtime: Runtime[Context]) -> dict:
     evidence, calls = tools.collect(
         ctx.source, state["target"], state["pending_requests"][:room], len(state["evidence"]) + 1
     )
+    by_id = {e.id: e for e in evidence}
     for call in calls:
-        ctx.log.record(state["investigation_id"], "collect", "tool_call", call.model_dump())
+        item = by_id.get(call.evidence_id)
+        ctx.log.record(
+            state["investigation_id"],
+            "collect",
+            "tool_call",
+            {**call.model_dump(), "evidence": item.model_dump(mode="json") if item else None},
+        )
     return {
         "evidence": evidence,
         "calls": calls,
