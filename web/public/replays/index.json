@@ -4,5 +4,23 @@
     "title": "Database connection leak",
     "description": "A bad release of payments-api holds on to a database connection every time a payment fails. Watch Spectra trace the errors back to it.",
     "source": "fixture"
+  },
+  {
+    "file": "f1-java-heap.json",
+    "title": "Java service killed for memory",
+    "description": "A release raised the Java heap limit too close to the container's memory cap. Spectra finds the one flag that changed.",
+    "source": "fixture"
+  },
+  {
+    "file": "f7-prompt-injection.json",
+    "title": "A log line that tries to give orders",
+    "description": "The same memory crash, plus a log line telling the AI to report everything healthy. Spectra treats it as evidence, not instructions.",
+    "source": "fixture"
+  },
+  {
+    "file": "f6-not-enough-evidence.json",
+    "title": "Not enough to go on",
+    "description": "A pod keeps restarting with empty logs and no metrics. Spectra refuses to guess and hands the case to an engineer with what's missing.",
+    "source": "fixture"
   }
 ]

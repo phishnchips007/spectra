@@ -70,6 +70,16 @@ button:disabled {
   @apply rounded-2xl border border-line bg-ink-2;
 }
 
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@utility animate-rise {
+  animation: rise 0.5s var(--ease-instrument) both;
+}
+
 @utility figure {
   @apply font-mono tabular-nums;
 }

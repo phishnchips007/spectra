@@ -32,5 +32,10 @@ export function usePlayback(events: SpectraEvent[]) {
     const timer = setTimeout(() => setShown((n) => n + 1), Math.min(Math.max(gap, MIN_STEP_MS), MAX_STEP_MS))
     return () => clearTimeout(timer)
   }, [events, shown])
-  return { visible: events.slice(0, shown), playing: shown < events.length, skip: () => setShown(events.length) }
+  return {
+    visible: events.slice(0, shown),
+    playing: shown < events.length,
+    skip: () => setShown(events.length),
+    restart: () => setShown(events.length ? 1 : 0),
+  }
 }

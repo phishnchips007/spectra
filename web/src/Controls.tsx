@@ -199,7 +199,7 @@ export function OwnerControls({ health }: { health: Health }) {
           )}
         </div>
         <div>
-          <h3 className="text-[15px]">Synthetic scenarios</h3>
+          <h3 className="text-[15px]">Practice incidents</h3>
           <ul className="mt-2 divide-y divide-line border-y border-line">
             {health.fixtures.map((f) => (
               <li key={f}>

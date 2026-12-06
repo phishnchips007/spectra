@@ -1,15 +1,18 @@
 import gsap from 'gsap'
-import { useLayoutEffect, useRef } from 'react'
+import { type PointerEvent, useLayoutEffect, useRef, useState } from 'react'
 import type { Evidence } from './events'
-import { SYSTEM_COLOR, SYSTEM_LABEL, SYSTEM_OF, colorOf } from "./ui"
+import { reducedMotion } from './motion'
+import { SYSTEM_COLOR, SYSTEM_LABEL, SYSTEM_OF, TOOLS, colorOf } from './ui'
 
 const MIN_SLOTS = 8
 const RULER_STEPS = 40
+const REACH_PX = 70
 
 /**
- * The incident's spectrum: one line of light per piece of evidence, colored by where it came from.
- * Before a verdict every line stands at half height; after it, cited lines rise and the rest dim,
- * the way a spectrometer separates the lines that identify a substance from the background.
+ * The incident's spectrum: one line of light per piece of evidence, colored by the system it came from.
+ * Before a verdict every line stands at half height; after it, cited lines rise and the rest dim, the
+ * way a spectrometer separates the lines that identify a substance from the background. The plate
+ * answers the pointer: nearby lines lift, and a reading line names the evidence under it.
  */
 export function Spectrum({
   evidence,
@@ -29,6 +32,7 @@ export function Spectrum({
   const plate = useRef<HTMLDivElement>(null)
   const ctx = useRef<gsap.Context | null>(null)
   const drawn = useRef(new Set<string>())
+  const [reading, setReading] = useState<Evidence | null>(null)
   const slots = Math.max(MIN_SLOTS, evidence.length)
 
   useLayoutEffect(() => {
@@ -39,25 +43,82 @@ export function Spectrum({
   useLayoutEffect(() => {
     const fresh = evidence.filter((e) => !drawn.current.has(e.id))
     fresh.forEach((e) => drawn.current.add(e.id))
-    if (!fresh.length) return
+    if (!fresh.length || reducedMotion()) return
     ctx.current?.add(() => {
       gsap.from(
         fresh.map((e) => `[data-line="${e.id}"]`),
-        { scaleY: 0, duration: 0.6, ease: 'expo.out', stagger: 0.05 },
+        { scaleY: 0, duration: 0.7, ease: 'expo.out', stagger: 0.06 },
       )
     })
   }, [evidence])
 
+  const point = (event: PointerEvent<HTMLDivElement>) => {
+    if (!plate.current || reducedMotion()) return
+    const q = gsap.utils.selector(plate)
+    const box = plate.current.getBoundingClientRect()
+    const x = event.clientX - box.left
+    gsap.to(q('[data-crosshair]'), { x, opacity: 1, duration: 0.25, ease: 'power3.out', overwrite: true })
+    let nearest: Evidence | null = null
+    let best = Infinity
+    evidence.forEach((e, i) => {
+      const lineX = ((i + 0.5) / slots) * box.width
+      const distance = Math.abs(lineX - x)
+      if (distance < best) {
+        best = distance
+        nearest = e
+      }
+      const pull = Math.exp(-((distance / REACH_PX) ** 2))
+      gsap.to(q(`[data-boost="${e.id}"]`), { scaleY: 1 + pull * 0.22, opacity: 0.55 + pull * 0.45, duration: 0.35, ease: 'power3.out', overwrite: true })
+    })
+    setReading(best < box.width / slots ? nearest : null)
+  }
+
+  const leave = () => {
+    const q = gsap.utils.selector(plate)
+    gsap.to(q('[data-crosshair]'), { opacity: 0, duration: 0.3, overwrite: true })
+    gsap.to(q('[data-boost]'), { scaleY: 1, opacity: 1, duration: 0.8, ease: 'elastic.out(1, 0.5)', overwrite: true })
+    setReading(null)
+  }
+
   const systems = [...new Set(evidence.map((e) => SYSTEM_OF[e.tool]))]
+  const citedCount = evidence.filter((e) => cited.includes(e.id)).length
   return (
     <figure className="min-w-0">
-      <div ref={plate} className="relative overflow-hidden rounded-xl border border-line bg-ink-0" style={{ height }}>
+      <div className="mb-3 flex items-baseline justify-between gap-4 text-[13px]">
+        <span className="text-fg-3">Evidence spectrum</span>
+        <span className="figure text-fg-3">
+          {reading ? (
+            <span className="text-fg">
+              {reading.id} {TOOLS[reading.tool].label}
+            </span>
+          ) : decided && citedCount ? (
+            `${citedCount} of ${evidence.length} lines cited`
+          ) : (
+            `${evidence.length} lines`
+          )}
+        </span>
+      </div>
+      <div
+        ref={plate}
+        onPointerMove={point}
+        onPointerLeave={leave}
+        className="relative overflow-hidden rounded-xl border border-line bg-ink-0"
+        style={{ height }}
+      >
+        <div className="absolute inset-x-0 top-[25%] h-px bg-line" aria-hidden />
+        <div className="absolute inset-x-0 top-[50%] h-px bg-line" aria-hidden />
         <div className="absolute inset-x-0 bottom-6 h-px bg-line-strong" aria-hidden />
         <div className="absolute inset-x-0 bottom-6 flex h-2 justify-between px-px" aria-hidden>
           {Array.from({ length: RULER_STEPS + 1 }, (_, i) => (
             <span key={i} className={`w-px bg-line-strong ${i % 5 === 0 ? 'h-2' : 'h-1'}`} />
           ))}
         </div>
+        <div
+          className="absolute inset-x-0 bottom-0 h-0.5 opacity-50"
+          style={{ background: 'linear-gradient(90deg, #7b4dff, #4f7dff, #2fc7d6, #4cd27a, #f5d13d, #f5913d, #ff4f4f)' }}
+          aria-hidden
+        />
+        <div data-crosshair className="pointer-events-none absolute top-0 bottom-6 left-0 w-px bg-fg/25 opacity-0" aria-hidden />
         {evidence.map((e, i) => {
           const isCited = cited.includes(e.id)
           const isAgainst = contradicting.includes(e.id)
@@ -78,11 +139,13 @@ export function Spectrum({
                   className="block h-full w-[3px] origin-bottom transition-[transform,opacity] duration-700 ease-(--ease-instrument)"
                   style={{ transform: `scaleY(${lift})`, opacity }}
                 >
-                  <span
-                    data-line={e.id}
-                    className="block h-full w-full origin-bottom rounded-full"
-                    style={{ background: isAgainst && decided ? 'var(--color-negative)' : colorOf(e) }}
-                  />
+                  <span data-boost={e.id} className="block h-full w-full origin-bottom">
+                    <span
+                      data-line={e.id}
+                      className="block h-full w-full origin-bottom rounded-full"
+                      style={{ background: isAgainst && decided ? 'var(--color-negative)' : colorOf(e) }}
+                    />
+                  </span>
                 </span>
               </span>
               <span
@@ -102,7 +165,7 @@ export function Spectrum({
               {SYSTEM_LABEL[s]}
             </span>
           ))}
-          {decided && cited.length > 0 && <span className="text-fg-2">Raised lines are the evidence the verdict cites</span>}
+          {decided && citedCount > 0 && <span className="text-fg-2">Raised lines are the evidence the verdict cites</span>}
         </figcaption>
       )}
     </figure>

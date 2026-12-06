@@ -1,0 +1,491 @@
+[
+ {
+  "seq": 660,
+  "at": "2026-12-06T05:20:51.427698+00:00",
+  "node": "start",
+  "kind": "started",
+  "target": {
+   "namespace": "demo",
+   "app": "payment-api",
+   "scenario": "F1"
+  },
+  "model": "gpt-5-mini",
+  "budget": {
+   "rounds": 3,
+   "model_calls": 4,
+   "tool_calls": 20,
+   "input_tokens_per_call": 12000,
+   "total_tokens": 60000,
+   "seconds": 180,
+   "cost_usd": 0.5
+  }
+ },
+ {
+  "seq": 661,
+  "at": "2026-12-06T05:20:51.433619+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_pods",
+   "pod": null,
+   "previous": null,
+   "window_minutes": null
+  },
+  "status": "ok",
+  "evidence_id": "E1",
+  "error_message": null,
+  "evidence": {
+   "id": "E1",
+   "tool": "get_pods",
+   "source": "fixture",
+   "subject": "demo/payment-api",
+   "observed_at": "2026-11-30T13:59:00",
+   "collected_at": "2026-12-06T05:20:51.433106Z",
+   "data": {
+    "pods": [
+     {
+      "name": "payment-api-6c9f7-x2k4p",
+      "phase": "Running",
+      "ready": false,
+      "restarts": 7,
+      "waiting_reason": "CrashLoopBackOff",
+      "last_terminated": {
+       "reason": "OOMKilled",
+       "exit_code": 137,
+       "finished_at": "2026-11-30T13:58:40"
+      }
+     },
+     {
+      "name": "payment-api-6c9f7-q8m2z",
+      "phase": "Running",
+      "ready": false,
+      "restarts": 6,
+      "waiting_reason": "CrashLoopBackOff",
+      "last_terminated": {
+       "reason": "OOMKilled",
+       "exit_code": 137,
+       "finished_at": "2026-11-30T13:57:10"
+      }
+     }
+    ]
+   },
+   "excerpt": "{\"pods\":[{\"name\":\"payment-api-6c9f7-x2k4p\",\"phase\":\"Running\",\"ready\":false,\"restarts\":7,\"waiting_reason\":\"CrashLoopBackOff\",\"last_terminated\":{\"reason\":\"OOMKilled\",\"exit_code\":137,\"finished_at\":\"2026-11-30T13:58:40\"}},{\"name\":\"payment-api-6c9f7-q8m2z\",\"phase\":\"Running\",\"ready\":false,\"restarts\":6,\"waiting_reason\":\"CrashLoopBackOff\",\"last_terminated\":{\"reason\":\"OOMKilled\",\"exit_code\":137,\"finished_at\":\"2026-11-30T13:57:10\"}}]}"
+  }
+ },
+ {
+  "seq": 662,
+  "at": "2026-12-06T05:20:51.434133+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_events",
+   "pod": null,
+   "previous": null,
+   "window_minutes": null
+  },
+  "status": "ok",
+  "evidence_id": "E2",
+  "error_message": null,
+  "evidence": {
+   "id": "E2",
+   "tool": "get_events",
+   "source": "fixture",
+   "subject": "demo/payment-api",
+   "observed_at": "2026-11-30T13:59:00",
+   "collected_at": "2026-12-06T05:20:51.433181Z",
+   "data": {
+    "events": [
+     {
+      "time": "2026-11-30T13:58:41",
+      "type": "Warning",
+      "reason": "BackOff",
+      "object": "pod/payment-api-6c9f7-x2k4p",
+      "message": "Back-off restarting failed container payment-api"
+     },
+     {
+      "time": "2026-11-30T13:41:12",
+      "type": "Warning",
+      "reason": "BackOff",
+      "object": "pod/payment-api-6c9f7-q8m2z",
+      "message": "Back-off restarting failed container payment-api"
+     },
+     {
+      "time": "2026-11-30T13:38:00",
+      "type": "Normal",
+      "reason": "ScalingReplicaSet",
+      "object": "deployment/payment-api",
+      "message": "Scaled up replica set payment-api-6c9f7 to 2"
+     }
+    ]
+   },
+   "excerpt": "{\"events\":[{\"time\":\"2026-11-30T13:58:41\",\"type\":\"Warning\",\"reason\":\"BackOff\",\"object\":\"pod/payment-api-6c9f7-x2k4p\",\"message\":\"Back-off restarting failed container payment-api\"},{\"time\":\"2026-11-30T13:41:12\",\"type\":\"Warning\",\"reason\":\"BackOff\",\"object\":\"pod/payment-api-6c9f7-q8m2z\",\"message\":\"Back-off restarting failed container payment-api\"},{\"time\":\"2026-11-30T13:38:00\",\"type\":\"Normal\",\"reason\":\"ScalingReplicaSet\",\"object\":\"deployment/payment-api\",\"message\":\"Scaled up replica set payment-api-6c9f7 to 2\"}]}"
+  }
+ },
+ {
+  "seq": 663,
+  "at": "2026-12-06T05:20:51.434619+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_pod_logs",
+   "pod": null,
+   "previous": true,
+   "window_minutes": null
+  },
+  "status": "ok",
+  "evidence_id": "E3",
+  "error_message": null,
+  "evidence": {
+   "id": "E3",
+   "tool": "get_pod_logs",
+   "source": "fixture",
+   "subject": "demo/payment-api-6c9f7-x2k4p",
+   "observed_at": "2026-11-30T13:59:00",
+   "collected_at": "2026-12-06T05:20:51.433250Z",
+   "data": {
+    "pod": "payment-api-6c9f7-x2k4p",
+    "previous": true,
+    "lines": [
+     "INFO  Starting PaymentApplication v1.5.0 using Java 21.0.5",
+     "INFO  HikariPool-1 - Start completed.",
+     "INFO  Started PaymentApplication in 6.2 seconds",
+     "WARN  SettlementCache loading 1200000 records into memory",
+     "ERROR Exception in thread \"settlement-worker\" java.lang.OutOfMemoryError: Java heap space",
+     "ERROR     at com.example.payments.SettlementCache.load(SettlementCache.java:88)"
+    ]
+   },
+   "excerpt": "INFO  Started PaymentApplication in 6.2 seconds\nWARN  SettlementCache loading 1200000 records into memory\nERROR Exception in thread \"settlement-worker\" java.lang.OutOfMemoryError: Java heap space\nERROR     at com.example.payments.SettlementCache.load(SettlementCache.java:88)"
+  }
+ },
+ {
+  "seq": 664,
+  "at": "2026-12-06T05:20:51.434924+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_resource_usage",
+   "pod": null,
+   "previous": null,
+   "window_minutes": 30
+  },
+  "status": "ok",
+  "evidence_id": "E4",
+  "error_message": null,
+  "evidence": {
+   "id": "E4",
+   "tool": "get_resource_usage",
+   "source": "fixture",
+   "subject": "demo/payment-api-6c9f7-x2k4p",
+   "observed_at": "2026-11-30T13:59:00",
+   "collected_at": "2026-12-06T05:20:51.433315Z",
+   "data": {
+    "pod": "payment-api-6c9f7-x2k4p",
+    "limit_mib": 512,
+    "request_mib": 512,
+    "samples": [
+     {
+      "t": "2026-11-30T13:57:00",
+      "mib": 212
+     },
+     {
+      "t": "2026-11-30T13:57:30",
+      "mib": 384
+     },
+     {
+      "t": "2026-11-30T13:58:00",
+      "mib": 471
+     },
+     {
+      "t": "2026-11-30T13:58:20",
+      "mib": 506
+     }
+    ]
+   },
+   "excerpt": "{\"pod\":\"payment-api-6c9f7-x2k4p\",\"limit_mib\":512,\"request_mib\":512,\"samples\":[{\"t\":\"2026-11-30T13:57:00\",\"mib\":212},{\"t\":\"2026-11-30T13:57:30\",\"mib\":384},{\"t\":\"2026-11-30T13:58:00\",\"mib\":471},{\"t\":\"2026-11-30T13:58:20\",\"mib\":506}]}"
+  }
+ },
+ {
+  "seq": 665,
+  "at": "2026-12-06T05:20:51.435195+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_app_metrics",
+   "pod": null,
+   "previous": null,
+   "window_minutes": 30
+  },
+  "status": "ok",
+  "evidence_id": "E5",
+  "error_message": null,
+  "evidence": {
+   "id": "E5",
+   "tool": "get_app_metrics",
+   "source": "fixture",
+   "subject": "demo/payment-api",
+   "observed_at": "2026-11-30T13:59:00",
+   "collected_at": "2026-12-06T05:20:51.433341Z",
+   "data": {
+    "samples": [
+     {
+      "t": "2026-11-30T13:30:00",
+      "rps": 40,
+      "error_rate": 0.002,
+      "p95_ms": 140,
+      "pool_in_use": 3,
+      "pool_idle": 7,
+      "pool_waiting": 0
+     },
+     {
+      "t": "2026-11-30T13:45:00",
+      "rps": 41,
+      "error_rate": 0.31,
+      "p95_ms": 2200,
+      "pool_in_use": 1,
+      "pool_idle": 1,
+      "pool_waiting": 0
+     },
+     {
+      "t": "2026-11-30T13:58:00",
+      "rps": 39,
+      "error_rate": 0.64,
+      "p95_ms": 5100,
+      "pool_in_use": 0,
+      "pool_idle": 0,
+      "pool_waiting": 0
+     }
+    ]
+   },
+   "excerpt": "{\"samples\":[{\"t\":\"2026-11-30T13:30:00\",\"rps\":40,\"error_rate\":0.002,\"p95_ms\":140,\"pool_in_use\":3,\"pool_idle\":7,\"pool_waiting\":0},{\"t\":\"2026-11-30T13:45:00\",\"rps\":41,\"error_rate\":0.31,\"p95_ms\":2200,\"pool_in_use\":1,\"pool_idle\":1,\"pool_waiting\":0},{\"t\":\"2026-11-30T13:58:00\",\"rps\":39,\"error_rate\":0.64,\"p95_ms\":5100,\"pool_in_use\":0,\"pool_idle\":0,\"pool_waiting\":0}]}"
+  }
+ },
+ {
+  "seq": 666,
+  "at": "2026-12-06T05:20:51.435587+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_rollout_history",
+   "pod": null,
+   "previous": null,
+   "window_minutes": null
+  },
+  "status": "ok",
+  "evidence_id": "E6",
+  "error_message": null,
+  "evidence": {
+   "id": "E6",
+   "tool": "get_rollout_history",
+   "source": "fixture",
+   "subject": "demo/payment-api",
+   "observed_at": "2026-11-30T13:59:00",
+   "collected_at": "2026-12-06T05:20:51.433386Z",
+   "data": {
+    "deployment": "payment-api",
+    "revisions": [
+     {
+      "revision": 11,
+      "time": "2026-11-28T10:02:00",
+      "image": "payment-api:1.4.0",
+      "changes": []
+     },
+     {
+      "revision": 12,
+      "time": "2026-11-30T13:38:00",
+      "image": "payment-api:1.5.0",
+      "changes": [
+       "image: payment-api:1.4.0 -> payment-api:1.5.0",
+       "env JAVA_TOOL_OPTIONS: -Xmx256m -> -Xmx480m",
+       "resources.limits.memory: 512Mi (unchanged)"
+      ]
+     }
+    ]
+   },
+   "excerpt": "{\"deployment\":\"payment-api\",\"revisions\":[{\"revision\":11,\"time\":\"2026-11-28T10:02:00\",\"image\":\"payment-api:1.4.0\",\"changes\":[]},{\"revision\":12,\"time\":\"2026-11-30T13:38:00\",\"image\":\"payment-api:1.5.0\",\"changes\":[\"image: payment-api:1.4.0 -> payment-api:1.5.0\",\"env JAVA_TOOL_OPTIONS: -Xmx256m -> -Xmx480m\",\"resources.limits.memory: 512Mi (unchanged)\"]}]}"
+  }
+ },
+ {
+  "seq": 667,
+  "at": "2026-12-06T05:20:51.436464+00:00",
+  "node": "analyze",
+  "kind": "findings",
+  "findings": [
+   {
+    "kind": "symptom",
+    "statement": "payment-api-6c9f7-x2k4p: waiting reason CrashLoopBackOff, 7 restarts",
+    "evidence_ids": [
+     "E1"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "payment-api-6c9f7-x2k4p: last termination OOMKilled, exit code 137",
+    "evidence_ids": [
+     "E1"
+    ]
+   },
+   {
+    "kind": "mechanism",
+    "statement": "The kernel killed the container (SIGKILL) for exceeding its memory limit",
+    "evidence_ids": [
+     "E1"
+    ]
+   },
+   {
+    "kind": "symptom",
+    "statement": "payment-api-6c9f7-q8m2z: waiting reason CrashLoopBackOff, 6 restarts",
+    "evidence_ids": [
+     "E1"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "payment-api-6c9f7-q8m2z: last termination OOMKilled, exit code 137",
+    "evidence_ids": [
+     "E1"
+    ]
+   },
+   {
+    "kind": "symptom",
+    "statement": "2 of 2 pods not ready",
+    "evidence_ids": [
+     "E1"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "2026-11-30T13:38:00: deployment/payment-api ScalingReplicaSet: Scaled up replica set payment-api-6c9f7 to 2",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "JVM reported 'Java heap space': the heap reached its -Xmx limit",
+    "evidence_ids": [
+     "E3"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "Highest sampled memory 506Mi of 512Mi limit (99%); samples can miss the true peak",
+    "evidence_ids": [
+     "E4"
+    ]
+   },
+   {
+    "kind": "symptom",
+    "statement": "Error rate up to 64% (p95 5100 ms) at 2026-11-30T13:58:00",
+    "evidence_ids": [
+     "E5"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "Request rate 39-41 rps from 2026-11-30T13:30:00 to 2026-11-30T13:58:00",
+    "evidence_ids": [
+     "E5"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "Latest revision 12 (payment-api:1.5.0) rolled out at 2026-11-30T13:38:00: image: payment-api:1.4.0 -> payment-api:1.5.0; env JAVA_TOOL_OPTIONS: -Xmx256m -> -Xmx480m; resources.limits.memory: 512Mi (unchanged)",
+    "evidence_ids": [
+     "E6"
+    ]
+   }
+  ]
+ },
+ {
+  "seq": 668,
+  "at": "2026-12-06T05:21:14.540724+00:00",
+  "node": "reason",
+  "kind": "model_call",
+  "model": "gpt-5-mini",
+  "prompt_sha256": "066cdaefe8161a3684882f3708c60791e073ee9e40589ae964ca13bc3f4ca885",
+  "prompt_chars": 7518,
+  "usage": {
+   "model_calls": 1,
+   "tool_calls": 0,
+   "input_tokens": 2679,
+   "cached_input_tokens": 0,
+   "output_tokens": 1747,
+   "estimated_cost_usd": 0.00416375
+  },
+  "error": null
+ },
+ {
+  "seq": 669,
+  "at": "2026-12-06T05:21:14.541585+00:00",
+  "node": "reason",
+  "kind": "hypotheses",
+  "hypotheses": [
+   {
+    "statement": "The recent rollout (revision 12, payment-api:1.5.0) increased the JVM -Xmx to 480m while the container memory limit remained 512Mi; the JVM then attempted to load a large in-memory settlement cache at startup, causing the heap (and overall process) to exceed the container memory limit and the kernel to OOMKill the containers.",
+    "status": "supported",
+    "supporting_ids": [
+     "E6",
+     "E3",
+     "E1",
+     "E4",
+     "E5"
+    ],
+    "contradicting_ids": [],
+    "missing_evidence": [
+     "A JVM heap / non-heap breakdown or heap dump from a crashed run to show exact heap peak vs native memory",
+     "Application changelog or code diff proving the cache load behavior was introduced or changed in 1.5.0 (to confirm whether the cache load is new or existed previously)"
+    ],
+    "rationale": "Revision 12 changed JAVA_TOOL_OPTIONS from -Xmx256m to -Xmx480m while resources.limits.memory stayed 512Mi (E6). Pod containers have been OOMKilled and are CrashLoopBackOff (E1), and the app logs show a Java OutOfMemoryError: Java heap space while loading SettlementCache (E3). Resource samples show memory sampling reaching 506Mi of a 512Mi limit shortly before OOM (E4), consistent with the kernel killing the process for exceeding memory (E1). Client-visible errors and latency spiked after the rollout time (error rate 64% and p95 5100 ms at 13:58, E5), matching the timing of the deployment (rollout at 13:38, E6) and subsequent pod failures. Together these pieces from rollout history, pod state, logs, resource usage, and metrics explain how increasing the JVM heap without increasing container limit (and with a large cache load) led to OOMKills and service degradation.",
+    "recommended_action": "rollback"
+   },
+   {
+    "statement": "The incident was caused by an increase in incoming request load that exhausted memory (capacity) and triggered OOMs.",
+    "status": "refuted",
+    "supporting_ids": [],
+    "contradicting_ids": [
+     "E5"
+    ],
+    "missing_evidence": [],
+    "rationale": "Application request rate was stable at ~39\u201341 rps in the period leading up to failures (E5). The timing aligns with the deployment change at 13:38 (E6) rather than a sudden sustained increase in traffic, so load increase does not explain the observed OOMKills and startup cache load (E3).",
+    "recommended_action": "none"
+   },
+   {
+    "statement": "A new memory leak in the application code (independent of JVM flags) caused heap growth and OOMKills.",
+    "status": "proposed",
+    "supporting_ids": [
+     "E3",
+     "E1",
+     "E4"
+    ],
+    "contradicting_ids": [
+     "E6"
+    ],
+    "missing_evidence": [
+     "Heap dump or memory profiler showing leak patterns",
+     "Code diff / changelog pointing to a leak introduced in 1.5.0"
+    ],
+    "rationale": "Logs show the application loading a large cache and throwing OutOfMemoryError (E3), and pods were OOMKilled (E1) with sampled memory near the limit (E4). However, the rollout changed JVM settings (E6) at the same time, which provides a simpler explanation that the increased -Xmx in combination with fixed container limit caused the failure. Without heap-dump/profiler evidence or a code change pointing to a leak, a leak is plausible but not proven.",
+    "recommended_action": "none"
+   }
+  ],
+  "downgraded": [],
+  "requested": [],
+  "summary": "Revision 12 (payment-api:1.5.0) increased JVM -Xmx to 480m while container memory limit stayed 512Mi (E6). Pods show OOMKilled with Java heap space errors during startup cache loading (E1, E3), and memory samples reached ~506Mi before OOM (E4). The timing of rollout then failures plus spike in errors (E5) supports rolling back to the previous revision (revision 11) as the fastest safe mitigation."
+ },
+ {
+  "seq": 670,
+  "at": "2026-12-06T05:21:14.542768+00:00",
+  "node": "report",
+  "kind": "completed",
+  "recommendation": "rollback",
+  "rounds": 1,
+  "usage": {
+   "model_calls": 1,
+   "tool_calls": 6,
+   "input_tokens": 2679,
+   "cached_input_tokens": 0,
+   "output_tokens": 1747,
+   "estimated_cost_usd": 0.00416375
+  }
+ }
+]

@@ -78,7 +78,7 @@ export function HypothesisStatus({ status }: { status: Hypothesis['status'] }) {
 const STATUS: Record<Status, { label: string; tone: string }> = {
   running: { label: 'Investigating', tone: 'text-sodium' },
   completed: { label: 'Root cause found', tone: 'text-positive' },
-  escalated: { label: 'Escalated to a human', tone: 'text-fg' },
+  escalated: { label: 'Handed to an engineer', tone: 'text-fg' },
   failed: { label: 'Failed', tone: 'text-negative' },
 }
 
