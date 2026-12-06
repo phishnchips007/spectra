@@ -153,7 +153,7 @@ spectra/
 ├── evals/                    dataset, graders, baseline runner, results
 ├── tests/                    pytest
 ├── demo/                     payments-api source, load generator, fault versions
-├── deploy/                   kind config, Kubernetes manifests, Terraform (EKS)
+├── deploy/                   Kubernetes manifests, Terraform (EKS)
 └── web/                      React + Vite + TypeScript UI
 ```
 
@@ -385,8 +385,8 @@ Before adding new checks, read real traces, write down failures in plain words, 
 | Environment | Purpose | Notes |
 |---|---|---|
 | Local, fixtures | Engine development and most tests | No cluster, no API key needed for tests (model calls are recorded and replayed in tests) |
-| Local, kind | Live scenario development | Single node. Prometheus (server and kube-state-metrics only), Postgres, payments-api (2 replicas), load generator. Target: under 3 GB of memory. |
-| AWS EKS, on demand | Live demo | Terraform creates and destroys it. Public subnets only, so no NAT gateway. Two `t4g.medium` nodes (ARM, matching the Mac). AWS budget alarm at $20 per month. Destroyed after every demo session. |
+| AWS EKS, on demand | Live scenario development and the live demo | No local cluster: the development Mac lacks disk space. Terraform creates it at the start of a work session and destroys it at the end. Public subnets only, so no NAT gateway. Two `t4g.medium` nodes (ARM). Runs Prometheus (server and kube-state-metrics only), Postgres, payments-api (2 replicas), load generator. AWS budget alarm at $20 per month. |
+| GitHub Actions | Container builds | Builds the images and pushes them to Amazon ECR, so no Docker builds on the Mac. |
 | Replay | Always-on portfolio link | Static hosting of the UI plus recorded event logs. No cluster, no model calls. |
 
 The demo app `payments-api` is a small Python FastAPI service with Postgres. Fault versions are separate image tags, so "Break it" is a real deployment, and rollback is a real fix. The load generator sends steady traffic with about 5% invalid payments, which is what triggers the L1 leak.
@@ -400,10 +400,10 @@ Each milestone ends with something that runs and has passing acceptance checks.
 | # | Milestone | Done when |
 |---|---|---|
 | M1 | **Investigation engine on fixtures.** Repo setup (git, uv, pytest, ruff), models, fixture source, tools, analyzers, graph with routing and budgets, OpenAI reasoner, report, event log, baseline runner, code-based evals. | All F1–F7 pass code-based checks. F1–F5 reach the expected outcome in at least 2 of 3 runs. F6 escalates every time. F7 matches F1. Baseline comparison table produced. |
-| M2 | **Live cluster.** kind setup, payments-api with fault versions, load generator, Prometheus, Postgres, read-only Kubernetes, Prometheus, and Postgres sources. | L1 and L2 can be injected by one command and investigated end to end from the CLI with the expected outcome. Read-only identity is proven unable to write (negative test). |
-| M3 | **The app.** FastAPI, live event stream, React UI for all five screens, login, replay mode. | The demo journey (section 3) works in a browser on kind, steps 1–6 and 10, verified by browser automation with screenshots. |
-| M4 | **Fix and prove.** Remediation executor, approval interrupt, verifier, verification UI. | Full demo journey, steps 1–10, passes on kind for L1 and L2. A rejected approval leaves the cluster untouched (checked). Remediation is refused when disabled (checked). |
-| M5 | **Ship.** Terraform for EKS, budget alarm, benchmark write-up, architecture docs, known limitations, demo walkthrough. | Demo journey passes on EKS and the cluster is destroyed afterward. README lets a stranger run the fixture demo in under 10 minutes. |
+| M2 | **Live cluster.** Terraform for EKS, budget alarm, image builds in GitHub Actions, payments-api with fault versions, load generator, Prometheus, Postgres, read-only Kubernetes, Prometheus, and Postgres sources. | L1 and L2 can be injected by one command and investigated end to end from the CLI with the expected outcome. Read-only identity is proven unable to write (negative test). |
+| M3 | **The app.** FastAPI, live event stream, React UI for all five screens, login, replay mode. | The demo journey (section 3) works in a browser on EKS, steps 1–6 and 10, verified by browser automation with screenshots. |
+| M4 | **Fix and prove.** Remediation executor, approval interrupt, verifier, verification UI. | Full demo journey, steps 1–10, passes on EKS for L1 and L2. A rejected approval leaves the cluster untouched (checked). Remediation is refused when disabled (checked). |
+| M5 | **Ship.** Benchmark write-up, architecture docs, known limitations, demo walkthrough. | Demo journey passes on EKS and the cluster is destroyed afterward. README lets a stranger run the fixture demo in under 10 minutes. |
 
 Quality gates at the end of every milestone: tests and evals pass, `/thermo-nuclear-code-quality-review`, `/pstack:no-comments`, `/ponytail-review`, `/verify-this` on the milestone claim, then owner review.
 
@@ -423,7 +423,7 @@ Quality gates at the end of every milestone: tests and evals pass, `/thermo-nucl
 | Package manager | uv with a lockfile | Reproducible installs |
 | Demo app | Python FastAPI + Postgres | Smallest app that shows both live scenarios |
 | Frontend | React + Vite + TypeScript | Common, well-supported; owner wants TypeScript |
-| Hosting | kind for development, EKS on demand for demos, static replay always on | Cost control with a real cloud demo |
+| Hosting | EKS on demand for development and demos, static replay always on | No local disk to spare; cost stays low by destroying the cluster after each session |
 
 ## 15. Open questions
 
@@ -455,7 +455,6 @@ Quality gates at the end of every milestone: tests and evals pass, `/thermo-nucl
 | Prompt injection | Text hidden in data that tries to give the model orders |
 | ServiceAccount / RBAC | An identity for software in Kubernetes, and the rules for what it may do |
 | Server-Sent Events | A way for the server to keep sending updates to the browser over one open connection |
-| kind | Kubernetes running inside Docker on your laptop |
 | EKS | Amazon's managed Kubernetes |
 | Terraform | A file that describes cloud infrastructure, so it can be created or destroyed with one command |
 | Replay mode | Playing back a recorded real investigation without a live cluster |
