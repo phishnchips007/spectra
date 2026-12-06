@@ -129,14 +129,14 @@ function Verdict({ view, onSelect, toolOf }: { view: InvestigationView; onSelect
         {view.status === 'running' && (
           <>
             <p className="text-[13px] text-fg-3">Reading</p>
-            <p className="mt-2 text-[22px] leading-[30px] text-fg-2">Collecting evidence and testing hypotheses</p>
+            <p className="mt-2 text-[19px] leading-[28px] text-fg-2">Collecting evidence and testing hypotheses</p>
           </>
         )}
         {view.status === 'completed' && supported && (
           <>
             <p className="text-[13px] text-fg-3">Root cause</p>
             <div className="mt-2">
-              <RevealWords text={supported.statement} className="text-[26px] leading-[34px] tracking-[-0.01em] text-balance text-fg" />
+              <RevealWords text={supported.statement} className="text-[19px] leading-[28px] text-fg" />
             </div>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
               <p className="text-fg">
@@ -155,7 +155,7 @@ function Verdict({ view, onSelect, toolOf }: { view: InvestigationView; onSelect
         {view.status !== 'running' && view.status !== 'completed' && (
           <>
             <p className="text-[13px] text-fg-3">{view.status === 'failed' ? 'Failed' : 'Handed to a person: not enough proof to name a cause'}</p>
-            <p className="mt-2 text-[22px] leading-[30px] text-fg">{view.escalationReason}</p>
+            <p className="mt-2 text-[19px] leading-[28px] text-fg">{view.escalationReason}</p>
             {view.missingEvidence.length > 0 && (
               <ul className="mt-4 space-y-1 text-fg-2">
                 {view.missingEvidence.map((m) => (

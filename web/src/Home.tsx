@@ -86,7 +86,7 @@ function Hero() {
   return (
     <section ref={section} className="grid min-h-[calc(100svh-168px)] items-center gap-12 py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
       <div data-hero-copy className="max-w-xl">
-        <RevealWords as="h1" text="Your cluster’s first responder" className="text-[48px] leading-[1.02] tracking-[-0.035em] sm:text-[76px]" />
+        <RevealWords as="h1" text="Your Cluster’s First Responder" className="text-[44px] leading-[1.04] tracking-[-0.035em] sm:text-[64px]" />
         <p data-hero-fade className="mt-7 max-w-[36rem] text-[18px] leading-[28px] text-fg-2">
           Spectra digs through your Kubernetes cluster to figure out what broke, shows you the proof behind every claim, and lets you know
           when further investigation is needed.
@@ -206,64 +206,6 @@ function HowItDecides() {
   )
 }
 
-// From evals/results/20261206T020205Z.md (Spectra) and 20261206T015119Z.md (baseline): gpt-5-mini, 7 scenarios x 3 runs.
-const RESULTS = [
-  { system: 'Spectra', correct: 20, unsupported: 0, cost: 0.0059, seconds: 20 },
-  { system: 'One prompt with all the evidence', correct: 10, unsupported: 2, cost: 0.0024, seconds: 9 },
-]
-const RUNS = 21
-
-function Results() {
-  const box = useRef<HTMLDivElement>(null)
-  useLayoutEffect(() => {
-    if (!box.current || reducedMotion()) return
-    const ctx = gsap.context(() => {
-      const trigger = { trigger: box.current, start: 'top 75%', once: true }
-      gsap.from('[data-bar]', { scaleX: 0, duration: 1.4, ease: 'expo.out', stagger: 0.15, scrollTrigger: trigger })
-      gsap.from('[data-count]', { textContent: 0, duration: 1.4, ease: 'expo.out', snap: { textContent: 1 }, stagger: 0.15, scrollTrigger: trigger })
-    }, box)
-    return () => ctx.revert()
-  }, [])
-  return (
-    <section id="results" className="border-t border-line py-28">
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16">
-        <div>
-          <RevealWords as="h2" text="Right 20 times out of 21" onScroll className="text-[40px] leading-[44px] tracking-[-0.025em]" />
-          <p className="mt-4 max-w-md text-fg-2">
-            Same seven practice incidents, same AI model, three tries each. Spectra costs a little more and takes a bit longer, but it got
-            twice as many right and never blamed something it couldn’t prove.
-          </p>
-        </div>
-        <div ref={box} className="space-y-12">
-          {RESULTS.map((r, i) => (
-            <div key={r.system}>
-              <div className="flex items-baseline justify-between gap-4">
-                <span className={i === 0 ? 'text-fg' : 'text-fg-2'}>{r.system}</span>
-                <span className="figure text-[44px] leading-none tracking-[-0.02em] text-fg">
-                  <span data-count>{r.correct}</span>
-                  <span className="text-[15px] tracking-normal text-fg-3"> of {RUNS} correct</span>
-                </span>
-              </div>
-              <div className="mt-4 h-1.5 rounded-full bg-line">
-                <div data-bar className={`h-full origin-left rounded-full ${i === 0 ? 'bg-sodium' : 'bg-fg-3'}`} style={{ width: `${(r.correct / RUNS) * 100}%` }} />
-              </div>
-              <p className="figure mt-3 flex flex-wrap gap-x-6 text-[13px] text-fg-3">
-                <span>{r.unsupported} unsupported claims</span>
-                <span>{formatCost(r.cost)} per run</span>
-                <span>{r.seconds}s per run</span>
-              </p>
-            </div>
-          ))}
-          <p className="text-[13px] text-fg-3">
-            It also caught both real breakages on a live AWS cluster: a release that leaked database connections, and one that needed more
-            memory than it was allowed.
-          </p>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function Replays() {
   const [replays, setReplays] = useState<ReplayEntry[]>([])
   const root = useScrollReveal<HTMLUListElement>(replays.length)
@@ -300,7 +242,6 @@ export function Home({ health }: { health: Health | null }) {
     <>
       <Hero />
       <HowItDecides />
-      <Results />
       <Replays />
       {health && (
         <div className="border-t border-line py-28">
