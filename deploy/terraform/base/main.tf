@@ -16,9 +16,9 @@ variable "region" {
   default = "us-east-1"
 }
 
-variable "github_repo" {
-  description = "owner/name of the GitHub repository allowed to push images"
-  default     = "phishnchips007/spectra"
+variable "github_subject_prefix" {
+  description = "GitHub's OIDC subject for the repo: gh api repos/OWNER/REPO/actions/oidc/customization/sub"
+  default     = "repo:phishnchips007@226463552/spectra@1485326218"
 }
 
 variable "budget_email" {
@@ -59,7 +59,7 @@ resource "aws_iam_role" "github_images" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          "token.actions.githubusercontent.com:sub" = "repo:${var.github_repo}:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub" = "${var.github_subject_prefix}:ref:refs/heads/main"
         }
       }
     }]
