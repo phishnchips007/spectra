@@ -1,4 +1,6 @@
 import argparse
+import json
+from pathlib import Path
 
 from spectra.graph import Context, investigate
 from spectra.models import Target
@@ -44,6 +46,7 @@ def main() -> None:
         "--live", metavar="APP", help="app label in the demo namespace (needs deploy/connect.sh)"
     )
     parser.add_argument("--model", default="gpt-5-mini")
+    parser.add_argument("--record", metavar="PATH", help="save the event log as a replay JSON file")
     args = parser.parse_args()
 
     if args.fixture:
@@ -52,10 +55,13 @@ def main() -> None:
     else:
         source = LiveSource()
         target = Target(namespace="demo", app=args.live)
-    context = Context(
-        source=source, reasoner=OpenAIReasoner(args.model), log=EventLog("spectra.db")
+    log = EventLog("spectra.db")
+    state = investigate(
+        target, Context(source=source, reasoner=OpenAIReasoner(args.model), log=log)
     )
-    print(render(investigate(target, context)))
+    print(render(state))
+    if args.record:
+        Path(args.record).write_text(json.dumps(log.events(state["investigation_id"]), indent=1))
 
 
 if __name__ == "__main__":

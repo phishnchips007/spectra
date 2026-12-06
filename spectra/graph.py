@@ -181,10 +181,17 @@ def after_reason(
     return "report" if len(_supported(state)) == 1 else "escalate"
 
 
+def _totals(state: State) -> dict:
+    return {"rounds": state["round"], "usage": state["usage"].model_dump()}
+
+
 def report(state: State, runtime: Runtime[Context]) -> dict:
     action = _supported(state)[0].recommended_action
     runtime.context.log.record(
-        state["investigation_id"], "report", "completed", {"recommendation": action}
+        state["investigation_id"],
+        "report",
+        "completed",
+        {"recommendation": action, **_totals(state)},
     )
     return {"status": "completed", "recommendation": action}
 
@@ -202,7 +209,7 @@ def escalate(state: State, runtime: Runtime[Context]) -> dict:
         state["investigation_id"],
         "escalate",
         "escalated",
-        {"reason": reason_, "missing_evidence": state["missing_evidence"]},
+        {"reason": reason_, "missing_evidence": state["missing_evidence"], **_totals(state)},
     )
     return {"status": "escalated", "escalation_reason": reason_, "recommendation": "none"}
 
@@ -220,9 +227,24 @@ def build_graph():
     return builder.compile()
 
 
-def investigate(target: Target, context: Context) -> State:
+def new_investigation_id() -> str:
+    return f"inv-{uuid.uuid4().hex[:8]}"
+
+
+def investigate(target: Target, context: Context, investigation_id: str | None = None) -> State:
+    investigation_id = investigation_id or new_investigation_id()
+    context.log.record(
+        investigation_id,
+        "start",
+        "started",
+        {
+            "target": target.model_dump(),
+            "model": context.reasoner.model,
+            "budget": context.budget.model_dump(),
+        },
+    )
     initial: State = {
-        "investigation_id": f"inv-{uuid.uuid4().hex[:8]}",
+        "investigation_id": investigation_id,
         "target": target,
         "evidence": [],
         "calls": [],

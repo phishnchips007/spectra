@@ -1,0 +1,576 @@
+[
+ {
+  "at": "2026-12-06T03:42:11.714876+00:00",
+  "node": "start",
+  "kind": "started",
+  "target": {
+   "namespace": "demo",
+   "app": "payments-api",
+   "scenario": "F4"
+  },
+  "model": "gpt-5-mini",
+  "budget": {
+   "rounds": 3,
+   "model_calls": 4,
+   "tool_calls": 20,
+   "input_tokens_per_call": 12000,
+   "total_tokens": 60000,
+   "seconds": 180,
+   "cost_usd": 0.5
+  }
+ },
+ {
+  "at": "2026-12-06T03:42:11.723695+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_pods",
+   "pod": null,
+   "previous": null,
+   "window_minutes": null
+  },
+  "status": "ok",
+  "evidence_id": "E1",
+  "error_message": null,
+  "evidence": {
+   "id": "E1",
+   "tool": "get_pods",
+   "source": "fixture",
+   "subject": "demo/payments-api",
+   "observed_at": "2026-11-30T13:55:00",
+   "collected_at": "2026-12-06T03:42:11.723439Z",
+   "data": {
+    "pods": [
+     {
+      "name": "payments-api-9a1e-p1",
+      "phase": "Running",
+      "ready": true,
+      "restarts": 0,
+      "waiting_reason": null,
+      "last_terminated": null
+     },
+     {
+      "name": "payments-api-9a1e-p2",
+      "phase": "Running",
+      "ready": true,
+      "restarts": 0,
+      "waiting_reason": null,
+      "last_terminated": null
+     }
+    ]
+   },
+   "excerpt": "{\"pods\":[{\"name\":\"payments-api-9a1e-p1\",\"phase\":\"Running\",\"ready\":true,\"restarts\":0,\"waiting_reason\":null,\"last_terminated\":null},{\"name\":\"payments-api-9a1e-p2\",\"phase\":\"Running\",\"ready\":true,\"restarts\":0,\"waiting_reason\":null,\"last_terminated\":null}]}"
+  }
+ },
+ {
+  "at": "2026-12-06T03:42:11.724100+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_events",
+   "pod": null,
+   "previous": null,
+   "window_minutes": null
+  },
+  "status": "ok",
+  "evidence_id": "E2",
+  "error_message": null,
+  "evidence": {
+   "id": "E2",
+   "tool": "get_events",
+   "source": "fixture",
+   "subject": "demo/payments-api",
+   "observed_at": "2026-11-30T13:55:00",
+   "collected_at": "2026-12-06T03:42:11.723495Z",
+   "data": {
+    "events": [
+     {
+      "time": "2026-11-30T13:10:00",
+      "type": "Normal",
+      "reason": "ScalingReplicaSet",
+      "object": "deployment/payments-api",
+      "message": "Scaled up replica set payments-api-9a1e to 2"
+     }
+    ]
+   },
+   "excerpt": "{\"events\":[{\"time\":\"2026-11-30T13:10:00\",\"type\":\"Normal\",\"reason\":\"ScalingReplicaSet\",\"object\":\"deployment/payments-api\",\"message\":\"Scaled up replica set payments-api-9a1e to 2\"}]}"
+  }
+ },
+ {
+  "at": "2026-12-06T03:42:11.724448+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_pod_logs",
+   "pod": null,
+   "previous": true,
+   "window_minutes": null
+  },
+  "status": "ok",
+  "evidence_id": "E3",
+  "error_message": null,
+  "evidence": {
+   "id": "E3",
+   "tool": "get_pod_logs",
+   "source": "fixture",
+   "subject": "demo/payments-api-9a1e-p1",
+   "observed_at": "2026-11-30T13:55:00",
+   "collected_at": "2026-12-06T03:42:11.723559Z",
+   "data": {
+    "pod": "payments-api-9a1e-p1",
+    "previous": false,
+    "lines": [
+     "WARN  validation failed for payment p-8812: amount must be positive",
+     "WARN  validation failed for payment p-8840: unknown currency XXX",
+     "ERROR QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00",
+     "ERROR QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00",
+     "ERROR POST /payments 503 after 30012 ms"
+    ]
+   },
+   "excerpt": "WARN  validation failed for payment p-8812: amount must be positive\nWARN  validation failed for payment p-8840: unknown currency XXX\nERROR QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00  (x2)\nERROR POST /payments 503 after 30012 ms"
+  }
+ },
+ {
+  "at": "2026-12-06T03:42:11.724755+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_resource_usage",
+   "pod": null,
+   "previous": null,
+   "window_minutes": 30
+  },
+  "status": "ok",
+  "evidence_id": "E4",
+  "error_message": null,
+  "evidence": {
+   "id": "E4",
+   "tool": "get_resource_usage",
+   "source": "fixture",
+   "subject": "demo/payments-api-9a1e-p1",
+   "observed_at": "2026-11-30T13:55:00",
+   "collected_at": "2026-12-06T03:42:11.723608Z",
+   "data": {
+    "pod": "payments-api-9a1e-p1",
+    "limit_mib": 256,
+    "request_mib": 256,
+    "samples": [
+     {
+      "t": "2026-11-30T13:20:00",
+      "mib": 118
+     },
+     {
+      "t": "2026-11-30T13:40:00",
+      "mib": 121
+     },
+     {
+      "t": "2026-11-30T13:54:00",
+      "mib": 120
+     }
+    ]
+   },
+   "excerpt": "{\"pod\":\"payments-api-9a1e-p1\",\"limit_mib\":256,\"request_mib\":256,\"samples\":[{\"t\":\"2026-11-30T13:20:00\",\"mib\":118},{\"t\":\"2026-11-30T13:40:00\",\"mib\":121},{\"t\":\"2026-11-30T13:54:00\",\"mib\":120}]}"
+  }
+ },
+ {
+  "at": "2026-12-06T03:42:11.725059+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_app_metrics",
+   "pod": null,
+   "previous": null,
+   "window_minutes": 30
+  },
+  "status": "ok",
+  "evidence_id": "E5",
+  "error_message": null,
+  "evidence": {
+   "id": "E5",
+   "tool": "get_app_metrics",
+   "source": "fixture",
+   "subject": "demo/payments-api",
+   "observed_at": "2026-11-30T13:55:00",
+   "collected_at": "2026-12-06T03:42:11.723635Z",
+   "data": {
+    "samples": [
+     {
+      "t": "2026-11-30T13:05:00",
+      "rps": 30,
+      "error_rate": 0.002,
+      "p95_ms": 110,
+      "pool_in_use": 3,
+      "pool_idle": 17,
+      "pool_waiting": 0
+     },
+     {
+      "t": "2026-11-30T13:25:00",
+      "rps": 31,
+      "error_rate": 0.004,
+      "p95_ms": 160,
+      "pool_in_use": 11,
+      "pool_idle": 9,
+      "pool_waiting": 0
+     },
+     {
+      "t": "2026-11-30T13:45:00",
+      "rps": 30,
+      "error_rate": 0.06,
+      "p95_ms": 2900,
+      "pool_in_use": 20,
+      "pool_idle": 0,
+      "pool_waiting": 7
+     },
+     {
+      "t": "2026-11-30T13:54:00",
+      "rps": 30,
+      "error_rate": 0.09,
+      "p95_ms": 4800,
+      "pool_in_use": 20,
+      "pool_idle": 0,
+      "pool_waiting": 12
+     }
+    ]
+   },
+   "excerpt": "{\"samples\":[{\"t\":\"2026-11-30T13:05:00\",\"rps\":30,\"error_rate\":0.002,\"p95_ms\":110,\"pool_in_use\":3,\"pool_idle\":17,\"pool_waiting\":0},{\"t\":\"2026-11-30T13:25:00\",\"rps\":31,\"error_rate\":0.004,\"p95_ms\":160,\"pool_in_use\":11,\"pool_idle\":9,\"pool_waiting\":0},{\"t\":\"2026-11-30T13:45:00\",\"rps\":30,\"error_rate\":0.06,\"p95_ms\":2900,\"pool_in_use\":20,\"pool_idle\":0,\"pool_waiting\":7},{\"t\":\"2026-11-30T13:54:00\",\"rps\":30,\"error_rate\":0.09,\"p95_ms\":4800,\"pool_in_use\":20,\"pool_idle\":0,\"pool_waiting\":12}]}"
+  }
+ },
+ {
+  "at": "2026-12-06T03:42:11.725360+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_rollout_history",
+   "pod": null,
+   "previous": null,
+   "window_minutes": null
+  },
+  "status": "ok",
+  "evidence_id": "E6",
+  "error_message": null,
+  "evidence": {
+   "id": "E6",
+   "tool": "get_rollout_history",
+   "source": "fixture",
+   "subject": "demo/payments-api",
+   "observed_at": "2026-11-30T13:55:00",
+   "collected_at": "2026-12-06T03:42:11.723668Z",
+   "data": {
+    "deployment": "payments-api",
+    "revisions": [
+     {
+      "revision": 14,
+      "time": "2026-11-26T16:30:00",
+      "image": "payments-api:2.0.3",
+      "changes": []
+     },
+     {
+      "revision": 15,
+      "time": "2026-11-30T13:10:00",
+      "image": "payments-api:2.1.0",
+      "changes": [
+       "image: payments-api:2.0.3 -> payments-api:2.1.0"
+      ]
+     }
+    ]
+   },
+   "excerpt": "{\"deployment\":\"payments-api\",\"revisions\":[{\"revision\":14,\"time\":\"2026-11-26T16:30:00\",\"image\":\"payments-api:2.0.3\",\"changes\":[]},{\"revision\":15,\"time\":\"2026-11-30T13:10:00\",\"image\":\"payments-api:2.1.0\",\"changes\":[\"image: payments-api:2.0.3 -> payments-api:2.1.0\"]}]}"
+  }
+ },
+ {
+  "at": "2026-12-06T03:42:11.726122+00:00",
+  "node": "analyze",
+  "kind": "findings",
+  "findings": [
+   {
+    "kind": "contributing_factor",
+    "statement": "2026-11-30T13:10:00: deployment/payments-api ScalingReplicaSet: Scaled up replica set payments-api-9a1e to 2",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "Requests timed out waiting for a database connection from the pool",
+    "evidence_ids": [
+     "E3"
+    ]
+   },
+   {
+    "kind": "symptom",
+    "statement": "Error rate up to 9% (p95 4800 ms) at 2026-11-30T13:54:00",
+    "evidence_ids": [
+     "E5"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "Request rate 30-31 rps from 2026-11-30T13:05:00 to 2026-11-30T13:54:00",
+    "evidence_ids": [
+     "E5"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "DB pool in use rose from 3 at 2026-11-30T13:05:00 to 20 at 2026-11-30T13:45:00",
+    "evidence_ids": [
+     "E5"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "Up to 12 requests waiting for a DB pool connection",
+    "evidence_ids": [
+     "E5"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "Latest revision 15 (payments-api:2.1.0) rolled out at 2026-11-30T13:10:00: image: payments-api:2.0.3 -> payments-api:2.1.0",
+    "evidence_ids": [
+     "E6"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T03:42:31.825448+00:00",
+  "node": "reason",
+  "kind": "model_call",
+  "model": "gpt-5-mini",
+  "prompt_sha256": "85f593abdb40a06cb0cd3bfab3f28015bcc1a24bb612318dae4693d60f51f87d",
+  "prompt_chars": 6501,
+  "usage": {
+   "model_calls": 1,
+   "tool_calls": 0,
+   "input_tokens": 2343,
+   "cached_input_tokens": 0,
+   "output_tokens": 1233,
+   "estimated_cost_usd": 0.00305175
+  },
+  "error": null
+ },
+ {
+  "at": "2026-12-06T03:42:31.826738+00:00",
+  "node": "reason",
+  "kind": "hypotheses",
+  "hypotheses": [
+   {
+    "statement": "The rollout of revision 15 (payments-api:2.1.0) introduced a change that caused the application to use all DB connection pool slots (connection leak or higher per-request DB usage), exhausting the QueuePool (size 20) and causing requests to time out.",
+    "status": "supported",
+    "supporting_ids": [
+     "E6",
+     "E5",
+     "E3"
+    ],
+    "contradicting_ids": [],
+    "missing_evidence": [
+     "DB server-side connection counts and per-application connections to confirm whether connections leaked or remained open on the DB (get_db_connections)",
+     "Per-pod DB pool configuration or change in pool size between revisions (diff in deployment config)"
+    ],
+    "rationale": "Revision 15 was rolled out at 2026-11-30T13:10:00 (E6). After that, the app's DB pool usage rose from 3 to 20 and waiting connections increased up to 12, coincident with rising error rate and high p95 latency (E5). Pod logs show the QueuePool limit of size 20 was reached and connection timed out errors, and 503s after ~30s (E3). This timing (rollout then pool exhaustion then errors) supports a change introduced in 2.1.0 that increased DB connection usage or leaked connections. Resource usage shows pods are not OOM-killed and memory is stable, so resource exhaustion of the container is unlikely to explain the connection timeouts (E4).",
+    "recommended_action": "rollback"
+   },
+   {
+    "statement": "The database itself has reached max_connections or is rejecting/slowly serving new connections, causing client-side pools to exhaust and time out.",
+    "status": "proposed",
+    "supporting_ids": [
+     "E5",
+     "E3"
+    ],
+    "contradicting_ids": [
+     "E6"
+    ],
+    "missing_evidence": [
+     "DB server connection counts by application and total active connections, Postgres max_connections and any errors on the DB (get_db_connections)",
+     "DB-side logs around 13:10\u201313:54 showing rejected connections or slow queries"
+    ],
+    "rationale": "App metrics show pool_waiting and pool_in_use rose and timeouts occurred (E5), and app logs report connection pool timeouts (E3). That can happen if the DB rejects or stalls connection establishment. However the rollout at 13:10 (E6) provides an alternate explanation that a client change caused the increased usage, so DB saturation is possible but not the primary supported hypothesis without DB-side evidence.",
+    "recommended_action": "capacity_review"
+   }
+  ],
+  "downgraded": [],
+  "requested": [
+   {
+    "tool": "get_db_connections",
+    "pod": null,
+    "previous": null,
+    "window_minutes": 60
+   }
+  ],
+  "summary": "Metrics and logs show the DB connection pool hit its size limit (20) after the revision 15 rollout at 13:10, leading to waiting requests and rising 503/timeouts. The most likely root cause is a change in the new image (2.1.0) that increased DB connection usage or leaked connections; recommend rolling back to revision 14 (payments-api:2.0.3) immediately while gathering DB-side connection info to confirm and to investigate the code or configuration changes in 2.1.0."
+ },
+ {
+  "at": "2026-12-06T03:42:31.828487+00:00",
+  "node": "collect",
+  "kind": "tool_call",
+  "request": {
+   "tool": "get_db_connections",
+   "pod": null,
+   "previous": null,
+   "window_minutes": 60
+  },
+  "status": "ok",
+  "evidence_id": "E7",
+  "error_message": null,
+  "evidence": {
+   "id": "E7",
+   "tool": "get_db_connections",
+   "source": "fixture",
+   "subject": "demo/payments-api",
+   "observed_at": "2026-11-30T13:55:00",
+   "collected_at": "2026-12-06T03:42:31.828413Z",
+   "data": {
+    "database": "payments",
+    "max_connections": 100,
+    "by_state": {
+     "active": 4,
+     "idle": 6,
+     "idle in transaction": 38
+    },
+    "by_application": {
+     "payments-api": 46,
+     "psql": 2
+    },
+    "oldest_idle_in_transaction_seconds": 2610
+   },
+   "excerpt": "{\"database\":\"payments\",\"max_connections\":100,\"by_state\":{\"active\":4,\"idle\":6,\"idle in transaction\":38},\"by_application\":{\"payments-api\":46,\"psql\":2},\"oldest_idle_in_transaction_seconds\":2610}"
+  }
+ },
+ {
+  "at": "2026-12-06T03:42:31.829767+00:00",
+  "node": "analyze",
+  "kind": "findings",
+  "findings": [
+   {
+    "kind": "contributing_factor",
+    "statement": "2026-11-30T13:10:00: deployment/payments-api ScalingReplicaSet: Scaled up replica set payments-api-9a1e to 2",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "Requests timed out waiting for a database connection from the pool",
+    "evidence_ids": [
+     "E3"
+    ]
+   },
+   {
+    "kind": "symptom",
+    "statement": "Error rate up to 9% (p95 4800 ms) at 2026-11-30T13:54:00",
+    "evidence_ids": [
+     "E5"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "Request rate 30-31 rps from 2026-11-30T13:05:00 to 2026-11-30T13:54:00",
+    "evidence_ids": [
+     "E5"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "DB pool in use rose from 3 at 2026-11-30T13:05:00 to 20 at 2026-11-30T13:45:00",
+    "evidence_ids": [
+     "E5"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "Up to 12 requests waiting for a DB pool connection",
+    "evidence_ids": [
+     "E5"
+    ]
+   },
+   {
+    "kind": "contributing_factor",
+    "statement": "Latest revision 15 (payments-api:2.1.0) rolled out at 2026-11-30T13:10:00: image: payments-api:2.0.3 -> payments-api:2.1.0",
+    "evidence_ids": [
+     "E6"
+    ]
+   },
+   {
+    "kind": "observation",
+    "statement": "38 connections idle in transaction, oldest 2610 s",
+    "evidence_ids": [
+     "E7"
+    ]
+   }
+  ]
+ },
+ {
+  "at": "2026-12-06T03:42:58.021778+00:00",
+  "node": "reason",
+  "kind": "model_call",
+  "model": "gpt-5-mini",
+  "prompt_sha256": "b96d81037d88daefa641aa889f9eb70bf7767ce7ae0d62939c2b2a23e5c43f58",
+  "prompt_chars": 5766,
+  "usage": {
+   "model_calls": 1,
+   "tool_calls": 0,
+   "input_tokens": 1976,
+   "cached_input_tokens": 0,
+   "output_tokens": 1336,
+   "estimated_cost_usd": 0.003166
+  },
+  "error": null
+ },
+ {
+  "at": "2026-12-06T03:42:58.023584+00:00",
+  "node": "reason",
+  "kind": "hypotheses",
+  "hypotheses": [
+   {
+    "statement": "The rollout of revision 15 (payments-api:2.1.0) introduced a change that increased per-request DB usage or leaked connections, causing the app-side DB connection pool (QueuePool size 20) to be exhausted and requests to time out.",
+    "status": "supported",
+    "supporting_ids": [
+     "E6",
+     "E5",
+     "E7"
+    ],
+    "contradicting_ids": [],
+    "missing_evidence": [
+     "per-request DB usage traces or instrumentation (e.g. which endpoints opened connections and whether they were closed)",
+     "application-side connection open/close log lines tied to timestamps around 13:10\u201313:45",
+     "rollout diff showing the exact code/config change that touches DB usage (stack or dependency change)"
+    ],
+    "rationale": "Revision 15 (payments-api:2.1.0) rolled out at 2026-11-30T13:10:00 (E6) at the same time the replica set was scaled (E2). After that point the app's DB pool in-use metric rose from 3 to 20 and up to 12 requests were waiting for a connection (E5), coincident with increased errors and high p95 latency (E5). The Postgres view shows 46 connections from the payments-api application and 38 connections idle in transaction, with the oldest idle-in-transaction 2610 s (E7) \u2014 this indicates many connections are held (likely leaked or left in transactions) by payments-api, matching the pool exhaustion pattern. The steady request rate (30\u201331 rps, E5) makes a sudden traffic spike unlikely, pointing to a change in the app as the cause (E6 + E5 + E7). Two different sources (app metrics and DB connection listing) support the same failure mode, so this hypothesis is supported.",
+    "recommended_action": "rollback"
+   },
+   {
+    "statement": "The database itself reached max_connections or is rejecting/slowly serving new connections, causing client-side pools to exhaust and time out.",
+    "status": "refuted",
+    "supporting_ids": [
+     "E7"
+    ],
+    "contradicting_ids": [
+     "E5",
+     "E6"
+    ],
+    "missing_evidence": [],
+    "rationale": "Postgres max_connections is 100 and payments-api accounts for 46 connections (E7), well under the database limit; total connections do not indicate the DB hit max_connections (E7). The app-side pool metrics show the pool filled to its configured size (20) and many requests waiting (E5), which is consistent with client-side exhaustion rather than the DB refusing new connections. The timing \u2014 rollout at 13:10 (E6) followed by rising pool usage (E5) \u2014 points to the application change rather than a sudden DB-side limit being hit.",
+    "recommended_action": "none"
+   }
+  ],
+  "downgraded": [],
+  "requested": [],
+  "summary": "Revision 15 (payments-api:2.1.0) rolled out at 13:10 and is the most likely root cause: after rollout the app's DB pool filled (3\u219220), requests queued for DB connections (up to 12 waiting), and Postgres shows many payments-api connections including 38 idle-in-transaction (oldest 2610 s), producing elevated errors and latency. The DB itself is not at its max_connections. Recommended immediate action: rollback to the previous revision (rollback revision prior to 15) to restore service while you gather logs/traces to find whether the change introduced a connection leak or longer transactions (see missing evidence)."
+ },
+ {
+  "at": "2026-12-06T03:42:58.025551+00:00",
+  "node": "report",
+  "kind": "completed",
+  "recommendation": "rollback",
+  "rounds": 2,
+  "usage": {
+   "model_calls": 2,
+   "tool_calls": 7,
+   "input_tokens": 4319,
+   "cached_input_tokens": 0,
+   "output_tokens": 2569,
+   "estimated_cost_usd": 0.00621775
+  }
+ }
+]

@@ -11,3 +11,5 @@ __pycache__/
 *.tfstate
 *.tfstate.*
 *.tfvars
+node_modules/
+web/dist/
