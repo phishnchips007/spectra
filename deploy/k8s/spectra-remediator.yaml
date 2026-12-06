@@ -1,0 +1,25 @@
+# Spectra's fix identity: may patch deployments in the demo namespace, nothing else.
+# Used only after an engineer approves a specific rollback or restart.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: spectra-remediator
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: spectra-remediator
+rules:
+  - apiGroups: [apps]
+    resources: [deployments]
+    verbs: [get, list, patch]
+  - apiGroups: [apps]
+    resources: [replicasets]
+    verbs: [get, list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: spectra-remediator
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: spectra-remediator}
+subjects: [{kind: ServiceAccount, name: spectra-remediator}]

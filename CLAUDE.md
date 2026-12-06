@@ -7,6 +7,7 @@ Evidence-first investigation of Kubernetes incidents. The finished-product spec 
 - Test: `uv run pytest`
 - Lint/format: `uv run ruff check . && uv run ruff format --check .`
 - Investigate a fixture (paid model call): `uv run --env-file .env python main.py --fixture F1`
+- Cluster session: `deploy/up.sh`, then `deploy/connect.sh` (writes deploy/.session.env), then the `api-live` launch config; `deploy/down.sh` when done
 - Evals (paid, needs approval): `uv run --env-file .env python -m evals.run --runs 3 --baseline`
 
 ## Rules

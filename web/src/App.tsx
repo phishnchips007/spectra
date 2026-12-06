@@ -95,6 +95,15 @@ function LiveInvestigation({ id }: { id: string }) {
   return <InvestigationPage view={view} events={events} replay={null} onBack={() => go('/history')} />
 }
 
+const FIX_LABEL: Record<NonNullable<HistoryEntry['fix']>, string> = {
+  proposed: 'Awaiting approval',
+  recovered: 'Fixed and verified',
+  not_recovered: 'Fix did not hold',
+  inconclusive: 'Fix not confirmed',
+  fix_failed: 'Fix failed',
+  closed: '',
+}
+
 function History() {
   const [entries, setEntries] = useState<HistoryEntry[] | null>(null)
   useEffect(() => {
@@ -119,7 +128,10 @@ function History() {
                   {e.target.app}
                   {e.target.scenario && <span className="figure ml-3 text-[13px] text-fg-3">{e.target.scenario}</span>}
                 </span>
-                <span className="hidden text-fg-2 md:block">{e.status === 'completed' ? ACTIONS[e.recommendation] : ''}</span>
+                <span className="hidden text-fg-2 md:block">
+                  {e.status === 'completed' ? ACTIONS[e.recommendation] : ''}
+                  {e.fix && FIX_LABEL[e.fix] && <span className="block text-[13px] text-fg-3">{FIX_LABEL[e.fix]}</span>}
+                </span>
                 <span className="figure hidden text-right text-[13px] text-fg-3 md:block">{e.cost_usd != null ? formatCost(e.cost_usd) : ''}</span>
                 <span className="md:text-right">
                   <StatusText status={e.status} />

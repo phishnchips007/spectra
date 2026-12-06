@@ -1,28 +1,51 @@
 #!/usr/bin/env bash
-# Give Spectra (running on this Mac) read-only access: a reader kubeconfig plus local tunnels
-# to Prometheus and Postgres. Prints the environment variables to export. Ctrl-C closes the tunnels.
+# Connect Spectra (running on this Mac) to the demo cluster for a work session:
+#   - a read-only kubeconfig (spectra-reader) for investigations
+#   - a patch-deployments-only kubeconfig (spectra-remediator) for approved fixes
+#   - local tunnels to Prometheus, Postgres, and payments-api
+# Writes the settings to deploy/.session.env (git-ignored). Ctrl-C closes the tunnels.
 set -euo pipefail
-kubeconfig="$HOME/.kube/spectra-reader"
+cd "$(dirname "$0")"
+
 server=$(kubectl config view --minify -o jsonpath='{.clusters[0].cluster.server}')
 ca=$(kubectl config view --minify --raw -o jsonpath='{.clusters[0].cluster.certificate-authority-data}')
-token=$(kubectl -n demo create token spectra-reader --duration=8h)
-cat > "$kubeconfig" <<KUBE
+
+kubeconfig_for() {
+  local account=$1 file="$HOME/.kube/$1"
+  local token
+  token=$(kubectl -n demo create token "$account" --duration=8h)
+  cat > "$file" <<KUBE
 apiVersion: v1
 kind: Config
 clusters: [{name: spectra, cluster: {server: "$server", certificate-authority-data: "$ca"}}]
-users: [{name: spectra-reader, user: {token: "$token"}}]
-contexts: [{name: reader, context: {cluster: spectra, user: spectra-reader, namespace: demo}}]
-current-context: reader
+users: [{name: $account, user: {token: "$token"}}]
+contexts: [{name: $account, context: {cluster: spectra, user: $account, namespace: demo}}]
+current-context: $account
 KUBE
-chmod 600 "$kubeconfig"
-reader_password=$(kubectl -n demo get secret postgres -o jsonpath='{.data.reader-password}' | base64 -d)
+  chmod 600 "$file"
+  echo "$file"
+}
 
-cat <<ENV
-export SPECTRA_KUBECONFIG=$kubeconfig
-export SPECTRA_PROMETHEUS_URL=http://localhost:9090
-export SPECTRA_POSTGRES_DSN=postgresql://spectra_reader:${reader_password}@localhost:5432/payments
+reader=$(kubeconfig_for spectra-reader)
+remediator=$(kubeconfig_for spectra-remediator)
+reader_password=$(kubectl -n demo get secret postgres -o jsonpath='{.data.reader-password}' | base64 -d)
+registry=$(terraform -chdir=terraform/base output -raw registry)
+
+umask 077
+cat > .session.env <<ENV
+SPECTRA_KUBECONFIG=$reader
+SPECTRA_REMEDIATOR_KUBECONFIG=$remediator
+SPECTRA_PROMETHEUS_URL=http://localhost:9090
+SPECTRA_POSTGRES_DSN=postgresql://spectra_reader:${reader_password}@localhost:5432/payments
+SPECTRA_APP_URL=http://localhost:8081
+SPECTRA_REGISTRY=$registry
+SPECTRA_FAULTS_ENABLED=true
+SPECTRA_REMEDIATION_ENABLED=true
 ENV
+echo "Session settings written to deploy/.session.env"
+
 kubectl -n demo port-forward svc/prometheus 9090:9090 >/dev/null &
 kubectl -n demo port-forward svc/postgres 5432:5432 >/dev/null &
+kubectl -n demo port-forward svc/payments-api 8081:8000 >/dev/null &
 trap 'kill $(jobs -p)' EXIT
 wait

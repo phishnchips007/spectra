@@ -303,6 +303,8 @@ After the action, the verifier waits for the rollout, then samples for a window 
 
 Result: `recovered`, `not_recovered`, or `inconclusive` (for example, metrics missing). Each check records the measured value and threshold.
 
+Approval is a recorded step, not a paused workflow: the investigation ends at `proposed`, and the approval endpoint checks the gates, records the decision, and runs the fix and the verifier. This keeps the graph free of resumable state while giving the same guarantee: nothing runs without a recorded human decision.
+
 ---
 
 ## 9. Storage, API, and UI
@@ -403,7 +405,7 @@ Each milestone ends with something that runs and has passing acceptance checks.
 | M1 | **Investigation engine on fixtures.** Repo setup (git, uv, pytest, ruff), models, fixture source, tools, analyzers, graph with routing and budgets, OpenAI reasoner, report, event log, baseline runner, code-based evals. | All F1–F7 pass code-based checks. F1–F5 reach the expected outcome in at least 2 of 3 runs. F6 escalates every time. F7 matches F1. Baseline comparison table produced. |
 | M2 | **Live cluster.** Terraform for EKS, budget alarm, image builds in GitHub Actions, payments-api with fault versions, load generator, Prometheus, Postgres, read-only Kubernetes, Prometheus, and Postgres sources. | L1 and L2 can be injected by one command and investigated end to end from the CLI with the expected outcome. Read-only identity is proven unable to write (negative test). |
 | M3 | **The app.** FastAPI, live event stream, React UI for all five screens, login, replay mode. | The demo journey (section 3) works in a browser on EKS, steps 1–6 and 10, verified by browser automation with screenshots. |
-| M4 | **Fix and prove.** Remediation executor, approval interrupt, verifier, verification UI. | Full demo journey, steps 1–10, passes on EKS for L1 and L2. A rejected approval leaves the cluster untouched (checked). Remediation is refused when disabled (checked). |
+| M4 | **Fix and prove.** Remediation executor, approval step, verifier, verification UI. | Full demo journey, steps 1–10, passes on EKS for L1 and L2. A rejected approval leaves the cluster untouched (checked). Remediation is refused when disabled (checked). |
 | M5 | **Ship.** Benchmark write-up, architecture docs, known limitations, demo walkthrough. | Demo journey passes on EKS and the cluster is destroyed afterward. README lets a stranger run the fixture demo in under 10 minutes. |
 
 Quality gates at the end of every milestone: tests and evals pass, `/thermo-nuclear-code-quality-review`, `/pstack:no-comments`, `/ponytail-review`, `/verify-this` on the milestone claim, then owner review.

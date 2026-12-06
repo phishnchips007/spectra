@@ -1,5 +1,20 @@
 import gsap from 'gsap'
-import { ArrowLeft, Brain, CircleAlert, CircleCheck, CircleX, Lightbulb, Microscope, Play } from 'lucide-react'
+import {
+  ArrowLeft,
+  Brain,
+  CircleAlert,
+  CircleCheck,
+  CircleX,
+  Gauge,
+  Hand,
+  Lightbulb,
+  Microscope,
+  Play,
+  ShieldCheck,
+  Undo2,
+  Wrench,
+} from 'lucide-react'
+import { FixPanel } from './Fix'
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { Evidence, InvestigationView, SpectraEvent, ToolName } from './events'
 import { RevealWords, useTweenedNumber } from './motion'
@@ -85,6 +100,33 @@ function entryFor(e: SpectraEvent) {
       return { icon: CircleAlert, title: 'Handed to an engineer', detail: e.reason }
     case 'failed':
       return { icon: CircleX, title: 'Investigation failed', detail: e.error, tone: 'text-negative' }
+    case 'proposed':
+      return { icon: Wrench, title: `Proposed: ${e.action} ${e.deployment}`, detail: 'Waiting for an engineer to approve', tone: 'text-sodium' }
+    case 'approval':
+      return e.decision === 'approve'
+        ? { icon: Hand, title: 'An engineer approved the fix', detail: `Approved by ${e.by}` }
+        : { icon: Hand, title: 'An engineer rejected the fix', detail: 'Nothing was changed' }
+    case 'executed':
+      return {
+        icon: Undo2,
+        title: e.to_image ? `Rolled back to ${e.to_image}` : 'Restarted the pods',
+        detail: e.from_image ? `From ${e.from_image}, revision ${e.from_revision} to ${e.to_revision}` : 'Rollout started',
+      }
+    case 'verification': {
+      const passing = e.checks.filter((c) => c.passed).length
+      return { icon: Gauge, title: 'Recovery reading', detail: `${passing} of ${e.checks.length} checks passing` }
+    }
+    case 'verified':
+      return {
+        icon: ShieldCheck,
+        title: e.status === 'recovered' ? 'Recovery confirmed' : e.status === 'not_recovered' ? 'Not recovered' : 'Recovery inconclusive',
+        detail: e.reason ?? `${e.checks.filter((c) => c.passed).length} of ${e.checks.length} checks passed`,
+        tone: e.status === 'recovered' ? 'text-positive' : e.status === 'not_recovered' ? 'text-negative' : undefined,
+      }
+    case 'closed':
+      return { icon: CircleCheck, title: 'Closed', detail: e.reason }
+    case 'fix_failed':
+      return { icon: CircleX, title: 'The fix could not run', detail: e.error, tone: 'text-negative' }
   }
 }
 
@@ -348,6 +390,7 @@ export function InvestigationPage({
         </aside>
         <div className="min-w-0 space-y-6">
           <Verdict view={view} onSelect={select} toolOf={toolOf} />
+          <FixPanel fix={view.fix} investigationId={replay ? null : view.id} toolOf={toolOf} onSelect={select} />
           <Hypotheses view={view} onSelect={select} toolOf={toolOf} />
           <Findings view={view} onSelect={select} toolOf={toolOf} />
           <EvidenceList view={view} selected={selected} />

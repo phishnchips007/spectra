@@ -12,6 +12,7 @@ data:
     INSERT INTO ledger_entries SELECT g, 'acct-' || (g % 50), (g * 7 % 1000) / 10.0 FROM generate_series(1, 1000) g;
     CREATE ROLE spectra_reader LOGIN PASSWORD '$READER_PASSWORD';
     GRANT pg_monitor TO spectra_reader;
+    GRANT SELECT ON ledger_entries TO spectra_reader;
     SQL
 ---
 apiVersion: apps/v1

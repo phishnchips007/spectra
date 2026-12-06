@@ -69,7 +69,7 @@ function PasscodeDialog({ onSubmit, onCancel }: { onSubmit: (value: string) => v
 }
 
 /** Runs an owner action, asking for the passcode first when there is none or it was rejected. */
-function useOwnerAction() {
+export function useOwnerAction() {
   const [pending, setPending] = useState<(() => Promise<void>) | null>(null)
   const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)

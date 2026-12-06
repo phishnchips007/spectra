@@ -22,6 +22,7 @@ export interface HistoryEntry {
   status: 'running' | 'completed' | 'escalated' | 'failed'
   recommendation: Action
   cost_usd: number | null
+  fix: 'proposed' | 'closed' | 'fix_failed' | 'recovered' | 'not_recovered' | 'inconclusive' | null
 }
 
 export class Unauthorized extends Error {}
@@ -64,8 +65,13 @@ export const getServices = () => request<Service[]>('/services')
 export const getHistory = () => request<HistoryEntry[]>('/investigations')
 export const startInvestigation = (body: { app: string } | { fixture: string }) =>
   request<{ id: string }>('/investigations', { method: 'POST', body: JSON.stringify(body) })
+export const decideFix = (id: string, decision: 'approve' | 'reject') =>
+  request<{ decision: string }>(`/investigations/${id}/approval`, { method: 'POST', body: JSON.stringify({ decision }) })
 export const injectFault = (scenario: 'L1' | 'L2' | 'reset') =>
   request<{ version: string }>(`/faults/${scenario}`, { method: 'POST' })
+
+// Mirrors TERMINAL_KINDS in spectra/store.py: a live run is over once one of these arrives.
+const TERMINAL = new Set<SpectraEvent['kind']>(['escalated', 'failed', 'closed', 'verified', 'fix_failed'])
 
 export function streamEvents(id: string, onEvent: (event: SpectraEvent) => void): () => void {
   const source = new EventSource(`/api/investigations/${id}/events`)
@@ -75,7 +81,7 @@ export function streamEvents(id: string, onEvent: (event: SpectraEvent) => void)
     if ((event.seq ?? 0) <= lastSeq) return
     lastSeq = event.seq ?? lastSeq
     onEvent(event)
-    if (event.kind === 'completed' || event.kind === 'escalated' || event.kind === 'failed') source.close()
+    if (TERMINAL.has(event.kind)) source.close()
   }
   return () => source.close()
 }

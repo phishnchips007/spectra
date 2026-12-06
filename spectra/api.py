@@ -4,6 +4,8 @@ Environment:
   SPECTRA_PASSCODE           required for anything that costs money or touches the cluster
   SPECTRA_KUBECONFIG, SPECTRA_PROMETHEUS_URL, SPECTRA_POSTGRES_DSN   live mode (read-only, see deploy/connect.sh)
   SPECTRA_FAULTS_ENABLED=true, SPECTRA_REGISTRY, SPECTRA_OPERATOR_KUBECONFIG   the "Break it" button
+  SPECTRA_REMEDIATION_ENABLED=true, SPECTRA_REMEDIATOR_KUBECONFIG, SPECTRA_APP_URL   approved fixes and verification
+  SPECTRA_VERIFY_SECONDS (default 180)   how long recovery is watched after a fix
 """
 
 import asyncio
@@ -24,9 +26,11 @@ from pydantic import BaseModel, model_validator
 from spectra.graph import Context, investigate, new_investigation_id
 from spectra.models import Target
 from spectra.reasoner import OpenAIReasoner
+from spectra.remediation import Proposal, execute, propose, refusal
 from spectra.sources.fixtures import FIXTURES_DIR, FixtureSource
 from spectra.sources.live import LiveSource
-from spectra.store import FINAL_KINDS, EventLog
+from spectra.store import TERMINAL_KINDS, EventLog
+from spectra.verify import LiveSampler, watch
 
 NAMESPACE = "demo"
 FAULT_TAGS = {"L1": "2.1.0", "L2": "2.2.0", "reset": "2.0.3"}
@@ -34,7 +38,10 @@ APP_NAME = re.compile(r"^[a-z0-9][a-z0-9-]{0,62}$")
 WEB_DIST = Path(__file__).resolve().parents[1] / "web" / "dist"
 
 log = EventLog(os.environ.get("SPECTRA_DB", "spectra.db"))
-running = threading.Lock()  # one investigation at a time keeps model spend predictable
+running = (
+    threading.Lock()
+)  # one investigation or fix at a time keeps spend and cluster changes predictable
+VERIFY_INTERVAL_S = 15
 app = FastAPI(title="Spectra")
 
 
@@ -115,9 +122,19 @@ def inject_fault(scenario: Literal["L1", "L2", "reset"]) -> dict:
 def _run(investigation_id: str, target: Target, request: StartRequest) -> None:
     try:
         source = FixtureSource(request.fixture) if request.fixture else LiveSource()
-        investigate(
+        state = investigate(
             target, Context(source=source, reasoner=OpenAIReasoner(), log=log), investigation_id
         )
+        proposal = propose(state["target"], state["status"], state["hypotheses"])
+        if proposal:
+            log.record(investigation_id, "remediation", "proposed", proposal.model_dump())
+        elif state["status"] == "completed":
+            reason = (
+                "Practice incidents recommend a fix but never run one."
+                if target.scenario
+                else "The recommended action is not one Spectra is allowed to run."
+            )
+            log.record(investigation_id, "remediation", "closed", {"reason": reason})
     except Exception as exc:  # surfaced to the UI as a failed investigation, never swallowed
         log.record(investigation_id, "api", "failed", {"error": f"{type(exc).__name__}: {exc}"})
         raise
@@ -140,6 +157,80 @@ def start(request: StartRequest) -> dict:
     return {"id": investigation_id}
 
 
+class ApprovalRequest(BaseModel):
+    decision: Literal["approve", "reject"]
+
+
+def _remediate(investigation_id: str, proposal: Proposal) -> None:
+    try:
+        sampler = LiveSampler(Target(namespace=proposal.namespace, app=proposal.deployment))
+        baseline = sampler.ledger()
+        writer = client.AppsV1Api(
+            config.new_client_from_config(os.environ["SPECTRA_REMEDIATOR_KUBECONFIG"])
+        )
+        log.record(investigation_id, "remediation", "executed", execute(writer, proposal))
+        if not sampler.wait_for_rollout():
+            log.record(
+                investigation_id,
+                "verify",
+                "verified",
+                {"status": "not_recovered", "checks": [], "reason": "the rollout did not finish"},
+            )
+            return
+        result = watch(
+            sampler,
+            baseline,
+            window_s=float(os.environ.get("SPECTRA_VERIFY_SECONDS", "180")),
+            interval_s=VERIFY_INTERVAL_S,
+            on_sample=lambda sample, partial: log.record(
+                investigation_id,
+                "verify",
+                "verification",
+                {"sample": sample.model_dump(mode="json"), **partial.model_dump()},
+            ),
+        )
+        log.record(investigation_id, "verify", "verified", result.model_dump())
+    except Exception as exc:  # surfaced to the UI as a failed fix, never swallowed
+        log.record(
+            investigation_id, "remediation", "fix_failed", {"error": f"{type(exc).__name__}: {exc}"}
+        )
+        raise
+    finally:
+        running.release()
+
+
+@app.post(
+    "/api/investigations/{investigation_id}/approval",
+    dependencies=[Depends(require_passcode)],
+)
+def approve(investigation_id: str, request: ApprovalRequest) -> dict:
+    events = log.events(investigation_id)
+    kinds = [e["kind"] for e in events]
+    if "proposed" not in kinds:
+        raise HTTPException(404, "there is no proposed fix to decide on")
+    if "approval" in kinds:
+        raise HTTPException(409, "this fix was already decided")
+    proposed = next(e for e in events if e["kind"] == "proposed")
+    proposal = Proposal(**{k: proposed[k] for k in Proposal.model_fields})
+    if request.decision == "reject":
+        log.record(investigation_id, "approval", "approval", {"decision": "reject", "by": "owner"})
+        log.record(
+            investigation_id,
+            "remediation",
+            "closed",
+            {"reason": "An engineer rejected the fix. Nothing in the cluster was changed."},
+        )
+        return {"decision": "reject"}
+    blocked = refusal(proposal)
+    if blocked:
+        raise HTTPException(403, blocked)
+    if not running.acquire(blocking=False):
+        raise HTTPException(409, "another investigation or fix is running")
+    log.record(investigation_id, "approval", "approval", {"decision": "approve", "by": "owner"})
+    threading.Thread(target=_remediate, args=(investigation_id, proposal), daemon=True).start()
+    return {"decision": "approve"}
+
+
 @app.get("/api/investigations")
 def history() -> list[dict]:
     return log.investigations()
@@ -158,7 +249,7 @@ async def stream(investigation_id: str, request: Request) -> StreamingResponse:
             for event in batch:
                 seq = event["seq"]
                 yield f"data: {json.dumps(event)}\n\n"
-                if event["kind"] in FINAL_KINDS:
+                if event["kind"] in TERMINAL_KINDS:
                     return
             await asyncio.sleep(0.5)
 

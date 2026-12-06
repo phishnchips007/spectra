@@ -29,6 +29,22 @@
         "8000"
       ],
       "port": 8000
+    },
+    {
+      "name": "api-live",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": [
+        "run",
+        "--env-file",
+        ".env",
+        "--env-file",
+        "deploy/.session.env",
+        "uvicorn",
+        "spectra.api:app",
+        "--port",
+        "8000"
+      ],
+      "port": 8000
     }
   ]
 }

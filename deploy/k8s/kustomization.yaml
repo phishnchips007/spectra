@@ -6,3 +6,4 @@ resources:
   - loadgen.yaml
   - prometheus.yaml
   - spectra-reader.yaml
+  - spectra-remediator.yaml

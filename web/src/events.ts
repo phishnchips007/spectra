@@ -81,9 +81,47 @@ export type SpectraEvent = Base &
     | { kind: 'completed'; recommendation: Action; rounds: number; usage: Usage }
     | { kind: 'escalated'; reason: string; missing_evidence: string[]; rounds: number; usage: Usage }
     | { kind: 'failed'; error: string }
+    | ({ kind: 'proposed' } & Proposal)
+    | { kind: 'approval'; decision: 'approve' | 'reject'; by: string }
+    | { kind: 'executed'; from_revision?: number; to_revision?: number; from_image?: string; to_image?: string; restarted_at?: string }
+    | { kind: 'verification'; status: RecoveryStatus; checks: Check[] }
+    | { kind: 'verified'; status: RecoveryStatus; checks: Check[]; reason?: string }
+    | { kind: 'closed'; reason: string }
+    | { kind: 'fix_failed'; error: string }
   )
 
 export type Status = 'running' | 'completed' | 'escalated' | 'failed'
+
+export interface Proposal {
+  action: 'rollback' | 'restart'
+  namespace: string
+  deployment: string
+  hypothesis: string
+  evidence_ids: string[]
+  why: string
+}
+
+export type RecoveryStatus = 'recovered' | 'not_recovered' | 'inconclusive'
+
+export interface Check {
+  name: string
+  passed: boolean | null
+  measured: string
+  threshold: string
+}
+
+/** Where the fix stands after the diagnosis. */
+export type FixStage = 'none' | 'proposed' | 'rejected' | 'executing' | 'verifying' | 'done' | 'closed' | 'failed'
+
+export interface FixView {
+  stage: FixStage
+  proposal: Proposal | null
+  executed: Extract<SpectraEvent, { kind: 'executed' }> | null
+  checks: Check[]
+  samples: number
+  result: RecoveryStatus | null
+  note: string | null
+}
 
 export interface InvestigationView {
   id: string
@@ -106,6 +144,7 @@ export interface InvestigationView {
   recommendation: Action
   escalationReason: string | null
   missingEvidence: string[]
+  fix: FixView
 }
 
 const emptyUsage: Usage = {
@@ -139,6 +178,7 @@ export function toView(id: string, events: SpectraEvent[]): InvestigationView {
     recommendation: 'none',
     escalationReason: null,
     missingEvidence: [],
+    fix: { stage: 'none', proposal: null, executed: null, checks: [], samples: 0, result: null, note: null },
   }
   for (const e of events) {
     switch (e.kind) {
@@ -170,6 +210,31 @@ export function toView(id: string, events: SpectraEvent[]): InvestigationView {
         break
       case 'failed':
         Object.assign(view, { status: 'failed', escalationReason: e.error })
+        break
+      case 'proposed': {
+        const { at: _at, node: _node, seq: _seq, kind: _kind, ...proposal } = e
+        Object.assign(view.fix, { stage: 'proposed', proposal })
+        break
+      }
+      case 'approval':
+        view.fix.stage = e.decision === 'approve' ? 'executing' : 'rejected'
+        break
+      case 'executed':
+        Object.assign(view.fix, { stage: 'verifying', executed: e })
+        break
+      case 'verification':
+        view.fix.checks = e.checks
+        view.fix.samples += 1
+        break
+      case 'verified':
+        Object.assign(view.fix, { stage: 'done', checks: e.checks.length ? e.checks : view.fix.checks, result: e.status, note: e.reason ?? null })
+        break
+      case 'closed':
+        if (view.fix.stage !== 'rejected') view.fix.stage = 'closed'
+        view.fix.note = e.reason
+        break
+      case 'fix_failed':
+        Object.assign(view.fix, { stage: 'failed', note: e.error })
         break
     }
   }

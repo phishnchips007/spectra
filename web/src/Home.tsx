@@ -24,6 +24,13 @@ const PHASE: Record<SpectraEvent['kind'], string> = {
   completed: 'Root cause found',
   escalated: 'Handed to an engineer',
   failed: 'Investigation failed',
+  proposed: 'Fix proposed',
+  approval: 'Engineer decided',
+  executed: 'Fix running',
+  verification: 'Watching recovery',
+  verified: 'Recovery measured',
+  closed: 'Closed',
+  fix_failed: 'Fix failed',
 }
 
 /** The hero visual: a real recorded investigation playing on the instrument plate. */

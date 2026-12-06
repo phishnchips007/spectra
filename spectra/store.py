@@ -4,7 +4,11 @@ import threading
 from datetime import UTC, datetime
 from typing import Any
 
-FINAL_KINDS = ("completed", "escalated", "failed")
+DIAGNOSIS_KINDS = ("completed", "escalated", "failed")
+# A live stream ends on one of these. A completed diagnosis is followed by a proposal (then a decision and
+# verification) or by a closing note, so "completed" alone does not end it.
+TERMINAL_KINDS = ("escalated", "failed", "closed", "verified", "fix_failed")
+OUTCOME_KINDS = (*DIAGNOSIS_KINDS, "proposed", "closed", "verified", "fix_failed")
 
 
 class EventLog:
@@ -46,26 +50,41 @@ class EventLog:
         ]
 
     def investigations(self, limit: int = 50) -> list[dict[str, Any]]:
-        """Newest first: target and model from the start event, outcome from the final event if any."""
+        """Newest first: target and model from the start event, then the latest outcome of each stage."""
         with self.lock:
-            rows = self.db.execute(
-                "SELECT s.investigation_id, s.at, s.payload, f.kind, f.payload FROM events s "
-                "LEFT JOIN events f ON f.investigation_id = s.investigation_id AND f.kind IN (?, ?, ?) "
-                "WHERE s.kind = 'started' ORDER BY s.id DESC LIMIT ?",
-                (*FINAL_KINDS, limit),
+            started = self.db.execute(
+                "SELECT investigation_id, at, payload FROM events WHERE kind = 'started' ORDER BY id DESC LIMIT ?",
+                (limit,),
             ).fetchall()
+            ids = [row[0] for row in started]
+            if not ids:
+                return []
+            outcomes = self.db.execute(
+                f"SELECT investigation_id, kind, payload FROM events WHERE kind IN ({','.join('?' * len(OUTCOME_KINDS))}) "
+                f"AND investigation_id IN ({','.join('?' * len(ids))}) ORDER BY id",
+                (*OUTCOME_KINDS, *ids),
+            ).fetchall()
+        latest: dict[str, dict[str, tuple[str, dict]]] = {}
+        for investigation_id, kind, payload in outcomes:
+            stage = "diagnosis" if kind in DIAGNOSIS_KINDS else "fix"
+            latest.setdefault(investigation_id, {})[stage] = (kind, json.loads(payload))
         history = []
-        for investigation_id, at, started, final_kind, final in rows:
-            start, end = json.loads(started), json.loads(final) if final else {}
+        for investigation_id, at, payload in started:
+            start = json.loads(payload)
+            diagnosis_kind, diagnosis = latest.get(investigation_id, {}).get(
+                "diagnosis", ("running", {})
+            )
+            fix_kind, fix = latest.get(investigation_id, {}).get("fix", (None, {}))
             history.append(
                 {
                     "id": investigation_id,
                     "started_at": at,
                     "target": start["target"],
                     "model": start["model"],
-                    "status": final_kind or "running",
-                    "recommendation": end.get("recommendation", "none"),
-                    "cost_usd": end.get("usage", {}).get("estimated_cost_usd"),
+                    "status": diagnosis_kind,
+                    "recommendation": diagnosis.get("recommendation", "none"),
+                    "cost_usd": diagnosis.get("usage", {}).get("estimated_cost_usd"),
+                    "fix": fix.get("status") if fix_kind == "verified" else fix_kind,
                 }
             )
         return history

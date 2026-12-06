@@ -13,3 +13,4 @@ __pycache__/
 *.tfvars
 node_modules/
 web/dist/
+deploy/.session.env
