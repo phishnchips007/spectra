@@ -43,6 +43,7 @@ class Evidence(BaseModel):
 
 class ToolResult(BaseModel):
     status: Literal["ok", "not_found", "error"]
+    source: Literal["fixture", "kubernetes", "prometheus", "postgres"] | None = None
     data: dict[str, Any] | None = None
     observed_at: datetime | None = None
     error_message: str | None = None

@@ -53,8 +53,6 @@ _INTERESTING = re.compile(r"ERROR|WARN|FATAL|Exception|Traceback|panic", re.I)
 
 
 class Source(Protocol):
-    name: str
-
     def fetch(self, target: Target, request: ToolRequest) -> ToolResult: ...
 
 
@@ -121,7 +119,7 @@ def collect(
         item = Evidence(
             id=f"E{first_id + len(evidence)}",
             tool=request.tool,
-            source=source.name,
+            source=result.source,
             subject=f"{target.namespace}/{data.get('pod') or data.get('deployment') or target.app}",
             observed_at=result.observed_at,
             collected_at=datetime.now(UTC),

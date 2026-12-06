@@ -14,8 +14,6 @@ def load_scenario(scenario_id: str) -> dict:
 class FixtureSource:
     """Answers tool calls from a recorded scenario file. Arguments beyond the tool name are ignored."""
 
-    name = "fixture"
-
     def __init__(self, scenario_id: str):
         self.scenario = load_scenario(scenario_id)
 
@@ -25,6 +23,7 @@ class FixtureSource:
             return ToolResult(status="not_found", error_message=f"no {request.tool} data")
         return ToolResult(
             status="ok",
+            source="fixture",
             data=recorded["data"],
             observed_at=datetime.fromisoformat(recorded["observed_at"]),
         )

@@ -1,0 +1,59 @@
+# Demo database. Data lives in an emptyDir: it is recreated with the cluster, by design.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: postgres-init
+data:
+  init.sh: |
+    set -e
+    psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB" <<SQL
+    CREATE TABLE payments (id bigserial PRIMARY KEY, amount numeric(12,2) NOT NULL, currency text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+    CREATE TABLE ledger_entries (id int PRIMARY KEY, account text NOT NULL, amount numeric(12,2) NOT NULL);
+    INSERT INTO ledger_entries SELECT g, 'acct-' || (g % 50), (g * 7 % 1000) / 10.0 FROM generate_series(1, 1000) g;
+    CREATE ROLE spectra_reader LOGIN PASSWORD '$READER_PASSWORD';
+    GRANT pg_monitor TO spectra_reader;
+    SQL
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: postgres
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: postgres}
+  template:
+    metadata:
+      labels: {app: postgres}
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:17
+          env:
+            - {name: POSTGRES_USER, value: payments}
+            - {name: POSTGRES_DB, value: payments}
+            - name: POSTGRES_PASSWORD
+              valueFrom: {secretKeyRef: {name: postgres, key: password}}
+            - name: READER_PASSWORD
+              valueFrom: {secretKeyRef: {name: postgres, key: reader-password}}
+          ports: [{containerPort: 5432}]
+          readinessProbe:
+            exec: {command: ["pg_isready", "-U", "payments"]}
+            periodSeconds: 5
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {memory: 512Mi}
+          volumeMounts:
+            - {name: data, mountPath: /var/lib/postgresql/data}
+            - {name: init, mountPath: /docker-entrypoint-initdb.d}
+      volumes:
+        - {name: data, emptyDir: {}}
+        - {name: init, configMap: {name: postgres-init}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+spec:
+  selector: {app: postgres}
+  ports: [{port: 5432}]

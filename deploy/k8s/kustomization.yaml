@@ -1,0 +1,8 @@
+namespace: demo
+resources:
+  - namespace.yaml
+  - postgres.yaml
+  - payments-api.yaml
+  - loadgen.yaml
+  - prometheus.yaml
+  - spectra-reader.yaml

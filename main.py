@@ -4,6 +4,7 @@ from spectra.graph import Context, investigate
 from spectra.models import Target
 from spectra.reasoner import OpenAIReasoner
 from spectra.sources.fixtures import FixtureSource
+from spectra.sources.live import LiveSource
 from spectra.store import EventLog
 
 
@@ -36,13 +37,21 @@ def render(state: dict) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Investigate a fixture scenario.")
-    parser.add_argument("scenario", help="fixture ID, for example F1")
+    parser = argparse.ArgumentParser(description="Investigate a fixture scenario or a live app.")
+    what = parser.add_mutually_exclusive_group(required=True)
+    what.add_argument("--fixture", help="fixture ID, for example F1")
+    what.add_argument(
+        "--live", metavar="APP", help="app label in the demo namespace (needs deploy/connect.sh)"
+    )
     parser.add_argument("--model", default="gpt-5-mini")
     args = parser.parse_args()
 
-    source = FixtureSource(args.scenario)
-    target = Target(**source.scenario["target"])
+    if args.fixture:
+        source = FixtureSource(args.fixture)
+        target = Target(**source.scenario["target"])
+    else:
+        source = LiveSource()
+        target = Target(namespace="demo", app=args.live)
     context = Context(
         source=source, reasoner=OpenAIReasoner(args.model), log=EventLog("spectra.db")
     )

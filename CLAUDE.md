@@ -6,7 +6,7 @@ Evidence-first investigation of Kubernetes incidents. The finished-product spec 
 - Install: `uv sync`
 - Test: `uv run pytest`
 - Lint/format: `uv run ruff check . && uv run ruff format --check .`
-- Investigate a fixture (paid model call): `uv run --env-file .env python main.py F1`
+- Investigate a fixture (paid model call): `uv run --env-file .env python main.py --fixture F1`
 - Evals (paid, needs approval): `uv run --env-file .env python -m evals.run --runs 3 --baseline`
 
 ## Rules

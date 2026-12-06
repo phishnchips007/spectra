@@ -97,7 +97,7 @@ def _events(e: Evidence) -> list[Finding]:
 def _resource_usage(e: Evidence) -> list[Finding]:
     peak = max((s["mib"] for s in e.data["samples"]), default=None)
     limit = e.data["limit_mib"]
-    if peak is None or peak < NEAR_LIMIT * limit:
+    if peak is None or not limit or peak < NEAR_LIMIT * limit:
         return []
     return [
         Finding(
