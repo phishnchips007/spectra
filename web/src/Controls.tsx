@@ -195,7 +195,7 @@ export function OwnerControls({ health }: { health: Health }) {
               ))}
             </ul>
           ) : (
-            <p className="mt-2 text-fg-3">Offline. The cluster runs only during demo sessions.</p>
+            <p className="mt-2 text-fg-3">Offline right now. The cluster only runs during demo sessions.</p>
           )}
         </div>
         <div>

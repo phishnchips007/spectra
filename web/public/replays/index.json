@@ -2,7 +2,7 @@
   {
     "file": "f4-connection-leak.json",
     "title": "Database connection leak",
-    "description": "payments-api v2.1.0 keeps a DB connection whenever a payment fails validation. Spectra traces 503s back to the release.",
+    "description": "A bad release of payments-api holds on to a database connection every time a payment fails. Watch Spectra trace the errors back to it.",
     "source": "fixture"
   }
 ]

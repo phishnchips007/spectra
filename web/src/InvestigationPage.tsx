@@ -172,7 +172,7 @@ function Verdict({ view, onSelect, toolOf }: { view: InvestigationView; onSelect
         )}
         {view.status !== 'running' && view.status !== 'completed' && (
           <>
-            <p className="text-[13px] text-fg-3">{view.status === 'failed' ? 'Failed' : 'Escalated: the evidence does not support a root cause'}</p>
+            <p className="text-[13px] text-fg-3">{view.status === 'failed' ? 'Failed' : 'Handed to a person: not enough proof to name a cause'}</p>
             <p className="mt-2 text-[22px] leading-[30px] text-fg">{view.escalationReason}</p>
             {view.missingEvidence.length > 0 && (
               <ul className="mt-4 space-y-1 text-fg-2">

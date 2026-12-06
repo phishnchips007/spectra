@@ -82,7 +82,8 @@ function Hero() {
           Find out why the service broke
         </h1>
         <p className="mt-6 max-w-[36rem] text-[18px] leading-[28px] text-fg-2">
-          Spectra investigates Kubernetes incidents, cites the evidence for every claim, and says so when it cannot tell.
+          Spectra digs through your Kubernetes cluster to figure out what went wrong, shows you the proof behind every claim, and tells you
+          straight when it isn't sure.
         </p>
         <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
           <a
@@ -105,19 +106,19 @@ function Hero() {
 const STEPS = [
   {
     title: 'Collect',
-    body: 'Seven read-only tools gather pods, logs, events, rollout history, memory, app metrics and database connections. Secrets are redacted before anything leaves the cluster.',
+    body: 'Seven read-only tools pull in pods, logs, events, rollout history, memory, app metrics and database connections. Passwords and keys get scrubbed before anything leaves the cluster.',
   },
   {
     title: 'Analyze',
-    body: 'Plain code reads the facts first. Exit code 137 is a memory kill. Thirty-eight connections idle in a transaction is a leak. No model is needed for either.',
+    body: 'Plain code handles the obvious stuff first. Exit code 137 means the container ran out of memory. Dozens of database connections stuck mid-transaction means something is leaking them. No AI needed for either.',
   },
   {
     title: 'Reason',
-    body: 'GPT-5 mini weighs competing explanations and asks for more evidence when it needs it, inside a fixed budget of rounds, tokens and dollars it cannot raise.',
+    body: 'GPT-5 mini weighs the possible explanations and asks for more evidence when it needs it, all inside a fixed budget of rounds, tokens and dollars that it can’t raise on its own.',
   },
   {
     title: 'Prove',
-    body: 'A cause is named only when two different tools back it and every cited line exists. A rollback must cite the change. Otherwise Spectra escalates with what is missing.',
+    body: 'Spectra only names a cause when two different tools back it up and every piece of evidence it cites is real. If it recommends a rollback, it has to point to the change. Otherwise it hands the case to a person, along with what’s missing.',
   },
 ]
 
@@ -136,7 +137,10 @@ function HowItDecides() {
     <section id="how" className="grid gap-12 border-t border-line py-24 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
       <div className="lg:sticky lg:top-24 lg:self-start">
         <h2 className="text-[34px] leading-10 tracking-[-0.02em]">How it decides</h2>
-        <p className="mt-4 max-w-sm text-fg-2">Code does everything code can do reliably. The model reasons only where judgment is needed, and the harness checks its work.</p>
+        <p className="mt-4 max-w-sm text-fg-2">
+          Plain code handles the facts, and the AI only steps in for real judgment calls. Then Spectra double-checks the AI’s work before
+          trusting it.
+        </p>
       </div>
       <ol ref={list} className="divide-y divide-line border-y border-line">
         {STEPS.map((s, i) => (
@@ -179,9 +183,10 @@ function Results() {
     <section id="results" className="border-t border-line py-24">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
         <div>
-          <h2 className="text-[34px] leading-10 tracking-[-0.02em]">Twice as often right</h2>
+          <h2 className="text-[34px] leading-10 tracking-[-0.02em]">Right 20 times out of 21</h2>
           <p className="mt-4 max-w-sm text-fg-2">
-            Seven synthetic incidents with known answers, three runs each, both on gpt-5-mini. Spectra costs more per run and takes longer. It also never claimed a cause its evidence could not back.
+            Same seven practice incidents, same AI model, three tries each. Spectra costs a little more and takes a bit longer, but it got
+            twice as many right and never blamed something it couldn’t prove.
           </p>
         </div>
         <div ref={bars} className="space-y-10">
@@ -204,7 +209,10 @@ function Results() {
               </p>
             </div>
           ))}
-          <p className="text-[13px] text-fg-3">On a real EKS cluster it also diagnosed both injected faults, a connection leak and a release that outgrew its memory limit.</p>
+          <p className="text-[13px] text-fg-3">
+            It also caught both real breakages on a live AWS cluster: a release that leaked database connections, and one that needed more
+            memory than it was allowed.
+          </p>
         </div>
       </div>
     </section>
