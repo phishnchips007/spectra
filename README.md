@@ -116,6 +116,8 @@ deploy/down.sh      # destroy everything
 
 ---
 
+Security is covered check by check in [SECURITY.md](SECURITY.md).
+
 ## Engineering notes
 
 The live test on EKS found three bugs the offline tests couldn't, because the offline fixtures have no clock, no network, and no real cloud account:

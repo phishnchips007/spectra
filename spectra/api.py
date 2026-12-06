@@ -1,4 +1,4 @@
-"""HTTP API for the web UI. Run: uv run --env-file .env uvicorn spectra.api:app --port 8000
+"""HTTP API for the web UI. Run: uv run --env-file .env uvicorn spectra.api:app --host 127.0.0.1 --port 8000
 
 Environment:
   SPECTRA_PASSCODE           required for anything that costs money or touches the cluster
