@@ -1,48 +1,84 @@
+/* Direction: exact, skeptical, unhurried. World: the spectrometer, lines of light on a dark plate.
+   Chrome stays ink-neutral; color lives only in the spectrum (evidence by source) and the sodium accent. */
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --color-ink: #05070b;
-  --color-panel: #0b0f16;
-  --color-line: rgb(255 255 255 / 0.07);
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  /* Ink ramp */
+  --color-ink-0: #07080d;
+  --color-ink-1: #0b0d14;
+  --color-ink-2: #11141c;
+  --color-ink-3: #1a1e28;
+  --color-line: rgb(238 240 245 / 0.08);
+  --color-line-strong: rgb(238 240 245 / 0.14);
+  --color-fg: #eef0f5;
+  --color-fg-2: #a3a9b8;
+  --color-fg-3: #7a8296;
+
+  /* Sodium D line, 589 nm: the one accent */
+  --color-sodium: #f5b83d;
+  --color-sodium-ink: #1d1404;
+
+  /* Evidence sources, ordered by wavelength */
+  --color-src-kubernetes: #6f9dff;
+  --color-src-prometheus: #45c4c0;
+  --color-src-postgres: #ff8a5c;
+
+  --color-positive: #4cc38a;
+  --color-negative: #e5484d;
+
+  --ease-instrument: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
-  html { color-scheme: dark; }
+  html,
   body {
-    @apply bg-ink text-slate-300 font-sans antialiased;
-    background-image:
-      radial-gradient(1000px 500px at 15% -10%, rgb(34 211 238 / 0.10), transparent 60%),
-      radial-gradient(800px 500px at 100% 0%, rgb(139 92 246 / 0.08), transparent 60%),
-      linear-gradient(rgb(255 255 255 / 0.025) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(255 255 255 / 0.025) 1px, transparent 1px);
-    background-size: auto, auto, 32px 32px, 32px 32px;
-    background-attachment: fixed;
+    overflow-x: clip;
   }
-  ::selection { @apply bg-cyan-400/30 text-white; }
+  html {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-ink-1 font-sans text-[15px] leading-[22px] text-fg-2 antialiased;
+  }
+  ::selection {
+    @apply bg-sodium text-sodium-ink;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-medium text-fg;
+    overflow-wrap: break-word;
+    text-wrap: balance;
+  }
 }
 
-@utility panel {
-  @apply rounded-2xl border border-line bg-panel/80 backdrop-blur-sm;
+/* Unlayered, so they win over utility classes: focus rings appear instantly, disabled reads disabled. */
+:focus-visible {
+  outline: 2px solid var(--color-sodium);
+  outline-offset: 2px;
+  border-radius: 6px;
+  transition-property: none;
+}
+button:disabled {
+  cursor: not-allowed;
 }
 
-@keyframes rise {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
-}
-@utility animate-rise {
-  animation: rise 0.35s ease-out both;
+@utility surface {
+  @apply rounded-2xl border border-line bg-ink-2;
 }
 
-@keyframes flash {
-  0% { box-shadow: 0 0 0 0 rgb(34 211 238 / 0.55); }
-  100% { box-shadow: 0 0 0 12px rgb(34 211 238 / 0); }
-}
-@utility animate-flash {
-  animation: flash 1s ease-out 2;
+@utility figure {
+  @apply font-mono tabular-nums;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
