@@ -136,3 +136,7 @@ The live test on EKS found three bugs the offline tests couldn't, because the of
 ## Stack
 
 Python 3.13, LangGraph, LangChain OpenAI, Pydantic, FastAPI, SQLite, Kubernetes Python client, psycopg · React 19, TypeScript, Vite, Tailwind CSS 4, GSAP, Lenis, Hairline · Terraform, AWS EKS, ECR, GitHub Actions, GitHub Pages · uv, pytest, ruff
+
+## License
+
+MIT. See [LICENSE](LICENSE).
