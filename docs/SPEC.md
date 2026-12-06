@@ -190,21 +190,17 @@ Budgets and permissions live in LangGraph **runtime context** (`context_schema`)
 - `Evidence`: `id`, `tool`, `source` (fixture, kubernetes, prometheus, postgres), `subject` (namespace/kind/name), `observed_at`, `collected_at`, `data` (structured), `excerpt` (bounded text, sanitized).
 - `ToolResult`: `status` = `ok` | `not_found` | `error`, plus `evidence` or `error_message`. "Not found" and "empty" are different results.
 - `Finding`: `kind` (symptom, observation, mechanism, contributing_factor), `statement`, `evidence_ids`.
-- `Hypothesis`: `statement`, `status` (proposed, supported, refuted, inconclusive), `supporting_ids`, `contradicting_ids`, `missing_evidence`, `rationale`.
+- `Hypothesis`: `statement`, `status` (proposed, supported, refuted, inconclusive), `supporting_ids`, `contradicting_ids`, `missing_evidence`, `rationale`, `recommended_action` (rollback, restart, capacity_review, manual_change, none). Only rollback and restart can ever be executed (section 8).
 - `ModelResponse` (the only shape the model may return): `hypotheses`, `missing_evidence`, `requested_tools` (tool name plus arguments), `recommend_escalation`, `summary`.
 
 ### 6.3 Workflow
 
 ```
-START → collect (baseline tools) → analyze
-analyze → needs_reasoning?
-    no  → report
-    yes → build_context → reason → validate
-validate → wants_more_evidence?
-    no  → report
-    yes → policy_gate
-policy_gate → allowed → collect (only requested tools) → analyze
-            → denied or budget exhausted → escalate
+START → collect (baseline tools) → analyze → reason
+reason (budget check → build context → model call → support rule → drop repeated requests)
+reason → escalation reason set (model asked, invalid output, budget spent) → escalate
+       → new tool requests and round and tool budget left → collect → analyze → reason
+       → otherwise: a supported hypothesis → report, none → escalate
 report → propose_remediation? (only if a hypothesis is supported and remediation is enabled)
     → approval (LangGraph interrupt; waits for a human)
     → approved → execute → verify → final_report
@@ -212,16 +208,21 @@ report → propose_remediation? (only if a hypothesis is supported and remediati
 escalate → final_report → END
 ```
 
-`needs_reasoning` is deterministic. It is false when analyzers alone fully explain the incident (for example, a single explicit configuration error with an exact log match). It is true when a mechanism is known but its cause is open, or when evidence sources disagree.
+In v1 every investigation gets at least one reasoning round. A deterministic shortcut that skips the model (for example, an exact log match for a missing setting) is added only if evals show the model call is wasted.
 
 ### 6.4 The support rule
 
 A hypothesis may be marked `supported` only if:
 - every cited evidence ID exists, and
-- it has supporting evidence from at least two different tools, and
+- it has supporting evidence from at least two different tools, where empty evidence (for example, no log lines) does not count, and
+- if it recommends rollback, it cites the rollout history, and
 - no contradicting evidence is left unexplained in its rationale.
 
-The harness checks the first two by code. The third is checked by the evaluation suite. A hypothesis that fails the rule is downgraded to `proposed`.
+The harness checks all but the last by code. The last is checked by the evaluation suite. A hypothesis that fails the rule is downgraded to `proposed`.
+
+Hypotheses are competing root causes, so exactly one may end `supported`. If more than one is, the investigation escalates as ambiguous.
+
+The baseline round always collects pods, events, previous logs, resource usage, app metrics, and rollout history. "What changed?" is asked by code, not left to the model (an M1 eval run showed the model misreading a rollout event as a scale-up).
 
 ### 6.5 Budgets (initial values, tuned by evaluation)
 

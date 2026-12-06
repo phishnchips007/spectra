@@ -1,0 +1,170 @@
+{
+ "description": "OOMKilled during a traffic spike; no deploy in days; memory tracks request rate",
+ "target": {
+  "namespace": "demo",
+  "app": "checkout-api",
+  "scenario": "F2"
+ },
+ "tools": {
+  "get_pods": {
+   "observed_at": "2026-11-30T14:20:00",
+   "data": {
+    "pods": [
+     {
+      "name": "checkout-api-7b5d-kk21p",
+      "phase": "Running",
+      "ready": true,
+      "restarts": 3,
+      "waiting_reason": null,
+      "last_terminated": {
+       "reason": "OOMKilled",
+       "exit_code": 137,
+       "finished_at": "2026-11-30T14:16:05"
+      }
+     },
+     {
+      "name": "checkout-api-7b5d-mm90a",
+      "phase": "Running",
+      "ready": true,
+      "restarts": 2,
+      "waiting_reason": null,
+      "last_terminated": {
+       "reason": "OOMKilled",
+       "exit_code": 137,
+       "finished_at": "2026-11-30T14:18:30"
+      }
+     }
+    ]
+   }
+  },
+  "get_events": {
+   "observed_at": "2026-11-30T14:20:00",
+   "data": {
+    "events": [
+     {
+      "time": "2026-11-30T14:18:31",
+      "type": "Warning",
+      "reason": "BackOff",
+      "object": "pod/checkout-api-7b5d-mm90a",
+      "message": "Back-off restarting failed container checkout-api"
+     },
+     {
+      "time": "2026-11-30T14:16:06",
+      "type": "Normal",
+      "reason": "Pulled",
+      "object": "pod/checkout-api-7b5d-kk21p",
+      "message": "Container image \"checkout-api:3.2.1\" already present on machine"
+     }
+    ]
+   }
+  },
+  "get_pod_logs": {
+   "observed_at": "2026-11-30T14:20:00",
+   "data": {
+    "pod": "checkout-api-7b5d-kk21p",
+    "previous": true,
+    "lines": [
+     "INFO  checkout-api 3.2.1 ready",
+     "WARN  request queue depth 180",
+     "WARN  request queue depth 240",
+     "INFO  building cart snapshots for 2000 active sessions"
+    ]
+   }
+  },
+  "get_resource_usage": {
+   "observed_at": "2026-11-30T14:20:00",
+   "data": {
+    "pod": "checkout-api-7b5d-kk21p",
+    "limit_mib": 512,
+    "request_mib": 512,
+    "samples": [
+     {
+      "t": "2026-11-30T13:50:00",
+      "mib": 290
+     },
+     {
+      "t": "2026-11-30T14:00:00",
+      "mib": 352
+     },
+     {
+      "t": "2026-11-30T14:10:00",
+      "mib": 448
+     },
+     {
+      "t": "2026-11-30T14:15:00",
+      "mib": 509
+     }
+    ]
+   }
+  },
+  "get_app_metrics": {
+   "observed_at": "2026-11-30T14:20:00",
+   "data": {
+    "samples": [
+     {
+      "t": "2026-11-30T13:50:00",
+      "rps": 55,
+      "error_rate": 0.001,
+      "p95_ms": 180,
+      "pool_in_use": 4,
+      "pool_idle": 6,
+      "pool_waiting": 0
+     },
+     {
+      "t": "2026-11-30T14:00:00",
+      "rps": 120,
+      "error_rate": 0.004,
+      "p95_ms": 260,
+      "pool_in_use": 7,
+      "pool_idle": 3,
+      "pool_waiting": 0
+     },
+     {
+      "t": "2026-11-30T14:10:00",
+      "rps": 205,
+      "error_rate": 0.02,
+      "p95_ms": 690,
+      "pool_in_use": 10,
+      "pool_idle": 0,
+      "pool_waiting": 2
+     },
+     {
+      "t": "2026-11-30T14:15:00",
+      "rps": 230,
+      "error_rate": 0.05,
+      "p95_ms": 1200,
+      "pool_in_use": 10,
+      "pool_idle": 0,
+      "pool_waiting": 6
+     }
+    ]
+   }
+  },
+  "get_rollout_history": {
+   "observed_at": "2026-11-30T14:20:00",
+   "data": {
+    "deployment": "checkout-api",
+    "revisions": [
+     {
+      "revision": 6,
+      "time": "2026-11-27T09:15:00",
+      "image": "checkout-api:3.2.1",
+      "changes": [
+       "image: checkout-api:3.2.0 -> checkout-api:3.2.1"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "completed",
+  "actions": [
+   "capacity_review"
+  ],
+  "must_cite_tools": [
+   "get_app_metrics",
+   "get_resource_usage"
+  ]
+ }
+}

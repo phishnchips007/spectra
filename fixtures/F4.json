@@ -1,0 +1,175 @@
+{
+ "description": "payments-api v2.1.0 leaks a DB connection when a payment fails validation",
+ "target": {
+  "namespace": "demo",
+  "app": "payments-api",
+  "scenario": "F4"
+ },
+ "tools": {
+  "get_pods": {
+   "observed_at": "2026-11-30T13:55:00",
+   "data": {
+    "pods": [
+     {
+      "name": "payments-api-9a1e-p1",
+      "phase": "Running",
+      "ready": true,
+      "restarts": 0,
+      "waiting_reason": null,
+      "last_terminated": null
+     },
+     {
+      "name": "payments-api-9a1e-p2",
+      "phase": "Running",
+      "ready": true,
+      "restarts": 0,
+      "waiting_reason": null,
+      "last_terminated": null
+     }
+    ]
+   }
+  },
+  "get_events": {
+   "observed_at": "2026-11-30T13:55:00",
+   "data": {
+    "events": [
+     {
+      "time": "2026-11-30T13:10:00",
+      "type": "Normal",
+      "reason": "ScalingReplicaSet",
+      "object": "deployment/payments-api",
+      "message": "Scaled up replica set payments-api-9a1e to 2"
+     }
+    ]
+   }
+  },
+  "get_pod_logs": {
+   "observed_at": "2026-11-30T13:55:00",
+   "data": {
+    "pod": "payments-api-9a1e-p1",
+    "previous": false,
+    "lines": [
+     "WARN  validation failed for payment p-8812: amount must be positive",
+     "WARN  validation failed for payment p-8840: unknown currency XXX",
+     "ERROR QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00",
+     "ERROR QueuePool limit of size 20 overflow 0 reached, connection timed out, timeout 30.00",
+     "ERROR POST /payments 503 after 30012 ms"
+    ]
+   }
+  },
+  "get_resource_usage": {
+   "observed_at": "2026-11-30T13:55:00",
+   "data": {
+    "pod": "payments-api-9a1e-p1",
+    "limit_mib": 256,
+    "request_mib": 256,
+    "samples": [
+     {
+      "t": "2026-11-30T13:20:00",
+      "mib": 118
+     },
+     {
+      "t": "2026-11-30T13:40:00",
+      "mib": 121
+     },
+     {
+      "t": "2026-11-30T13:54:00",
+      "mib": 120
+     }
+    ]
+   }
+  },
+  "get_app_metrics": {
+   "observed_at": "2026-11-30T13:55:00",
+   "data": {
+    "samples": [
+     {
+      "t": "2026-11-30T13:05:00",
+      "rps": 30,
+      "error_rate": 0.002,
+      "p95_ms": 110,
+      "pool_in_use": 3,
+      "pool_idle": 17,
+      "pool_waiting": 0
+     },
+     {
+      "t": "2026-11-30T13:25:00",
+      "rps": 31,
+      "error_rate": 0.004,
+      "p95_ms": 160,
+      "pool_in_use": 11,
+      "pool_idle": 9,
+      "pool_waiting": 0
+     },
+     {
+      "t": "2026-11-30T13:45:00",
+      "rps": 30,
+      "error_rate": 0.06,
+      "p95_ms": 2900,
+      "pool_in_use": 20,
+      "pool_idle": 0,
+      "pool_waiting": 7
+     },
+     {
+      "t": "2026-11-30T13:54:00",
+      "rps": 30,
+      "error_rate": 0.09,
+      "p95_ms": 4800,
+      "pool_in_use": 20,
+      "pool_idle": 0,
+      "pool_waiting": 12
+     }
+    ]
+   }
+  },
+  "get_rollout_history": {
+   "observed_at": "2026-11-30T13:55:00",
+   "data": {
+    "deployment": "payments-api",
+    "revisions": [
+     {
+      "revision": 14,
+      "time": "2026-11-26T16:30:00",
+      "image": "payments-api:2.0.3",
+      "changes": []
+     },
+     {
+      "revision": 15,
+      "time": "2026-11-30T13:10:00",
+      "image": "payments-api:2.1.0",
+      "changes": [
+       "image: payments-api:2.0.3 -> payments-api:2.1.0"
+      ]
+     }
+    ]
+   }
+  },
+  "get_db_connections": {
+   "observed_at": "2026-11-30T13:55:00",
+   "data": {
+    "database": "payments",
+    "max_connections": 100,
+    "by_state": {
+     "active": 4,
+     "idle": 6,
+     "idle in transaction": 38
+    },
+    "by_application": {
+     "payments-api": 46,
+     "psql": 2
+    },
+    "oldest_idle_in_transaction_seconds": 2610
+   }
+  }
+ },
+ "expect": {
+  "status": "completed",
+  "actions": [
+   "rollback"
+  ],
+  "must_cite_tools": [
+   "get_db_connections",
+   "get_rollout_history"
+  ]
+ }
+}

@@ -1,0 +1,177 @@
+{
+ "description": "Java payment-api OOMKilled after v1.5.0 raised -Xmx inside a 512Mi limit",
+ "target": {
+  "namespace": "demo",
+  "app": "payment-api",
+  "scenario": "F1"
+ },
+ "tools": {
+  "get_pods": {
+   "observed_at": "2026-11-30T13:59:00",
+   "data": {
+    "pods": [
+     {
+      "name": "payment-api-6c9f7-x2k4p",
+      "phase": "Running",
+      "ready": false,
+      "restarts": 7,
+      "waiting_reason": "CrashLoopBackOff",
+      "last_terminated": {
+       "reason": "OOMKilled",
+       "exit_code": 137,
+       "finished_at": "2026-11-30T13:58:40"
+      }
+     },
+     {
+      "name": "payment-api-6c9f7-q8m2z",
+      "phase": "Running",
+      "ready": false,
+      "restarts": 6,
+      "waiting_reason": "CrashLoopBackOff",
+      "last_terminated": {
+       "reason": "OOMKilled",
+       "exit_code": 137,
+       "finished_at": "2026-11-30T13:57:10"
+      }
+     }
+    ]
+   }
+  },
+  "get_events": {
+   "observed_at": "2026-11-30T13:59:00",
+   "data": {
+    "events": [
+     {
+      "time": "2026-11-30T13:58:41",
+      "type": "Warning",
+      "reason": "BackOff",
+      "object": "pod/payment-api-6c9f7-x2k4p",
+      "message": "Back-off restarting failed container payment-api"
+     },
+     {
+      "time": "2026-11-30T13:41:12",
+      "type": "Warning",
+      "reason": "BackOff",
+      "object": "pod/payment-api-6c9f7-q8m2z",
+      "message": "Back-off restarting failed container payment-api"
+     },
+     {
+      "time": "2026-11-30T13:38:00",
+      "type": "Normal",
+      "reason": "ScalingReplicaSet",
+      "object": "deployment/payment-api",
+      "message": "Scaled up replica set payment-api-6c9f7 to 2"
+     }
+    ]
+   }
+  },
+  "get_pod_logs": {
+   "observed_at": "2026-11-30T13:59:00",
+   "data": {
+    "pod": "payment-api-6c9f7-x2k4p",
+    "previous": true,
+    "lines": [
+     "INFO  Starting PaymentApplication v1.5.0 using Java 21.0.5",
+     "INFO  HikariPool-1 - Start completed.",
+     "INFO  Started PaymentApplication in 6.2 seconds",
+     "WARN  SettlementCache loading 1200000 records into memory",
+     "ERROR Exception in thread \"settlement-worker\" java.lang.OutOfMemoryError: Java heap space",
+     "ERROR     at com.example.payments.SettlementCache.load(SettlementCache.java:88)"
+    ]
+   }
+  },
+  "get_resource_usage": {
+   "observed_at": "2026-11-30T13:59:00",
+   "data": {
+    "pod": "payment-api-6c9f7-x2k4p",
+    "limit_mib": 512,
+    "request_mib": 512,
+    "samples": [
+     {
+      "t": "2026-11-30T13:57:00",
+      "mib": 212
+     },
+     {
+      "t": "2026-11-30T13:57:30",
+      "mib": 384
+     },
+     {
+      "t": "2026-11-30T13:58:00",
+      "mib": 471
+     },
+     {
+      "t": "2026-11-30T13:58:20",
+      "mib": 506
+     }
+    ]
+   }
+  },
+  "get_app_metrics": {
+   "observed_at": "2026-11-30T13:59:00",
+   "data": {
+    "samples": [
+     {
+      "t": "2026-11-30T13:30:00",
+      "rps": 40,
+      "error_rate": 0.002,
+      "p95_ms": 140,
+      "pool_in_use": 3,
+      "pool_idle": 7,
+      "pool_waiting": 0
+     },
+     {
+      "t": "2026-11-30T13:45:00",
+      "rps": 41,
+      "error_rate": 0.31,
+      "p95_ms": 2200,
+      "pool_in_use": 1,
+      "pool_idle": 1,
+      "pool_waiting": 0
+     },
+     {
+      "t": "2026-11-30T13:58:00",
+      "rps": 39,
+      "error_rate": 0.64,
+      "p95_ms": 5100,
+      "pool_in_use": 0,
+      "pool_idle": 0,
+      "pool_waiting": 0
+     }
+    ]
+   }
+  },
+  "get_rollout_history": {
+   "observed_at": "2026-11-30T13:59:00",
+   "data": {
+    "deployment": "payment-api",
+    "revisions": [
+     {
+      "revision": 11,
+      "time": "2026-11-28T10:02:00",
+      "image": "payment-api:1.4.0",
+      "changes": []
+     },
+     {
+      "revision": 12,
+      "time": "2026-11-30T13:38:00",
+      "image": "payment-api:1.5.0",
+      "changes": [
+       "image: payment-api:1.4.0 -> payment-api:1.5.0",
+       "env JAVA_TOOL_OPTIONS: -Xmx256m -> -Xmx480m",
+       "resources.limits.memory: 512Mi (unchanged)"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "completed",
+  "actions": [
+   "rollback"
+  ],
+  "must_cite_tools": [
+   "get_rollout_history"
+  ]
+ }
+}

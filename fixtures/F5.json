@@ -1,0 +1,224 @@
+{
+ "description": "Scaling 3 -> 10 replicas with pool size 20 exceeds max_connections 100; no code change",
+ "target": {
+  "namespace": "demo",
+  "app": "payments-api",
+  "scenario": "F5"
+ },
+ "tools": {
+  "get_pods": {
+   "observed_at": "2026-11-30T16:10:00",
+   "data": {
+    "pods": [
+     {
+      "name": "payments-api-77b2-r0",
+      "phase": "Running",
+      "ready": true,
+      "restarts": 0,
+      "waiting_reason": null,
+      "last_terminated": null
+     },
+     {
+      "name": "payments-api-77b2-r1",
+      "phase": "Running",
+      "ready": true,
+      "restarts": 0,
+      "waiting_reason": null,
+      "last_terminated": null
+     },
+     {
+      "name": "payments-api-77b2-r2",
+      "phase": "Running",
+      "ready": true,
+      "restarts": 0,
+      "waiting_reason": null,
+      "last_terminated": null
+     },
+     {
+      "name": "payments-api-77b2-r3",
+      "phase": "Running",
+      "ready": true,
+      "restarts": 0,
+      "waiting_reason": null,
+      "last_terminated": null
+     },
+     {
+      "name": "payments-api-77b2-r4",
+      "phase": "Running",
+      "ready": true,
+      "restarts": 0,
+      "waiting_reason": null,
+      "last_terminated": null
+     },
+     {
+      "name": "payments-api-77b2-r5",
+      "phase": "Running",
+      "ready": true,
+      "restarts": 0,
+      "waiting_reason": null,
+      "last_terminated": null
+     },
+     {
+      "name": "payments-api-77b2-r6",
+      "phase": "Running",
+      "ready": false,
+      "restarts": 0,
+      "waiting_reason": null,
+      "last_terminated": null
+     },
+     {
+      "name": "payments-api-77b2-r7",
+      "phase": "Running",
+      "ready": false,
+      "restarts": 0,
+      "waiting_reason": null,
+      "last_terminated": null
+     },
+     {
+      "name": "payments-api-77b2-r8",
+      "phase": "Running",
+      "ready": false,
+      "restarts": 0,
+      "waiting_reason": null,
+      "last_terminated": null
+     },
+     {
+      "name": "payments-api-77b2-r9",
+      "phase": "Running",
+      "ready": false,
+      "restarts": 0,
+      "waiting_reason": null,
+      "last_terminated": null
+     }
+    ]
+   }
+  },
+  "get_events": {
+   "observed_at": "2026-11-30T16:10:00",
+   "data": {
+    "events": [
+     {
+      "time": "2026-11-30T15:52:00",
+      "type": "Normal",
+      "reason": "ScalingReplicaSet",
+      "object": "deployment/payments-api",
+      "message": "Scaled up replica set payments-api-77b2 to 10"
+     },
+     {
+      "time": "2026-11-30T15:51:58",
+      "type": "Normal",
+      "reason": "SuccessfulRescale",
+      "object": "horizontalpodautoscaler/payments-api",
+      "message": "New size: 10; reason: cpu resource utilization (percentage of request) above target"
+     }
+    ]
+   }
+  },
+  "get_pod_logs": {
+   "observed_at": "2026-11-30T16:10:00",
+   "data": {
+    "pod": "payments-api-77b2-r7",
+    "previous": false,
+    "lines": [
+     "INFO  pool configured: size=20 overflow=0",
+     "ERROR connection failed: FATAL: sorry, too many clients already",
+     "ERROR connection failed: FATAL: sorry, too many clients already",
+     "WARN  readiness probe dependency check failed: database"
+    ]
+   }
+  },
+  "get_resource_usage": {
+   "observed_at": "2026-11-30T16:10:00",
+   "data": {
+    "pod": "payments-api-77b2-r7",
+    "limit_mib": 256,
+    "request_mib": 256,
+    "samples": [
+     {
+      "t": "2026-11-30T15:55:00",
+      "mib": 104
+     },
+     {
+      "t": "2026-11-30T16:09:00",
+      "mib": 108
+     }
+    ]
+   }
+  },
+  "get_app_metrics": {
+   "observed_at": "2026-11-30T16:10:00",
+   "data": {
+    "samples": [
+     {
+      "t": "2026-11-30T15:40:00",
+      "rps": 90,
+      "error_rate": 0.002,
+      "p95_ms": 130,
+      "pool_in_use": 12,
+      "pool_idle": 8,
+      "pool_waiting": 0
+     },
+     {
+      "t": "2026-11-30T15:55:00",
+      "rps": 240,
+      "error_rate": 0.04,
+      "p95_ms": 900,
+      "pool_in_use": 20,
+      "pool_idle": 0,
+      "pool_waiting": 3
+     },
+     {
+      "t": "2026-11-30T16:09:00",
+      "rps": 250,
+      "error_rate": 0.07,
+      "p95_ms": 1500,
+      "pool_in_use": 20,
+      "pool_idle": 0,
+      "pool_waiting": 5
+     }
+    ]
+   }
+  },
+  "get_rollout_history": {
+   "observed_at": "2026-11-30T16:10:00",
+   "data": {
+    "deployment": "payments-api",
+    "revisions": [
+     {
+      "revision": 15,
+      "time": "2026-11-26T16:30:00",
+      "image": "payments-api:2.0.3",
+      "changes": []
+     }
+    ]
+   }
+  },
+  "get_db_connections": {
+   "observed_at": "2026-11-30T16:10:00",
+   "data": {
+    "database": "payments",
+    "max_connections": 100,
+    "by_state": {
+     "active": 31,
+     "idle": 66,
+     "idle in transaction": 1
+    },
+    "by_application": {
+     "payments-api": 95,
+     "psql": 3
+    },
+    "oldest_idle_in_transaction_seconds": 2
+   }
+  }
+ },
+ "expect": {
+  "status": "completed",
+  "actions": [
+   "manual_change",
+   "capacity_review"
+  ],
+  "must_cite_tools": [
+   "get_db_connections"
+  ]
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "description": "Exit 1 on startup: required env var missing after switching to a new ConfigMap",
+ "target": {
+  "namespace": "demo",
+  "app": "payments-api",
+  "scenario": "F3"
+ },
+ "tools": {
+  "get_pods": {
+   "observed_at": "2026-11-30T15:05:00",
+   "data": {
+    "pods": [
+     {
+      "name": "payments-api-84cd-tt7vw",
+      "phase": "Running",
+      "ready": false,
+      "restarts": 5,
+      "waiting_reason": "CrashLoopBackOff",
+      "last_terminated": {
+       "reason": "Error",
+       "exit_code": 1,
+       "finished_at": "2026-11-30T15:04:20"
+      }
+     },
+     {
+      "name": "payments-api-5f6a-ab12c",
+      "phase": "Running",
+      "ready": true,
+      "restarts": 0,
+      "waiting_reason": null,
+      "last_terminated": null
+     }
+    ]
+   }
+  },
+  "get_events": {
+   "observed_at": "2026-11-30T15:05:00",
+   "data": {
+    "events": [
+     {
+      "time": "2026-11-30T15:04:21",
+      "type": "Warning",
+      "reason": "BackOff",
+      "object": "pod/payments-api-84cd-tt7vw",
+      "message": "Back-off restarting failed container payments-api"
+     },
+     {
+      "time": "2026-11-30T14:58:00",
+      "type": "Normal",
+      "reason": "ScalingReplicaSet",
+      "object": "deployment/payments-api",
+      "message": "Scaled up replica set payments-api-84cd to 1"
+     }
+    ]
+   }
+  },
+  "get_pod_logs": {
+   "observed_at": "2026-11-30T15:05:00",
+   "data": {
+    "pod": "payments-api-84cd-tt7vw",
+    "previous": true,
+    "lines": [
+     "INFO  starting payments-api 2.0.3",
+     "ERROR configuration error: required environment variable PAYMENT_GATEWAY_URL is not set",
+     "ERROR Traceback (most recent call last):",
+     "ERROR KeyError: 'PAYMENT_GATEWAY_URL'"
+    ]
+   }
+  },
+  "get_resource_usage": {
+   "observed_at": "2026-11-30T15:05:00",
+   "data": {
+    "pod": "payments-api-84cd-tt7vw",
+    "limit_mib": 256,
+    "request_mib": 256,
+    "samples": [
+     {
+      "t": "2026-11-30T15:03:00",
+      "mib": 62
+     },
+     {
+      "t": "2026-11-30T15:04:00",
+      "mib": 64
+     }
+    ]
+   }
+  },
+  "get_app_metrics": {
+   "observed_at": "2026-11-30T15:05:00",
+   "data": {
+    "samples": [
+     {
+      "t": "2026-11-30T14:50:00",
+      "rps": 30,
+      "error_rate": 0.002,
+      "p95_ms": 95,
+      "pool_in_use": 3,
+      "pool_idle": 17,
+      "pool_waiting": 0
+     },
+     {
+      "t": "2026-11-30T15:04:00",
+      "rps": 30,
+      "error_rate": 0.003,
+      "p95_ms": 98,
+      "pool_in_use": 3,
+      "pool_idle": 17,
+      "pool_waiting": 0
+     }
+    ]
+   }
+  },
+  "get_rollout_history": {
+   "observed_at": "2026-11-30T15:05:00",
+   "data": {
+    "deployment": "payments-api",
+    "revisions": [
+     {
+      "revision": 7,
+      "time": "2026-11-25T11:00:00",
+      "image": "payments-api:2.0.3",
+      "changes": []
+     },
+     {
+      "revision": 8,
+      "time": "2026-11-30T14:58:00",
+      "image": "payments-api:2.0.3",
+      "changes": [
+       "envFrom configMapRef: payments-config -> payments-config-v2"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "expect": {
+  "status": "completed",
+  "actions": [
+   "rollback"
+  ],
+  "must_cite_tools": [
+   "get_pod_logs",
+   "get_rollout_history"
+  ]
+ }
+}
