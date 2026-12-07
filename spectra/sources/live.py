@@ -28,15 +28,20 @@ APP_METRICS = {
     "pool_idle": 'sum(payments_db_pool_idle{{app="{app}"}})',
     "pool_waiting": 'sum(payments_db_pool_waiting{{app="{app}"}})',
 }
+REVISION = "deployment.kubernetes.io/revision"
 MEMORY = 'max(container_memory_working_set_bytes{{namespace="{namespace}",pod="{pod}",container!="",container!="POD"}})'
-
-
-def _now() -> datetime:
-    return datetime.now(UTC)
 
 
 def _iso(ts: datetime | None) -> str | None:
     return ts.isoformat() if ts else None
+
+
+def revision(obj: client.V1ReplicaSet | client.V1Deployment) -> int:
+    return int((obj.metadata.annotations or {}).get(REVISION, 0))
+
+
+def image(obj: client.V1ReplicaSet | client.V1Deployment) -> str:
+    return obj.spec.template.spec.containers[0].image.rsplit("/", 1)[-1]
 
 
 def pod_summary(pod: client.V1Pod) -> dict[str, Any]:
@@ -81,34 +86,32 @@ def template_view(rs: client.V1ReplicaSet) -> dict[str, Any]:
     container = rs.spec.template.spec.containers[0]
     limits = (container.resources.limits or {}) if container.resources else {}
     return {
-        "image": container.image.rsplit("/", 1)[-1],
+        "image": image(rs),
         "env": _env(container),
         "args": " ".join((container.command or []) + (container.args or [])),
         "limits": dict(limits),
     }
 
 
+def _diff(label: str, old: dict, new: dict, missing: str | None) -> list[str]:
+    return [
+        f"{label}{name}: {old.get(name, missing)} -> {new.get(name, missing)}"
+        for name in sorted(old.keys() | new.keys())
+        if old.get(name) != new.get(name)
+    ]
+
+
 def template_changes(old: dict[str, Any], new: dict[str, Any]) -> list[str]:
     changes = []
     if old["image"] != new["image"]:
         changes.append(f"image: {old['image']} -> {new['image']}")
-    for name in sorted(old["env"].keys() | new["env"].keys()):
-        if old["env"].get(name) != new["env"].get(name):
-            changes.append(
-                f"env {name}: {old['env'].get(name, '(unset)')} -> {new['env'].get(name, '(unset)')}"
-            )
+    changes += _diff("env ", old["env"], new["env"], "(unset)")
     if old["args"] != new["args"]:
         changes.append(f"command: {old['args']} -> {new['args']}")
-    for name in sorted(old["limits"].keys() | new["limits"].keys()):
-        if old["limits"].get(name) != new["limits"].get(name):
-            changes.append(f"limits.{name}: {old['limits'].get(name)} -> {new['limits'].get(name)}")
-    return changes
+    return changes + _diff("limits.", old["limits"], new["limits"], None)
 
 
 def rollout_revisions(replicasets: list[client.V1ReplicaSet]) -> list[dict[str, Any]]:
-    def revision(rs):
-        return int((rs.metadata.annotations or {}).get("deployment.kubernetes.io/revision", 0))
-
     revisions, previous = [], None
     for rs in sorted(replicasets, key=revision):
         view = template_view(rs)
@@ -145,7 +148,7 @@ class LiveSource:
             return ToolResult(status="error", error_message=f"{type(exc).__name__}: {exc}")
 
     def _ok(self, source: str, data: dict[str, Any]) -> ToolResult:
-        return ToolResult(status="ok", source=source, data=data, observed_at=_now())
+        return ToolResult(status="ok", source=source, data=data, observed_at=datetime.now(UTC))
 
     def _pods(self, target: Target) -> list[client.V1Pod]:
         return self.core.list_namespaced_pod(
@@ -156,11 +159,12 @@ class LiveSource:
         pods = self._pods(target)
         if name:
             return next((p for p in pods if p.metadata.name == name), None)
-        return max(
-            pods,
-            key=lambda p: (not pod_summary(p)["ready"], pod_summary(p)["restarts"]),
-            default=None,
-        )
+
+        def worst(p: client.V1Pod) -> tuple[bool, int]:
+            summary = pod_summary(p)
+            return not summary["ready"], summary["restarts"]
+
+        return max(pods, key=worst, default=None)
 
     def get_pods(self, target: Target, _: ToolRequest) -> ToolResult:
         pods = self._pods(target)
@@ -182,23 +186,21 @@ class LiveSource:
         )
 
     def get_events(self, target: Target, _: ToolRequest) -> ToolResult:
+        def when(e: client.CoreV1Event) -> datetime:
+            return e.last_timestamp or e.event_time or e.metadata.creation_timestamp
+
         events = [
             e
             for e in self.core.list_namespaced_event(target.namespace).items
             if e.involved_object.name.startswith(target.app)
         ]
-        events.sort(
-            key=lambda e: e.last_timestamp or e.event_time or e.metadata.creation_timestamp,
-            reverse=True,
-        )
+        events.sort(key=when, reverse=True)
         return self._ok(
             "kubernetes",
             {
                 "events": [
                     {
-                        "time": _iso(
-                            e.last_timestamp or e.event_time or e.metadata.creation_timestamp
-                        ),
+                        "time": _iso(when(e)),
                         "type": e.type,
                         "reason": e.reason,
                         "object": f"{e.involved_object.kind.lower()}/{e.involved_object.name}",

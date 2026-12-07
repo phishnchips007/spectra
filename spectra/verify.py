@@ -12,11 +12,11 @@ from typing import Literal
 
 import httpx
 import psycopg
-from kubernetes import client
 from pydantic import BaseModel
 
-from spectra.models import Target, ToolRequest
+from spectra.models import Target
 from spectra.sources.live import LiveSource
+from spectra.tools import request
 
 ERROR_RATE_LIMIT = 0.01
 P95_LIMIT_MS = 1000
@@ -165,7 +165,7 @@ class LiveSampler:
     def __init__(self, target: Target):
         self.target = target
         self.source = LiveSource()
-        self.apps = client.AppsV1Api(self.source.core.api_client)
+        self.apps = self.source.apps
         self.app_url = os.environ["SPECTRA_APP_URL"]
         self.started = time.monotonic()
 
@@ -210,9 +210,7 @@ class LiveSampler:
         )
         d = self.apps.read_namespaced_deployment(t.app, ns)
         sample.ready, sample.desired = d.status.ready_replicas or 0, d.spec.replicas or 0
-        pods = self.source.fetch(
-            t, ToolRequest(tool="get_pods", pod=None, previous=None, window_minutes=None)
-        )
+        pods = self.source.fetch(t, request("get_pods"))
         if pods.status == "ok":
             listed = pods.data["pods"]
             sample.restarts = sum(p["restarts"] for p in listed)
@@ -221,23 +219,16 @@ class LiveSampler:
                 or (p["last_terminated"] or {}).get("reason") == "OOMKilled"
                 for p in listed
             )
-        metrics = self.source.fetch(
-            t, ToolRequest(tool="get_app_metrics", pod=None, previous=None, window_minutes=2)
-        )
+        metrics = self.source.fetch(t, request("get_app_metrics", window_minutes=2))
         if metrics.status == "ok" and metrics.data["samples"]:
             latest = metrics.data["samples"][-1]
             sample.error_rate, sample.p95_ms = latest["error_rate"], latest["p95_ms"]
-        db = self.source.fetch(
-            t, ToolRequest(tool="get_db_connections", pod=None, previous=None, window_minutes=None)
-        )
+        db = self.source.fetch(t, request("get_db_connections"))
         if db.status == "ok":
             sample.db_connections = sum(db.data["by_state"].values())
             sample.db_max = db.data["max_connections"]
         minutes = max(1, int((time.monotonic() - self.started) / 60) + 1)
-        memory = self.source.fetch(
-            t,
-            ToolRequest(tool="get_resource_usage", pod=None, previous=None, window_minutes=minutes),
-        )
+        memory = self.source.fetch(t, request("get_resource_usage", window_minutes=minutes))
         if memory.status == "ok" and memory.data["limit_mib"] and memory.data["samples"]:
             sample.memory_share = (
                 max(s["mib"] for s in memory.data["samples"]) / memory.data["limit_mib"]

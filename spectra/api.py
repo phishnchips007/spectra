@@ -119,9 +119,9 @@ def inject_fault(scenario: Literal["L1", "L2", "reset"]) -> dict:
     return {"scenario": scenario, "version": tag}
 
 
-def _run(investigation_id: str, target: Target, request: StartRequest) -> None:
+def _run(investigation_id: str, target: Target, fixture: FixtureSource | None) -> None:
     try:
-        source = FixtureSource(request.fixture) if request.fixture else LiveSource()
+        source = fixture or LiveSource()
         state = investigate(
             target, Context(source=source, reasoner=OpenAIReasoner(), log=log), investigation_id
         )
@@ -148,12 +148,10 @@ def start(request: StartRequest) -> dict:
         raise HTTPException(503, "live mode is not configured")
     if not running.acquire(blocking=False):
         raise HTTPException(409, "an investigation is already running")
-    if request.fixture:
-        target = Target(**FixtureSource(request.fixture).scenario["target"])
-    else:
-        target = Target(namespace=NAMESPACE, app=request.app)
+    fixture = FixtureSource(request.fixture) if request.fixture else None
+    target = fixture.target if fixture else Target(namespace=NAMESPACE, app=request.app)
     investigation_id = new_investigation_id()
-    threading.Thread(target=_run, args=(investigation_id, target, request), daemon=True).start()
+    threading.Thread(target=_run, args=(investigation_id, target, fixture), daemon=True).start()
     return {"id": investigation_id}
 
 

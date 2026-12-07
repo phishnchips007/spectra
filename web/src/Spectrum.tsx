@@ -19,14 +19,14 @@ export function Spectrum({
   cited,
   contradicting = [],
   decided,
-  height = 160,
+  height,
   onSelect,
 }: {
   evidence: Evidence[]
   cited: string[]
   contradicting?: string[]
   decided: boolean
-  height?: number
+  height: number
   onSelect?: (id: string) => void
 }) {
   const plate = useRef<HTMLDivElement>(null)

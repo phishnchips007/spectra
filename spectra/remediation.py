@@ -17,9 +17,9 @@ from kubernetes import client
 from pydantic import BaseModel
 
 from spectra.models import Hypothesis, Target
+from spectra.sources.live import image, revision
 
 ALLOWED_NAMESPACES = {"demo"}
-REVISION = "deployment.kubernetes.io/revision"
 
 
 class Proposal(BaseModel):
@@ -64,22 +64,18 @@ def refusal(proposal: Proposal) -> str | None:
     return None
 
 
-def _revision(obj) -> int:
-    return int((obj.metadata.annotations or {}).get(REVISION, 0))
-
-
 def rollback(apps: client.AppsV1Api, namespace: str, deployment: str) -> dict:
     """What `kubectl rollout undo` does: put the previous revision's pod template back."""
     current = apps.read_namespaced_deployment(deployment, namespace)
     selector = ",".join(f"{k}={v}" for k, v in current.spec.selector.match_labels.items())
     replicasets = apps.list_namespaced_replica_set(namespace, label_selector=selector).items
-    older = [rs for rs in replicasets if _revision(rs) < _revision(current)]
+    older = [rs for rs in replicasets if revision(rs) < revision(current)]
     if not older:
         raise RuntimeError(f"{deployment} has no earlier revision to roll back to")
-    previous = max(older, key=_revision)
+    previous = max(older, key=revision)
     template = client.ApiClient().sanitize_for_serialization(previous.spec.template)
     template["metadata"]["labels"].pop("pod-template-hash", None)
-    image = previous.spec.template.spec.containers[0].image.rsplit("/", 1)[-1]
+    to_image = image(previous)
     apps.patch_namespaced_deployment(
         deployment,
         namespace,
@@ -88,15 +84,15 @@ def rollback(apps: client.AppsV1Api, namespace: str, deployment: str) -> dict:
             {
                 "op": "add",
                 "path": "/metadata/annotations/kubernetes.io~1change-cause",
-                "value": f"spectra rollback to revision {_revision(previous)} ({image})",
+                "value": f"spectra rollback to revision {revision(previous)} ({to_image})",
             },
         ],
     )
     return {
-        "from_revision": _revision(current),
-        "to_revision": _revision(previous),
-        "from_image": current.spec.template.spec.containers[0].image.rsplit("/", 1)[-1],
-        "to_image": image,
+        "fromrevision": revision(current),
+        "torevision": revision(previous),
+        "from_image": image(current),
+        "to_image": to_image,
     }
 
 

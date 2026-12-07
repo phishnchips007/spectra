@@ -6,13 +6,19 @@ from typing import Any, Protocol
 
 from spectra.models import CallRecord, Evidence, Target, ToolRequest, ToolResult
 
+
+def request(tool: str, pod=None, previous=None, window_minutes=None) -> ToolRequest:
+    """A ToolRequest with unused arguments left empty (the model schema requires every field)."""
+    return ToolRequest(tool=tool, pod=pod, previous=previous, window_minutes=window_minutes)
+
+
 BASELINE = [
-    ToolRequest(tool="get_pods", pod=None, previous=None, window_minutes=None),
-    ToolRequest(tool="get_events", pod=None, previous=None, window_minutes=None),
-    ToolRequest(tool="get_pod_logs", pod=None, previous=True, window_minutes=None),
-    ToolRequest(tool="get_resource_usage", pod=None, previous=None, window_minutes=30),
-    ToolRequest(tool="get_app_metrics", pod=None, previous=None, window_minutes=30),
-    ToolRequest(tool="get_rollout_history", pod=None, previous=None, window_minutes=None),
+    request("get_pods"),
+    request("get_events"),
+    request("get_pod_logs", previous=True),
+    request("get_resource_usage", window_minutes=30),
+    request("get_app_metrics", window_minutes=30),
+    request("get_rollout_history"),
 ]
 # The arguments each tool actually uses; anything else is ignored when spotting repeat requests.
 TOOL_ARGS = {

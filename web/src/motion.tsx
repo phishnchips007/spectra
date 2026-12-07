@@ -16,13 +16,11 @@ export function RevealWords({
   as: Tag = 'p',
   className,
   onScroll = false,
-  delay = 0,
 }: {
   text: string
   as?: ElementType
   className?: string
   onScroll?: boolean
-  delay?: number
 }) {
   const ref = useRef<HTMLElement>(null)
   useLayoutEffect(() => {
@@ -32,14 +30,13 @@ export function RevealWords({
       gsap.from(split.words, {
         yPercent: 110,
         duration: 0.8,
-        delay,
         ease: 'expo.out',
         stagger: 0.025,
         scrollTrigger: onScroll ? { trigger: ref.current, start: 'top 85%', once: true } : undefined,
       })
     })
     return () => ctx.revert()
-  }, [text, onScroll, delay])
+  }, [text, onScroll])
   return (
     <Tag ref={ref} className={className}>
       {text}
@@ -48,7 +45,7 @@ export function RevealWords({
 }
 
 /** A number that glides to each new value instead of jumping. */
-export function useTweenedNumber(value: number, duration = 0.6): number {
+export function useTweenedNumber(value: number): number {
   const [shown, setShown] = useState(value)
   const state = useRef({ v: value })
   useLayoutEffect(() => {
@@ -58,19 +55,20 @@ export function useTweenedNumber(value: number, duration = 0.6): number {
     }
     const tween = gsap.to(state.current, {
       v: value,
-      duration,
+      duration: 0.6,
       ease: 'power3.out',
       onUpdate: () => setShown(state.current.v),
     })
     return () => {
       tween.kill()
     }
-  }, [value, duration])
+  }, [value])
   return shown
 }
 
 /** Fade and rise each matching child the first time it scrolls into view. */
-export function useScrollReveal<T extends HTMLElement>(ready: unknown, selector = '[data-reveal]') {
+export function useScrollReveal<T extends HTMLElement>(ready: unknown) {
+  const selector = '[data-reveal]'
   const root = useRef<T>(null)
   useLayoutEffect(() => {
     if (!root.current || reducedMotion()) return
@@ -83,7 +81,7 @@ export function useScrollReveal<T extends HTMLElement>(ready: unknown, selector 
       })
     }, root)
     return () => ctx.revert()
-  }, [ready, selector])
+  }, [ready])
   return root
 }
 

@@ -6,16 +6,15 @@ import { type Health, type HistoryEntry, getHealth, getHistory, streamEvents } f
 import { type SpectraEvent, toView } from './events'
 import { Home } from './Home'
 import { InvestigationPage } from './InvestigationPage'
+import { reducedMotion } from './motion'
 import { loadReplay, usePlayback } from './replay'
 import { go, useRoute } from './router'
 import { ACTIONS, StatusText, formatCost } from './ui'
 
-gsap.registerPlugin(ScrollTrigger)
-
 /** Lenis smooth scrolling, driven by GSAP's ticker so ScrollTrigger reads the same scroll position. */
 function useSmoothScroll() {
   useEffect(() => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (reducedMotion()) return
     const lenis = new Lenis({ duration: 1.1 })
     lenis.on('scroll', ScrollTrigger.update)
     const tick = (time: number) => lenis.raf(time * 1000)

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import type { SpectraEvent } from './events'
 
 export interface ReplayEntry {
@@ -32,8 +32,9 @@ export function usePlayback(events: SpectraEvent[]) {
     const timer = setTimeout(() => setShown((n) => n + 1), Math.min(Math.max(gap, MIN_STEP_MS), MAX_STEP_MS))
     return () => clearTimeout(timer)
   }, [events, shown])
+  const visible = useMemo(() => events.slice(0, shown), [events, shown])
   return {
-    visible: events.slice(0, shown),
+    visible,
     playing: shown < events.length,
     skip: () => setShown(events.length),
     restart: () => setShown(events.length ? 1 : 0),

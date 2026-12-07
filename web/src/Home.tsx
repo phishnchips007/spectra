@@ -11,8 +11,6 @@ import { type ReplayEntry, listReplays, loadReplay, usePlayback } from './replay
 import { Spectrum } from './Spectrum'
 import { ACTIONS, formatCost, readable } from './ui'
 
-gsap.registerPlugin(ScrollTrigger)
-
 const HERO_REPLAY = 'live-l1-connection-leak.json'
 
 const PHASE: Record<SpectraEvent['kind'], string> = {

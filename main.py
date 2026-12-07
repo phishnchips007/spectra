@@ -51,7 +51,7 @@ def main() -> None:
 
     if args.fixture:
         source = FixtureSource(args.fixture)
-        target = Target(**source.scenario["target"])
+        target = source.target
     else:
         source = LiveSource()
         target = Target(namespace="demo", app=args.live)

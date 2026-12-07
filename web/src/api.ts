@@ -1,4 +1,4 @@
-import type { Action, SpectraEvent } from './events'
+import type { Action, SpectraEvent, Status } from './events'
 
 export interface Health {
   live: boolean
@@ -19,7 +19,7 @@ export interface HistoryEntry {
   started_at: string
   target: { namespace: string; app: string; scenario: string | null }
   model: string
-  status: 'running' | 'completed' | 'escalated' | 'failed'
+  status: Status
   recommendation: Action
   cost_usd: number | null
   fix: 'proposed' | 'closed' | 'fix_failed' | 'recovered' | 'not_recovered' | 'inconclusive' | null

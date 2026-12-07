@@ -11,12 +11,12 @@ from pathlib import Path
 
 from spectra import policy, tools
 from spectra.graph import Context, investigate
-from spectra.models import Evidence, Hypothesis, Target, ToolRequest, Usage
+from spectra.models import Evidence, Hypothesis, Usage
 from spectra.reasoner import OpenAIReasoner, ReasonResult
-from spectra.sources.fixtures import FixtureSource
+from spectra.sources.fixtures import FIXTURES_DIR, FixtureSource
 from spectra.store import EventLog
 
-SCENARIOS = ["F1", "F2", "F3", "F4", "F5", "F6", "F7"]
+SCENARIOS = sorted(p.stem for p in FIXTURES_DIR.glob("F*.json"))
 RESULTS = Path(__file__).parent / "results"
 
 
@@ -46,9 +46,7 @@ def grade(
 def run_spectra(scenario: str, reasoner: OpenAIReasoner, log: EventLog) -> dict:
     source = FixtureSource(scenario)
     started = time.monotonic()
-    state = investigate(
-        Target(**source.scenario["target"]), Context(source=source, reasoner=reasoner, log=log)
-    )
+    state = investigate(source.target, Context(source=source, reasoner=reasoner, log=log))
     return {
         **grade(
             state["status"],
@@ -67,11 +65,8 @@ def run_spectra(scenario: str, reasoner: OpenAIReasoner, log: EventLog) -> dict:
 def run_baseline(scenario: str, reasoner: OpenAIReasoner) -> dict:
     """Naive comparison: every tool's raw output in one prompt, one call, no harness checks."""
     source = FixtureSource(scenario)
-    target = Target(**source.scenario["target"])
-    requests = [
-        ToolRequest(tool=name, pod=None, previous=None, window_minutes=None)
-        for name in source.scenario["tools"]
-    ]
+    target = source.target
+    requests = [tools.request(name) for name in source.scenario["tools"]]
     evidence, _ = tools.collect(source, target, requests, 1)
     raw = "\n".join(f"{e.id} {e.tool}: {json.dumps(e.data)}" for e in evidence)
     messages = [
@@ -105,11 +100,10 @@ def summarize(rows: list[dict]) -> str:
         "| system | model | scenario | passed | unsupported claims | avg tokens | avg cost | avg s |",
         "|---|---|---|---|---|---|---|---|",
     ]
-    keys = sorted({(r["system"], r["model"], r["scenario"]) for r in rows})
-    for system, model, scenario in keys:
-        group = [
-            r for r in rows if (r["system"], r["model"], r["scenario"]) == (system, model, scenario)
-        ]
+    groups: dict[tuple, list[dict]] = {}
+    for r in rows:
+        groups.setdefault((r["system"], r["model"], r["scenario"]), []).append(r)
+    for (system, model, scenario), group in sorted(groups.items()):
         usage = [Usage(**r["usage"]) for r in group]
         n = len(group)
         lines.append(
